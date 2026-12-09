@@ -1,10 +1,46 @@
-# Getting Started — Deploy Cloudx-CTF in AWS Academy Learner Lab
+# Getting Started — Cloudx-CTF
 
-A visual guide for deploying the **instructor-controlled Cloudx-CTF lab**. The walkthrough uses **AWS Academy Learner Lab**, not the separate Cloud Foundations Sandbox.
+[Cloudx-CTF website](https://ctf.hmax.space) · [Challenges](https://ctf.hmax.space/challenges) · [Online Getting Started](https://ctf.hmax.space/getting-started) · [Project README](../../README.md)
 
-> **Start here:** Follow the 11 annotated screenshots below to deploy the lab. The original Linux exercise was successfully deployed and graded in AWS Academy Learner Lab. The optional AWS-native module still needs live validation.
->
-> **Website:** [Cloudx-CTF](https://ctf.hmax.space) · [Challenges](https://ctf.hmax.space/challenges) · [Online Getting Started](https://ctf.hmax.space/getting-started) · [Project README](../../README.md)
+## Choose your path
+
+| I am a… | Start here |
+| --- | --- |
+| Student with an assigned lab | [Student quick start](#student-quick-start). Skip AWS provisioning entirely. |
+| Instructor or authorized independent lab operator | [Step 0 — Obtain AWS access](#0-obtain-aws-access), then follow the illustrated deployment guide. |
+
+## Student quick start
+
+1. Open [Cloudx-CTF](https://ctf.hmax.space) and sign in or register if registration is enabled.
+2. Open [Challenges](https://ctf.hmax.space/challenges), choose your assigned challenge, and read its mission, objectives and hints.
+3. Obtain your assigned lab's access instructions from the instructor. For the current supervised Linux pilot, the instructor controls the SSH connection and provides access to the learner shell. Do not request or share the instructor's privileged EC2 key, AWS console credentials or CTFd token.
+4. Complete the exercise only in the assigned environment. If you are stuck, use the challenge hints.
+5. Ask the instructor to run the appropriate grader or review your findings. After approval, enter the instructor-issued completion code on the challenge page.
+6. Tell the instructor when you have finished so the assigned lab can be reset or removed.
+
+**Already assigned a lab? Stop here.** The following provisioning guide is for operators. The current pilot does not automatically provision labs or award website points from grader results. Shared completion codes are intended only for supervised use. Students without a lab should contact their instructor.
+
+## Instructor deployment guide
+
+These 11 annotated screenshots document the verified AWS Academy Learner Lab Linux exercise, not the separate Cloud Foundations Sandbox. The optional AWS-native module requires live testing.
+
+## 0. Obtain AWS access
+
+Choose one route; a personal AWS account is not a prerequisite for AWS Academy.
+
+**Route A — AWS Academy (tested path)**
+
+- Visit [AWS Academy](https://aws.amazon.com/training/awsacademy/) or read the [AWS Academy FAQ](https://aws.amazon.com/training/awsacademy/faq/). AWS Academy is an institutional education program; it is not a public self-service Learner Lab signup.
+- If your institution participates, contact its AWS Academy coordinator to obtain educator access or accept the course invitation from your educator.
+- Sign in using the account associated with your institution's invitation. Open the course that includes AWS Academy Learner Lab.
+- Confirm access to Learner Lab, your available budget and the authorized AWS region. Continue to Step 1.
+
+**Route B — Personal or organization-managed AWS account (not yet live-tested)**
+
+- If you have no AWS account, follow the [official account creation instructions](https://aws.amazon.com/resources/create-account/). Choose a plan appropriate for your needs and review [AWS Free Tier eligibility and limits](https://aws.amazon.com/free/).
+- If using an organization account, obtain permission from its administrator. Enable MFA, use an authorized non-root identity with suitable permissions, and configure billing alerts and budget controls.
+- Free Tier eligibility does not guarantee a zero-cost deployment or access to every service. Review the [Cloudx cost estimate](../docs/cost-analysis.md).
+- Open the [AWS Management Console](https://console.aws.amazon.com/), select us-east-1, and create or select an EC2 key pair that you control. Keep its private key securely. Skip Learner Lab Steps 1–2 and continue at [Step 3](#3-find-cloudformation); replace the Learner Lab PEM download in Step 6 with your own matching EC2 key. Verify account compatibility before relying on this route.
 
 ## 1. Open AWS Academy Learner Lab and start your session
 
@@ -63,7 +99,7 @@ Leave AmazonLinuxAmi and optional stack configuration at the defaults unless you
 
 ![CloudFormation Specify stack details parameters, with SSH address redacted](screenshots/09-stack-parameters.webp)
 
-> Confirm that you can obtain the private SSH key matching the selected EC2 key pair **before** submitting the stack. In AWS Academy Learner Lab, click **AWS Details → SSH key → Download PEM**. Save the file privately on your computer; do **not** choose the PPK file for macOS Terminal, and never publish the private key.
+> Confirm that you can obtain the private SSH key matching the selected EC2 key pair **before** submitting the stack. In AWS Academy Learner Lab, click **AWS Details → SSH key → Download PEM**. In a personal or organization account, use your own matching EC2 private key instead. Save the file privately on your computer; do **not** choose the PPK file for macOS Terminal, and never publish the private key.
 
 ![AWS Learner Lab AWS Details showing the Download PEM button](screenshots/10-download-pem.webp)
 

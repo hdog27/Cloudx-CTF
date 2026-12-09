@@ -8,10 +8,9 @@
 
 ## Getting started
 
-1. Open the [Cloudx-CTF training portal](https://ctf.hmax.space/challenges) to browse challenges and hints.
-2. Follow the [step-by-step AWS deployment guide with 11 annotated screenshots](ric-disposable-cyberlab/learner-lab-demo/GETTING-STARTED.md).
-3. Download [cloudx-demo.yaml](ric-disposable-cyberlab/learner-lab-demo/cloudx-demo.yaml), deploy it in AWS Academy Learner Lab, and connect to your assigned lab.
-4. Complete the exercise, run the instructor-operated assessment, and delete the stack after use.
+- **Students:** [Student quick start](ric-disposable-cyberlab/learner-lab-demo/GETTING-STARTED.md#student-quick-start) — use the challenge portal and your assigned lab.
+- **Instructors:** [Step 0 — AWS access and illustrated deployment](ric-disposable-cyberlab/learner-lab-demo/GETTING-STARTED.md#0-obtain-aws-access) — provision an authorized lab, assess work and clean up.
+- **Template:** [cloudx-demo.yaml](ric-disposable-cyberlab/learner-lab-demo/cloudx-demo.yaml).
 
 No service needs to run on your personal PC. The portal is hosted on Proxmox; lab infrastructure runs in AWS. The current pilot is instructor-operated, not a self-service multi-tenant range.
 

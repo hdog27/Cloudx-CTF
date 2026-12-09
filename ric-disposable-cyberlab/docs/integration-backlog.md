@@ -14,12 +14,17 @@ Updated December 9, 2026. Final capstone presentation: December 17. Deployment s
 - [ ] Request mentor and customer demo review; record actual responses, measurable success criteria and contributions.
 
 ## Priority 2 — hosted guided experience
+- [x] Separate student quick start from instructor deployment in GitHub, including Step 0 for AWS Academy and personal AWS account access (personal-account deployment untested).
+- [ ] Mirror the role-specific onboarding in the live CTFd Getting Started page; keep the existing 11 annotated screenshots and links.
 - [ ] Add instructor-approved, collapsible or post-completion solutions to the existing CTFd challenge pages. Test access and persistence. Avoid exposing completion codes.
 - [ ] Add the updated architecture diagram to the existing site and link to the deployment guide.
 - [ ] Present the manual instructor workflow clearly, including how learners request a lab and submit approved completion. No local PC-hosted service is required.
 - [ ] Revoke the previously exposed admin token and verify backup/recovery procedures.
 
 ## Priority 3 — secure integration (not yet implemented)
+
+First implement a supervised instructor assessment workflow: authenticated instructor assigns an existing lab to a student/team and challenge, requests grading through a protected server-side worker, reviews the rubric and approves completion. Test with a non-admin learner account, reject cross-team access and replayed results, and confirm persistence. Only then expand to student-triggered grading, automated provisioning and cleanup. AWS Academy credentials and policies may preclude a persistent external grader; do not bypass institutional restrictions. Use a dedicated approved AWS account for persistent automation if necessary.
+
 - [ ] A server-side session registry associates authenticated CTFd learner/team, challenge, assigned lab, expiry and attempt ID.
 - [ ] A protected instructor-only grading job uses approved, narrowly scoped credentials and a trusted lab identity; it does not accept arbitrary SSH hosts or commands from users.
 - [ ] Validate assessment results on the server, retain an audit record, and award CTFd completion only after trusted rubric success and any required instructor review. Static shared codes remain manual pilot only.
