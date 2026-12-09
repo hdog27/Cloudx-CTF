@@ -1,0 +1,24 @@
+[
+  {
+    "name": "01 - Exposed Backup",
+    "category": "Linux Security",
+    "value": 100,
+    "description": "**Beginner | Remediation | Instructor-operated lab**\n\nAn application server has an overly accessible backup containing simulated sensitive data. Your mission is to investigate, restrict access to the file owner, preserve legitimate access, and explain your repair.\n\n1. Obtain a Cloudx-CTF session from your instructor and connect to the assigned EC2 lab using the documented instructions.\n2. Ask the instructor to enter the learner shell. Inspect the learner home directory and identify the exposed backup.\n3. Fix its permissions without removing the file or changing the legitimate owner. Write a reflection of at least 40 characters in `~/reflection.txt`, including how to verify access.\n4. Ask your instructor to run the automated grader and review your explanation. Submit the instructor-issued completion code after approval.\n\nThe fake flag in the backup is NOT a completion code. This pilot uses manual instructor approval, not automatic CTFd integration. Never publish credentials or connect to a lab that was not assigned to you.\n\n[Deployment guide](https://github.com/hdog27/Cloudx-CTF/blob/main/ric-disposable-cyberlab/learner-lab-demo/GETTING-STARTED.md)",
+    "hints": [
+      "Inspect the learner's home directory and look for a directory containing backups.",
+      "Use ls -l to compare owner, group, and other access. A backup should remain readable by its legitimate owner only.",
+      "After repair, use the instructor's grading workflow to test access as learner and observer; write a reflection explaining the change."
+    ]
+  },
+  {
+    "name": "02 - AWS Lab Security Review",
+    "category": "AWS Security",
+    "value": 100,
+    "description": "**Beginner | Cloud configuration review | Read-only**\n\nYour team has deployed a disposable AWS training instance. Before accepting the deployment, verify that its security controls match the intended design.\n\nIn the AWS Academy Learner Lab console, open only your assigned Cloudx-CTF stack. Inspect the EC2 instance, its security group, attached EBS root volume, and metadata options. Record: the SSH source CIDR, whether IMDSv2 is required, whether the root volume is encrypted and deleted on termination, and what remains after EC2 terminates.\n\nExplain one security trade-off of using a public subnet and one way to reduce cost or exposure. Do not modify security controls, create additional resources, or scan unrelated accounts. Ask your instructor to review your findings and issue the completion code.\n\nThis is a guided read-only review of the actual AWS deployment. It is not a cloud exploitation challenge or automated CTFd grading.",
+    "hints": [
+      "CloudFormation Resources and Outputs identify your assigned EC2 instance and security group.",
+      "Inspect EC2 Details, Security, and Storage. Find metadata options and the attached root volume.",
+      "The instance shutdown timer does not delete the whole CloudFormation stack. Explain which resources still need cleanup."
+    ]
+  }
+]

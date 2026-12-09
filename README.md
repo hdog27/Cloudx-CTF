@@ -59,3 +59,10 @@ See the [demo guide](ric-disposable-cyberlab/learner-lab-demo/README.md) before 
 A cybersecurity and cloud class capstone by Harrison Smith, developed through hands-on lab work and mentor feedback.
 
 [Portfolio](https://hmax.space) · [GitHub profile](https://github.com/hdog27)
+
+## Guided training pilot and final capstone
+
+- [CTFd challenge setup and local guided lab console](ric-disposable-cyberlab/frontend/ctfd/GUIDED-PILOT.md) — new code; live installation/test pending.
+- [As-built and target AWS architecture](ric-disposable-cyberlab/docs/architecture.md)
+- [AWS cost estimate and budget controls](ric-disposable-cyberlab/docs/cost-analysis.md)
+- [Final capstone checklist and adoption plan](ric-disposable-cyberlab/docs/capstone-final-checklist.md)

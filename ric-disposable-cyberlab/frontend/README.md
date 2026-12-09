@@ -19,3 +19,7 @@ This updates CTFd's supported `theme_header` setting, preserves existing header 
 Tracking skips admin, login, registration, password reset, confirmation, and account settings paths. In Rybbit, enable First-Party Proxy when using a trusted reverse proxy, disable URL Parameters, and leave session replay and form capture off. The snippet's site ID is a public identifier, not a credential.
 
 To remove tracking, delete only the block between the `hmax Rybbit analytics` comments in CTFd's theme header, preserving other custom HTML.
+
+## Guided challenge pilot
+
+See [guided pilot setup](ctfd/GUIDED-PILOT.md) for CTFd challenge seeding and the optional local instructor lab console.

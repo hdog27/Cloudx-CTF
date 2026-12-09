@@ -1,19 +1,3 @@
-# Challenge 01 - Draft
+# Challenge 01 — Exposed Backup
 
-## Objective
-TBD
-
-## Student Story
-TBD
-
-## Vulnerability / Misconfiguration
-TBD
-
-## Flag Location
-TBD
-
-## Success Condition
-Student finds and submits the expected flag through CTFd.
-
-## Reset / Teardown Notes
-TBD
+See the [guided pilot manifest](../../../frontend/ctfd/challenges.json) for the student-facing mission and hints. The AWS demo checks real permissions, separate user access and reflection length. The fake discovery flag is not a pass. Instructor approval is required before a completion code is issued; see the [deployment and grading guide](../../../learner-lab-demo/README.md).
