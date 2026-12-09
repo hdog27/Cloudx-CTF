@@ -26,17 +26,27 @@ In the AWS Management Console, select the **US East (N. Virginia) / us-east-1** 
 
 Select **Stacks** in the CloudFormation sidebar. Existing AWS Academy-managed stacks may appear here: do **not** delete or modify them.
 
-Click **Create stack → With new resources (standard)**.
+Click **Create stack → With new resources (standard)**. Do **not** choose the existing-resources import option.
 
 ![CloudFormation Stacks view showing Create stack button](screenshots/04-create-stack.webp)
 
+![Create stack dropdown showing With new resources (standard)](screenshots/05-new-resources.webp)
+
 ## 5. Upload the Cloudx-CTF template
 
-1. Select **Choose an existing template → Upload a template file**.
-2. Upload the current [cloudx-demo.yaml](cloudx-demo.yaml) from this repository. To download it in GitHub, select **Raw** and save the file locally.
-3. Continue to **Specify stack details**.
+1. Under **Prerequisite - Prepare template**, select **Choose an existing template**. Under **Specify template → Template source**, select **Upload a template file**.
 
-**Screenshot: to be added after this step is verified.**
+   ![Create stack form showing existing template and upload template file selections](screenshots/06-choose-template.webp)
+
+2. From the Cloudx-CTF repository, open [cloudx-demo.yaml](cloudx-demo.yaml). Click the **download** icon beside **Raw** in the file toolbar to save `cloudx-demo.yaml` locally.
+
+   ![GitHub source file and its Raw/download controls](screenshots/07-download-yaml.webp)
+
+3. Back in CloudFormation, click **Choose file** and select your downloaded `cloudx-demo.yaml`. When selected, the template filename appears and CloudFormation generates an S3 URL.
+
+   ![Uploaded cloudx-demo.yaml file selected in CloudFormation](screenshots/08-upload-complete.webp)
+
+4. Click **Next** to continue to **Specify stack details**. **Do not submit the deployment until you verify your SSH key and source IP below.**
 
 ## 6. Configure stack parameters
 
