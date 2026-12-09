@@ -68,7 +68,23 @@ Keep optional stack configuration at the defaults. Check the summary and IAM not
 
 After you click **Submit** on **Review and create**, CloudFormation shows `CREATE_IN_PROGRESS`. **Wait for the stack to reach `CREATE_COMPLETE`** before trying SSH. Refresh the Stacks/Events view as needed. If the stack fails, check the **Events** tab for the first `CREATE_FAILED` reason. Do not delete or modify AWS Academy-managed stacks.
 
-Take a screenshot of `CREATE_COMPLETE` to document the result. Open the Cloudx-CTF stack's **Outputs** tab for its instance public IP, and in **EC2 → Instances** confirm that the instance is running. On macOS, with the matching private key file safely saved:
+Take a screenshot of `CREATE_COMPLETE` to document the result. Open the Cloudx-CTF stack's **Outputs** tab and find the `PublicIP` row. Copy this IP address, then in **EC2 → Instances** confirm the instance is still running.
+
+![CloudFormation CREATE_COMPLETE and Outputs tab, with the public IP redacted](screenshots/11-create-complete-outputs.webp)
+
+### Connect from Windows (PowerShell)
+
+Save the matching Learner Lab `.pem` private key securely. On Windows, run:
+
+```powershell
+ssh -i "C:\\path\\to\\labsuser.pem" ec2-user@PUBLIC_IP
+```
+
+Replace the key path and `PUBLIC_IP` with your own. If SSH reports that private key permissions are too open, restrict access to the key file for your Windows account. If SSH times out, confirm your public egress IP still matches the stack's `AllowedSshCidr` parameter (a VPN can change it).
+
+### Connect from macOS
+
+On macOS, with the matching private key file safely saved:
 
 ```bash
 chmod 400 ~/Downloads/YOUR_PRIVATE_KEY.pem
