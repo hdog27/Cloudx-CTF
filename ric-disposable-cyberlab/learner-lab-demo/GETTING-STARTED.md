@@ -60,11 +60,15 @@ Keep optional stack configuration at the defaults. Check the summary and IAM not
 
 ![CloudFormation Specify stack details parameters, with SSH address redacted](screenshots/09-stack-parameters.webp)
 
-> Confirm that you can obtain the private SSH key matching the selected EC2 key pair **before** submitting the stack. Check **AWS Details → SSH Access from a Mac** in the Learner Lab instructions.
+> Confirm that you can obtain the private SSH key matching the selected EC2 key pair **before** submitting the stack. In AWS Academy Learner Lab, click **AWS Details → SSH key → Download PEM**. Save the file privately on your computer; do **not** choose the PPK file for macOS Terminal, and never publish the private key.
+
+![AWS Learner Lab AWS Details showing the Download PEM button](screenshots/10-download-pem.webp)
 
 ## 7. Verify deployment and SSH access
 
-Wait for `CREATE_COMPLETE`. Open **Outputs** for the assigned public IP, and in **EC2 → Instances** confirm the instance is running. On macOS, with the private key file securely saved:
+After you click **Submit** on **Review and create**, CloudFormation shows `CREATE_IN_PROGRESS`. **Wait for the stack to reach `CREATE_COMPLETE`** before trying SSH. Refresh the Stacks/Events view as needed. If the stack fails, check the **Events** tab for the first `CREATE_FAILED` reason. Do not delete or modify AWS Academy-managed stacks.
+
+Take a screenshot of `CREATE_COMPLETE` to document the result. Open the Cloudx-CTF stack's **Outputs** tab for its instance public IP, and in **EC2 → Instances** confirm that the instance is running. On macOS, with the matching private key file safely saved:
 
 ```bash
 chmod 400 ~/Downloads/YOUR_PRIVATE_KEY.pem
