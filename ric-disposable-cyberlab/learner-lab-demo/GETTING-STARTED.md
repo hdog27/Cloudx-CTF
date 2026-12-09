@@ -58,7 +58,9 @@ Click **Create stack → With new resources (standard)**. Do **not** choose the 
 
 Keep optional stack configuration at the defaults. Check the summary and IAM notices before submitting.
 
-**Screenshot: to be added after this step is verified.**
+![CloudFormation Specify stack details parameters, with SSH address redacted](screenshots/09-stack-parameters.webp)
+
+> Confirm that you can obtain the private SSH key matching the selected EC2 key pair **before** submitting the stack. Check **AWS Details → SSH Access from a Mac** in the Learner Lab instructions.
 
 ## 7. Verify deployment and SSH access
 
