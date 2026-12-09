@@ -1,8 +1,10 @@
 # Getting Started — Deploy Cloudx-CTF in AWS Academy Learner Lab
 
-A visual guide for instructors and students deploying the **instructor-controlled Linux permissions demo**. The walkthrough uses **AWS Academy Learner Lab**, not the separate Cloud Foundations Sandbox.
+A visual guide for deploying the **instructor-controlled Cloudx-CTF lab**. The walkthrough uses **AWS Academy Learner Lab**, not the separate Cloud Foundations Sandbox.
 
-> **Status:** These screenshots document the AWS console navigation. The actual Linux challenge deployment and SSH/grading screenshots will be added after a successful end-to-end test. This guide does not yet demonstrate a completed lab.
+> **Start here:** Follow the 11 annotated screenshots below to deploy the lab. The original Linux exercise was successfully deployed and graded in AWS Academy Learner Lab. The optional AWS-native module still needs live validation.
+>
+> **Website:** [Cloudx-CTF](https://ctf.hmax.space) · [Challenges](https://ctf.hmax.space/challenges) · [Online Getting Started](https://ctf.hmax.space/getting-started) · [Project README](../../README.md)
 
 ## 1. Open AWS Academy Learner Lab and start your session
 
@@ -55,9 +57,9 @@ Click **Create stack → With new resources (standard)**. Do **not** choose the 
 - **ExistingKeyPair:** select an EC2 key pair for which you actually have the matching private key; `vockey` is only a default, **not** a guarantee that the key is available.
 - **EnableAwsSecurityChallenge:** `false` for the verified Linux lab; `true` to try the optional AWS-native exercise (not yet live-tested). See [AWS module guide](AWS-SECURITY-MODULE.md).
 - **InstanceSize:** `t3.micro`
-- **RuntimeMinutes:** `90` (or lower)
+- **RuntimeMinutes:** `90` by default; select 30–180 minutes within your remaining lab session and budget.
 
-Keep optional stack configuration at the defaults. Check the summary and IAM notices before submitting.
+Leave AmazonLinuxAmi and optional stack configuration at the defaults unless your instructor specifies otherwise. Check the summary and IAM notices before submitting.
 
 ![CloudFormation Specify stack details parameters, with SSH address redacted](screenshots/09-stack-parameters.webp)
 
@@ -78,7 +80,7 @@ Take a screenshot of `CREATE_COMPLETE` to document the result. Open the Cloudx-C
 Save the matching Learner Lab `.pem` private key securely. On Windows, run:
 
 ```powershell
-ssh -i "C:\\path\\to\\labsuser.pem" ec2-user@PUBLIC_IP
+ssh -i "C:\path\to\labsuser.pem" ec2-user@PUBLIC_IP
 ```
 
 Replace the key path and `PUBLIC_IP` with your own. If SSH reports that private key permissions are too open, restrict access to the key file for your Windows account. If SSH times out, confirm your public egress IP still matches the stack's `AllowedSshCidr` parameter (a VPN can change it).
@@ -103,15 +105,15 @@ sudo cloudx-grade
 
 Follow the lab instructions to correct the permissions, provide a learner reflection, and re-run the grader. See the [full demo walkthrough](README.md) for the example commands and report location.
 
-**Screenshots: to be added after successful deployment and SSH test.**
+[Watch the 43-second demonstration](../docs/media/cloudx-permissions-demo.mp4): the grader intentionally withholds reflection points to demonstrate partial-credit assessment. A separate test achieved 100/100.
 
 ## 8. Clean up and verify
 
-The template schedules **EC2 instance termination**, not whole-stack deletion. Select your **Cloudx-CTF stack → Delete**, confirm it reaches `DELETE_COMPLETE`, then check that no relevant EC2 instances, EBS volumes, public IPv4 allocations, or networking resources remain. **Do not delete AWS Academy-managed stacks.**
+The template schedules **EC2 instance termination**, not whole-stack deletion. Select your **Cloudx-CTF stack → Delete**, confirm it reaches `DELETE_COMPLETE`, then check that no relevant EC2 instances, EBS volumes, public IPv4 allocations, or networking resources remain. If you enabled the optional AWS module, verify its empty training bucket and detached practice security group are also deleted. **Do not delete AWS Academy-managed stacks.**
 
 ## Documentation notes
 
 - The screenshots were captured in an actual Learner Lab console session, then annotated to show the intended clicks. The first image's status indicator was changed to red to illustrate the pre-launch state; this is not a separate screenshot of the stopped session.
 - Usernames, account identifiers, and unrelated resources have been obscured for safer public sharing.
 - Menu text and layout can change as AWS updates its console.
-- Current project: a single-host Linux permissions exercise, **not** a fully integrated Pacu/ScoutSuite attack lab or multi-student CTFd backend.
+- The live CTFd portal provides guided challenges and hints. Lab deployment, assessment and completion approval remain instructor-operated; automated website-to-AWS integration is not yet implemented.
