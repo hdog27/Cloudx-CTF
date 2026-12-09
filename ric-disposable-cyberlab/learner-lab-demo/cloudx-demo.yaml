@@ -1,6 +1,11 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: 'Cloudx-CTF - temporary instructor-operated Linux permissions demo for AWS Academy sandbox'
+Description: 'Cloudx-CTF - temporary Linux permissions lab with optional AWS security remediation exercise'
 Parameters:
+  EnableAwsSecurityChallenge:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Optional AWS configuration exercise. Creates a detached training security group and empty private S3 bucket.
   ExistingKeyPair:
     Type: AWS::EC2::KeyPair::KeyName
     Default: vockey
@@ -25,6 +30,8 @@ Parameters:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
     Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
     Description: AWS public SSM parameter for Amazon Linux 2023 in us-east-1.
+Conditions:
+  DeployAwsSecurityChallenge: !Equals [!Ref EnableAwsSecurityChallenge, 'true']
 Resources:
   LabVPC:
     Type: AWS::EC2::VPC
@@ -83,6 +90,45 @@ Resources:
           ToPort: 443
           CidrIp: 0.0.0.0/0
       Tags: [{Key: Project, Value: cloudx-ctf}]
+  TrainingSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Condition: DeployAwsSecurityChallenge
+    Properties:
+      GroupDescription: Detached training group for private network least privilege exercise; never attach to a workload.
+      VpcId: !Ref LabVPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 10.72.0.0/16
+          Description: Training finding - wider private network than required
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 10.72.0.0/16
+      Tags:
+        - {Key: Name, Value: cloudx-training-detached}
+        - {Key: Project, Value: cloudx-ctf}
+  TrainingBackupBucket:
+    Type: AWS::S3::Bucket
+    Condition: DeployAwsSecurityChallenge
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      Tags:
+        - {Key: Project, Value: cloudx-ctf}
+        - {Key: Purpose, Value: empty-training-bucket}
   LabInstance:
     Type: AWS::EC2::Instance
     DependsOn: DefaultRoute
@@ -271,3 +317,11 @@ Outputs:
   Cleanup:
     Description: Delete the CloudFormation stack after testing, even if EC2 auto-terminates.
     Value: "aws cloudformation delete-stack --stack-name cloudx-ctf-demo --region us-east-1"
+  TrainingSecurityGroupId:
+    Condition: DeployAwsSecurityChallenge
+    Description: Detached exercise security group ID; do not attach to EC2.
+    Value: !Ref TrainingSecurityGroup
+  TrainingBackupBucketName:
+    Condition: DeployAwsSecurityChallenge
+    Description: Empty private training bucket; keep empty and private.
+    Value: !Ref TrainingBackupBucket

@@ -53,6 +53,7 @@ Click **Create stack → With new resources (standard)**. Do **not** choose the 
 - **Stack name:** `cloudx-ctf-demo`
 - **AllowedSshCidr:** your current public IPv4 address followed by `/32`. Find it on your local computer using `curl -4 https://checkip.amazonaws.com`. This is your SSH *client's* IP, not the terminal address shown inside Vocareum. If using a VPN, use the egress IP you will connect through, and avoid rotating the endpoint.
 - **ExistingKeyPair:** select an EC2 key pair for which you actually have the matching private key; `vockey` is only a default, **not** a guarantee that the key is available.
+- **EnableAwsSecurityChallenge:** `false` for the verified Linux lab; `true` to try the optional AWS-native exercise (not yet live-tested). See [AWS module guide](AWS-SECURITY-MODULE.md).
 - **InstanceSize:** `t3.micro`
 - **RuntimeMinutes:** `90` (or lower)
 

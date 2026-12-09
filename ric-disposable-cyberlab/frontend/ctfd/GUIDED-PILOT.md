@@ -1,13 +1,13 @@
 # Guided Cloudx-CTF pilot
 
-This addition does not change the validated AWS CloudFormation template. Two standard CTFd challenge entries provide missions and free hints. The first uses the proven local Linux grader; the second is a read-only AWS configuration review requiring instructor validation. A completion code is manually issued after instructor approval. This is not automatic score submission or per-student authorization.
+The default CloudFormation path preserves the validated Linux lab; the optional AWS module adds a new configuration exercise. Three standard CTFd challenge entries provide missions and free hints. The first uses the proven local Linux grader; the second is a read-only AWS configuration review requiring instructor validation, and the third covers optional AWS-native remediation. A completion code is manually issued after instructor approval. This is not automatic score submission or per-student authorization.
 
 ## Add entries to your existing CTFd
 From a local clone of this repo, use Python 3:
 ```powershell
 python ric-disposable-cyberlab/frontend/ctfd/seed_challenges.py
 ```
-In CTFd as administrator, create an access token under Settings → Access Tokens. Enter it into the script's private prompt, not a chat or shell command. The script creates two **hidden** standard challenges with random instructor-only static completion codes and free hints. Review the entries, hints and flags in Admin Panel → Challenges, then publish only in a supervised pilot. Revoke the API token when done. Existing same-name challenges are skipped; if a run fails partway through, review the hidden entry in Admin Panel before retrying. No automatic writes to the hosted site occur until you run the script. Static codes are not bound to individual learners; do not use them as secure proof in a public competition.
+In CTFd as administrator, create an access token under Settings → Access Tokens. Enter it into the script's private prompt, not a chat or shell command. The script creates three **hidden** standard challenges with random instructor-only static completion codes and free hints. Review the entries, hints and flags in Admin Panel → Challenges, then publish only in a supervised pilot. Revoke the API token when done. Existing same-name challenges are skipped; if a run fails partway through, review the hidden entry in Admin Panel before retrying. No automatic writes to the hosted site occur until you run the script. Static codes are not bound to individual learners; do not use them as secure proof in a public competition.
 
 ## Local browser-based instructor console (optional)
 First SSH into the assigned running EC2 instance manually and confirm the host key using trusted AWS evidence. Then, from your local clone and a second PowerShell window:

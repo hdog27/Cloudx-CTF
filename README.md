@@ -6,6 +6,10 @@ I am building Cloudx-CTF to make hands-on labs easier to launch, assess, and cle
 
 **Status: working single-host AWS prototype; full CTFd integration remains under development.** The repository contains a CloudFormation demo, a Python grader, validation tests, and architecture/planning documents. On December 8, 2026 (US Eastern time), the demo was launched successfully in AWS Academy Learner Lab: SSH connected, an initial insecure file permissions assessment scored **20/100**, and after remediation the grader scored **100/100**. This is a manual instructor-operated validation, not a multi-student platform test. Full CloudFormation stack teardown and expiration behavior still require validation.
 
+## Architecture overview
+
+![Cloudx-CTF AWS architecture](ric-disposable-cyberlab/docs/cloudx-architecture.svg)
+
 ## Start here
 
 | Resource | What it contains |
@@ -66,3 +70,7 @@ A cybersecurity and cloud class capstone by Harrison Smith, developed through ha
 - [As-built and target AWS architecture](ric-disposable-cyberlab/docs/architecture.md)
 - [AWS cost estimate and budget controls](ric-disposable-cyberlab/docs/cost-analysis.md)
 - [Final capstone checklist and adoption plan](ric-disposable-cyberlab/docs/capstone-final-checklist.md)
+
+## Optional AWS configuration remediation (v0.2)
+
+Enable `EnableAwsSecurityChallenge=true` at stack creation to provision a detached training security group and an empty private S3 bucket. The AWS-native exercise and read-only API grader are new and await live validation. The default remains the previously tested Linux demo. [AWS module guide](ric-disposable-cyberlab/learner-lab-demo/AWS-SECURITY-MODULE.md).

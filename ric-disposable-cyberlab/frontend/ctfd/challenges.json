@@ -20,5 +20,16 @@
       "Inspect EC2 Details, Security, and Storage. Find metadata options and the attached root volume.",
       "The instance shutdown timer does not delete the whole CloudFormation stack. Explain which resources still need cleanup."
     ]
+  },
+  {
+    "name": "03 - AWS Least Privilege and Backup Protection",
+    "category": "AWS Security",
+    "value": 100,
+    "description": "**Beginner | AWS-native remediation | Supervised**\n\nThe optional Cloudx-CTF AWS security module provisions a detached practice security group and an empty private S3 backup bucket. Inspect only the resources listed in the assigned stack Outputs. Narrow inbound SSH on the training group to the designated management subnet `10.72.1.0/24` and enable versioning on the training bucket. Preserve encryption, all four public-access blocks and bucket-owner-enforced ownership. Keep the security group detached and the bucket empty. Do not change the instructor SSH group, attach the training group, upload objects, or disable security controls. Ask your instructor to run the read-only AWS grader and approve your completion.\n\nRequires EnableAwsSecurityChallenge=true. The current CTFd pilot still uses manually issued completion codes; it does not automatically launch or grade AWS sessions.",
+    "hints": [
+      "Look for TrainingSecurityGroupId and TrainingBackupBucketName in CloudFormation Outputs.",
+      "In EC2 Security Groups, inspect the inbound rule of the detached training group only. Restrict its IPv4 range to the specified management subnet.",
+      "In the assigned S3 bucket Properties, review Bucket Versioning. Keep all public access blocked and leave the bucket empty."
+    ]
   }
 ]

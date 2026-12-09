@@ -31,3 +31,7 @@ CTFd provides challenge catalog, teams, hints, persistent progress. An authentic
 
 ## Design trade-off
 Manual CloudFormation deployment avoids dependencies on restricted classroom IAM operations and proves IaC reproducibility. It sacrifices one-click self-service and complete automated teardown. Start with instructor-controlled pilot use; only offer self-service after secure identity binding, tenant isolation and lifecycle cleanup have been tested.
+
+## Optional v0.2 extension (not live-tested)
+
+With `EnableAwsSecurityChallenge=true`, CloudFormation adds a detached training security group in the VPC and an empty private S3 bucket. The actual EC2 instance continues to use its restricted instructor group. An independent, read-only AWS CLI grader checks specific resource state. See [AWS module guide](../learner-lab-demo/AWS-SECURITY-MODULE.md). No public bucket or attached overbroad group is created.
