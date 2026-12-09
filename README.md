@@ -10,6 +10,10 @@ I am building Cloudx-CTF to make hands-on labs easier to launch, assess, and cle
 
 ![Cloudx-CTF AWS architecture](ric-disposable-cyberlab/docs/cloudx-architecture.svg)
 
+## Recorded Linux permissions demonstration
+
+[Watch the 43-second AWS EC2 terminal demonstration](ric-disposable-cyberlab/docs/media/cloudx-permissions-demo.mp4) (MP4). This clip shows the permissions remediation and automated assessment. The recorded attempt scores **85/100** because the reflection check did not pass; the earlier separate live test achieved **100/100**. GitHub may open the video as a file rather than play it inline.
+
 ## Start here
 
 | Resource | What it contains |
