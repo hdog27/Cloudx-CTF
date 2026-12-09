@@ -51,6 +51,11 @@ Resources:
       InternetGatewayId: !Ref InternetGateway
   PublicSubnet:
     Type: AWS::EC2::Subnet
+    Metadata:
+      cfn-lint:
+        config:
+          ignore_checks:
+            - W3010 # Intentional: the tested Learner Lab t3.micro failed in us-east-1e.
     Properties:
       VpcId: !Ref LabVPC
       AvailabilityZone: us-east-1a

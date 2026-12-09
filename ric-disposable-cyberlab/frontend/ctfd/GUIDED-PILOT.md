@@ -3,10 +3,15 @@
 The default CloudFormation path preserves the validated Linux lab; the optional AWS module adds a new configuration exercise. Three standard CTFd challenge entries provide missions and free hints. The first uses the proven local Linux grader; the second is a read-only AWS configuration review requiring instructor validation, and the third covers optional AWS-native remediation. A completion code is manually issued after instructor approval. This is not automatic score submission or per-student authorization.
 
 ## Add entries to your existing CTFd
-From a local clone of this repo, use Python 3:
-```powershell
-python ric-disposable-cyberlab/frontend/ctfd/seed_challenges.py
+Use the **Proxmox guest hosting CTFd**, not a Windows PC or AWS EC2 instance. No Git clone or persistent installer is required. Open the guest's Linux console. With `curl` and Python 3 installed, download the two files into a temporary directory and run the seeder:
+
+```bash
+work=$(mktemp -d)
+base=https://raw.githubusercontent.com/hdog27/Cloudx-CTF/main/ric-disposable-cyberlab/frontend/ctfd
+curl -fsSL "$base/seed_challenges.py" -o "$work/seed_challenges.py" && curl -fsSL "$base/challenges.json" -o "$work/challenges.json" && python3 "$work/seed_challenges.py"
 ```
+
+The seeder is a one-time HTTPS API client, not a service. It writes challenge content to CTFd's existing database through its API. Your PC does not need to stay on.
 In CTFd as administrator, create an access token under Settings → Access Tokens. Enter it into the script's private prompt, not a chat or shell command. The script creates three **hidden** standard challenges with random instructor-only static completion codes and free hints. Review the entries, hints and flags in Admin Panel → Challenges, then publish only in a supervised pilot. Revoke the API token when done. Existing same-name challenges are skipped; if a run fails partway through, review the hidden entry in Admin Panel before retrying. No automatic writes to the hosted site occur until you run the script. Static codes are not bound to individual learners; do not use them as secure proof in a public competition.
 
 ## Local browser-based instructor console (optional)
