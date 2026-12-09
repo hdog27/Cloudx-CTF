@@ -1,5 +1,7 @@
 # Cloudx-CTF — working AWS Academy demo
 
+📸 **[Step-by-step AWS Academy Learner Lab setup (screenshots)](GETTING-STARTED.md)**
+
 This is the smallest demonstrable version: **launch a real temporary Linux EC2 lab, fix a file permission, automatically grade the actual machine state, produce a JSON report, and shut the instance down on a timer.**
 
 **This is an instructor-operated proof of concept, not a secure multi-student CTF.** It uses Amazon Linux 2023 and an existing AWS key pair; it intentionally does **not** create IAM roles (which are restricted in some AWS Academy sandboxes).
