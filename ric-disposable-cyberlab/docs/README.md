@@ -16,7 +16,8 @@
 - [Business problem](business-problem.md)
 - [Customer requirements](customer-requirements.md)
 - [Project overview](project-overview.md) — original project planning context
-- [Capstone completion checklist](capstone-final-checklist.md)
+- [Capstone completion checklist](capstone-final-checklist.md) — grading rubric, evidence and remaining tasks
+- [One-page customer adoption plan](customer-adoption-plan.md)
 - [Meeting notes](meeting-notes.md)
 - [Mentor feedback and roadmap](mentor-feedback-roadmap.md)
 - [Integration backlog](integration-backlog.md)

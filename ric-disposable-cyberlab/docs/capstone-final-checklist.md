@@ -1,41 +1,69 @@
 # Capstone completion pack — December 17, 2026
 
-## Scope and evidence
-- Verified in AWS Academy Learner Lab: CloudFormation deployment, Windows SSH, a 20/100 baseline, remediation (0644 → 0600), a 100/100 machine-state report, and EC2 observed in Terminated state.
-- The authorized edited recording is linked in the repository README. It intentionally shows 85/100: all technical checks pass, but the 40-character reflection requirement is not met. The separate 100/100 run remains valid evidence.
-- The deployment operator reports three live CTFd challenges with hints, manual completion codes, an illustrated guide with 11 images, incorrect-code feedback, and persistence after restart on Proxmox. This is not automated AWS integration.
-- Next evidence: live-test the optional AWS module, record actual stack deletion and confirm EBS/network/S3 cleanup; measure deployment duration; demonstrate CTFd entries and supervised grading.
-- Do not claim live customer pilot, integrated CTFd grades, automatic entire-stack destruction, AI grading, ScoutSuite or Pacu support, or production multi-student isolation.
+## Graded scope
+
+Based on CIS 350 Capstone Mentorship slides 4–7 and Week 12 slide 6. The final is December 17. The optional December 11 public event is not the regular final.
+
+| Evaluation category | Weight | Evidence / deliverable | Readiness |
+| --- | ---: | --- | --- |
+| Business problem and requirements | 20% | [Business case](business-problem.md), [requirements](customer-requirements.md), [adoption plan](customer-adoption-plan.md) | Written; customer confirmation pending |
+| Cloud architecture, technical design and validation | 20% | [Architecture](architecture.md), [template and deployment](../learner-lab-demo/GETTING-STARTED.md), [video](media/cloudx-permissions-demo.mp4) | Original Linux workflow verified; full deletion evidence pending |
+| Security, reliability and scalability | 10% | Architecture controls, constraints and design trade-off below | Documented; no multi-user load/isolation claim |
+| Innovation and emerging technology | 10% | Guided CTFd catalog, disposable AWS infrastructure, rule-based feedback and retry | Existing prototype evidence; no AI integration needed |
+| Cost analysis and optimization | 10% | [Unit cost and budget-preservation analysis](cost-analysis.md) | Estimate documented; observed usage pending |
+| Final professional presentation | 30% | Slides, demo, contributions and rehearsal | Pending |
+
+## Required evidence and remaining tasks
+
+- [x] Identify business need and potential stakeholders.
+- [x] Demonstrate the original AWS Learner Lab workflow and create reusable CloudFormation template.
+- [x] Prepare a single current architecture diagram.
+- [x] Document estimated costs, budget preservation and design trade-offs.
+- [x] Draft a one-page customer adoption plan and mentor impact recap.
+- [ ] Record full stack deletion and verify no project resources remain.
+- [ ] Capture actual Learner Lab budget/usage and deployment duration.
+- [ ] Compare one meaningful before-and-after measure. Separate lab evidence from estimated business impact.
+- [ ] Obtain named customer demo review and agree on a useful outcome; confirm actual owner and update the adoption plan.
+- [ ] Meet Wayne again, record real feedback and finalize the mentor impact recap.
+- [ ] Confirm each team member's actual contributions and one defensible design decision.
+- [ ] Complete slides and rehearse.
+
+The additional AWS-native exercise is a worthwhile optional strengthening of the demo; its live validation is pending. Advanced tools, more challenges, AI, integrated grading, automated self-service and production isolation are not explicit course requirements. Do not make them prerequisites for the final.
+
+## Validation evidence
+
+The original Linux lab reached CREATE_COMPLETE, accepted authorized SSH, and generated a 20/100 baseline and 100/100 repaired assessment. The 43-second video intentionally shows 85/100 when the reflection-length check fails. The instance was later observed Terminated; this is consistent with expiry but does not establish exact timer causation. Full stack deletion still needs evidence. The operator reports the three hosted CTFd challenges, hints, guide and restart persistence; automatic website-to-AWS grading is not implemented.
+
+## Measurement procedure for business value
+
+Use one equivalent authorized lab specification and compare manual versus template-assisted setup. Include the same completion condition: EC2 reachable, learner exercise initialized and initial grader runs. Record active operator minutes separately from total wall-clock time. Do not assume that stack CREATE_COMPLETE alone means the lab is ready.
+
+| Measurement | Manual setup | CloudFormation setup |
+| --- | --- | --- |
+| Active instructor minutes | Not measured | Not measured |
+| Total elapsed minutes | Not measured | Not measured |
+| Setup steps (define what counts) | Not measured | Not measured |
+| Initial grader result | Not measured | 20/100 verified in prior run |
+| Full deletion confirmed | Not measured | Pending |
+
+If manual setup cannot safely be repeated within time/budget, use the measured 20/100 to 100/100 rubric change as focused lab validation, explain that it measures task remediation rather than instructor savings, and request agreement on a future setup-effort pilot. No fabricated baseline or ROI.
+
+## Security, reliability and scalability talking points
+
+- Security: dedicated VPC, restricted instructor SSH, IMDSv2, encrypted root storage and fake data. No public privileged grader or student access to instructor credentials.
+- Reliability: reusable template, automated lint/tests, reset helper, explicit rubric and report, rollback behavior and manual full-stack cleanup.
+- Scalability: the same template can be reused for separate supervised sessions; no concurrent load test or production per-student isolation has been performed.
+- Trade-off: manual CloudFormation and instructor-led grading fit the limited classroom environment and avoid additional services, but require operator time. Automated launch, secure score binding and complete teardown remain future work.
 
 ## Final presentation outline
-1. Problem and customer: cybersecurity instructors need repeatable lab environments with less setup, reset and cleanup work. RIC and CCRI expressed preliminary interest; URI response pending (confirm status). Explain why educational training benefits.
-2. Requirements and success criteria: repeatable IaC, restricted access, repeatable assessment, budget and cleanup. Distinguish targets from actual results.
-3. As-built AWS architecture diagram (see architecture.md); explain CloudFormation, VPC, security group, EC2, encrypted EBS and local assessment.
-4. Demonstration: launch → SSH → baseline → remediate → grade → cleanup. Show 20/100 to 100/100; this measures task remediation, not instructor time savings. Record deployment duration and compare against a measured manual setup if possible.
-5. Security, reliability and scalability: instructor-only SSH, IMDSv2, encryption, reset, automatic EC2 termination and manual stack deletion. Discuss limits and next steps.
-6. Cost and budget: use cost-analysis.md; distinguish estimated AWS rates from actual Learner Lab consumption.
-7. Mentorship: Wayne Schmidt recommended one reproducible challenge, least privilege, learning/feedback loop and cleanup. Show which decisions are visible in the prototype and which remain future work.
-8. Customer adoption: one-page handover below; request stakeholder demo review and definition of success. No claim of deployment at RIC or CCRI.
-9. Contributions: each team member states their actual contribution and one architecture decision. Confirm Jordan's own work; do not assign invented contributions.
 
-## Rubric mapped to deliverables
-Business problem and requirements 20%; architecture/design/validation 20%; security/reliability/scalability 10%; innovation 10%; cost 10%; final presentation 30%. Source: CIS 350 Capstone Mentorship, slide 4. Week 12 slide 6 requires reusable templates, working Learner Lab demo and budget analysis. Optional public presentation December 11; regular final December 17.
+1. Business need and stakeholders; distinguish feedback from assumptions.
+2. Requirements, proposed business value and measurable outcome.
+3. Current architecture and why this design fits the customer.
+4. Working demo: deployment, challenge, remediation, grading and cleanup.
+5. Security, reliability, scalability and limitations.
+6. Cost estimate, actual observations if available and budget preservation.
+7. Mentor impact and actual team contributions.
+8. One-page adoption plan, customer review, next step.
 
-## One-page adoption plan (draft for stakeholder review)
-**Proposed owner:** Cybersecurity instructor or cyber-range administrator; ownership not confirmed.
-**First pilot:** A supervised session with one instructor and a small group using one disposable EC2 lab. Start with Linux permissions, then a guided AWS configuration review. Use fake training data only.
-**Cost:** approximately $0.05 per three-hour instance session for the modeled AWS resources, before excluded charges; confirm pricing and actual usage. Self-hosted CTFd costs and instructor time are separate.
-**Outside Learner Lab:** provision in an approved AWS account, establish instructor roles and scoped student access, account budget alerts, per-student isolation, reliable full-stack deletion, persistent authenticated assessment records and privacy review. Do not provide the current privileged instructor login to untrusted students.
-**Success measures:** launch time, successful rubric completion, reproducible reset, verified teardown, instructor setup effort compared with manual baseline. Agree targets and sample size with stakeholder.
-**First action:** present the verified demo to the proposed owner, collect feedback and obtain approval for a small pilot. No live adoption is claimed.
-
-## Before final
-- [ ] Confirm CloudFormation DELETE_COMPLETE and no remaining project resources.
-- [ ] Capture deployment duration, resource list and budget evidence.
-- [x] Install CTFd guided challenges and illustrated onboarding; persistence reported by deployment operator.
-- [ ] Live-test AWS-native module and grading; verify full cleanup.
-- [ ] Add hosted solutions and a secure server-side assessment path if feasible; do not require the student's PC to host services.
-- [ ] Request second mentor meeting and document actual feedback.
-- [ ] Ask a named customer contact to review the demo and agree on a useful measure.
-- [ ] Confirm each team member's contributions.
-- [ ] Prepare final slides and rehearsal; use the approved edited repository clip as evidence of partial-credit grading. Review sensitive identifiers before any additional publication.
+Supporting documents: [customer adoption plan](customer-adoption-plan.md), [mentor impact recap](meeting-notes.md), [cost analysis](cost-analysis.md). Future product work: [integration backlog](integration-backlog.md).
