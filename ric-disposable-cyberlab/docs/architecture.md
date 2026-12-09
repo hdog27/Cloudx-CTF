@@ -19,12 +19,12 @@ flowchart LR
         end
     end
     I -. manually reviews .-> GR
-    CTFD[Self-hosted CTFd / separate environment] -. planned pilot challenge listing .-> I
+    CTFD[Self-hosted CTFd / Proxmox] -. guided challenges and hints .-> I
 ```
 
 Verified: CloudFormation CREATE_COMPLETE, SSH from Windows, a 20/100 baseline, file mode 0644 → 0600 and 100/100 with reflection, JSON report, EC2 later observed Terminated. This is evidence from an instructor-operated lab, not a business pilot. Complete stack deletion still needs documented verification. Termination is consistent with the timer; exact cause/timing has not been independently checked.
 
-Security: dedicated VPC, public IPv4 restricted SSH, existing instructor key, IMDSv2 required, encrypted root volume; no separate IAM identity for students. Do not expose instructor SSH, privileged grading, or real secrets to untrusted learners. One instance is not multi-tenant isolation. A local instructor dashboard and CTFd challenge seed tooling are proposed pilot additions; deployment and integration require operator validation.
+Security: dedicated VPC, public IPv4 restricted SSH, existing instructor key, IMDSv2 required, encrypted root volume; no separate IAM identity for students. Do not expose instructor SSH, privileged grading, or real secrets to untrusted learners. One instance is not multi-tenant isolation. The deployment operator reports the guided CTFd catalog and onboarding are live on Proxmox and persist after restart. The portal provides manual completion codes; it does not invoke AWS graders or launch labs. The separate local instructor console is not required for the hosted portal.
 
 ## Target architecture (not implemented)
 CTFd provides challenge catalog, teams, hints, persistent progress. An authenticated launch/status API would create isolated per-student environments using least privilege and temporary credentials, track expiration, validate attempt-specific results and submit trusted completion records. A teardown worker would remove entire stacks; a separate persistent store would retain authorized reports. API Gateway, Lambda, EventBridge, Terraform and centralized telemetry are future options, not deployed services.

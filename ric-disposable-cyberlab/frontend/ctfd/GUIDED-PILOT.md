@@ -2,7 +2,11 @@
 
 The default CloudFormation path preserves the validated Linux lab; the optional AWS module adds a new configuration exercise. Three standard CTFd challenge entries provide missions and free hints. The first uses the proven local Linux grader; the second is a read-only AWS configuration review requiring instructor validation, and the third covers optional AWS-native remediation. A completion code is manually issued after instructor approval. This is not automatic score submission or per-student authorization.
 
-## Add entries to your existing CTFd
+## Deployment status (December 9, 2026)
+
+The deployment operator reports that the three entries and illustrated Getting Started page are live on the existing Proxmox-hosted CTFd site, and persisted after restart. The installer instructions below are for reproducing the catalog, not a required next step. The hosted platform does not require a Windows PC or the optional local console.
+
+## Add entries to a new or existing CTFd installation
 Use the **Proxmox guest hosting CTFd**, not a Windows PC or AWS EC2 instance. No Git clone or persistent installer is required. Open the guest's Linux console. With `curl` and Python 3 installed, download the two files into a temporary directory and run the seeder:
 
 ```bash
@@ -21,4 +25,4 @@ python ric-disposable-cyberlab/frontend/ctfd/lab_console.py --host NEW_PUBLIC_IP
 ```
 Open http://127.0.0.1:8765. Read the mission, expand hints/solution, and click Grade Me to run the existing instructor grader over SSH. Use your other SSH terminal to make changes as learner, and return to the instructor shell to reset. The browser binds only to loopback on the instructor workstation; do not proxy it publicly or expose it to students. No credentials or AWS public IPs are embedded. This is a separate local tool, not a CTFd plugin. Run with Python 3 and OpenSSH. No third-party dependencies.
 
-The new tools have not been exercised against the live CTFd installation or deployed AWS instance yet. Review them in a controlled pilot first.
+The deployed catalog has been tested by the deployment operator for hint access and incorrect-code feedback. The optional private console and automated website-to-AWS integration have not been validated live. Do not expose privileged endpoints or share AWS Academy credentials.

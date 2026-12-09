@@ -89,5 +89,5 @@ Also record screenshots of CloudFormation \`CREATE_COMPLETE\`, the grader's **be
 - Initial scope is a **single instructor-controlled host**, not an attackable red-team target; do not give the privileged EC2 login to untrusted students.
 - Grading happens inside the lab, not in CTFd. A centralized API and signed reports are future features.
 - The Linux exercise is intentionally trivial. There is no separate AI model, cross-cloud orchestration, or student IAM.
-- AWS Sandbox/Learner Lab role restrictions may block deployment. No live AWS test has been performed yet.
+- AWS Academy Learner Lab successfully hosted the original Linux demo in December 2026 (20/100 baseline, 100/100 after remediation, and a separate intentional 85/100 reflection-check demonstration). Optional v0.2 AWS resources still require live testing; role restrictions may block them.
 - Auto termination protects the major compute expense but does not guarantee zero remaining resources.

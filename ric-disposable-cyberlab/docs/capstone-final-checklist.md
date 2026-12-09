@@ -2,8 +2,9 @@
 
 ## Scope and evidence
 - Verified in AWS Academy Learner Lab: CloudFormation deployment, Windows SSH, a 20/100 baseline, remediation (0644 → 0600), a 100/100 machine-state report, and EC2 observed in Terminated state.
-- User recorded a private demonstration. The video is **not** included or uploaded here.
-- Next evidence: record actual stack deletion and confirm EBS/network cleanup; measure deployment duration (start and CREATE_COMPLETE timestamps); demonstrate the guided interface and CTFd entries if installed.
+- The authorized edited recording is linked in the repository README. It intentionally shows 85/100: all technical checks pass, but the 40-character reflection requirement is not met. The separate 100/100 run remains valid evidence.
+- The deployment operator reports three live CTFd challenges with hints, manual completion codes, an illustrated guide with 11 images, incorrect-code feedback, and persistence after restart on Proxmox. This is not automated AWS integration.
+- Next evidence: live-test the optional AWS module, record actual stack deletion and confirm EBS/network/S3 cleanup; measure deployment duration; demonstrate CTFd entries and supervised grading.
 - Do not claim live customer pilot, integrated CTFd grades, automatic entire-stack destruction, AI grading, ScoutSuite or Pacu support, or production multi-student isolation.
 
 ## Final presentation outline
@@ -31,8 +32,10 @@ Business problem and requirements 20%; architecture/design/validation 20%; secur
 ## Before final
 - [ ] Confirm CloudFormation DELETE_COMPLETE and no remaining project resources.
 - [ ] Capture deployment duration, resource list and budget evidence.
-- [ ] Install/test CTFd guided challenges and local instructor dashboard if time allows.
+- [x] Install CTFd guided challenges and illustrated onboarding; persistence reported by deployment operator.
+- [ ] Live-test AWS-native module and grading; verify full cleanup.
+- [ ] Add hosted solutions and a secure server-side assessment path if feasible; do not require the student's PC to host services.
 - [ ] Request second mentor meeting and document actual feedback.
 - [ ] Ask a named customer contact to review the demo and agree on a useful measure.
 - [ ] Confirm each team member's contributions.
-- [ ] Prepare final slides and rehearsal; keep video private until reviewed/redacted and explicitly approved for publication.
+- [ ] Prepare final slides and rehearsal; use the approved edited repository clip as evidence of partial-credit grading. Review sensitive identifiers before any additional publication.
