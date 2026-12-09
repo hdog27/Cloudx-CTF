@@ -44,7 +44,7 @@ def page(token, result=""):
 <details><summary>Hint 1 — Where should I look?</summary><p>Inspect the learner home directory for backups.</p></details>
 <details><summary>Hint 2 — Which commands help?</summary><p><code>ls -l</code> reveals permissions. Consider how <code>chmod</code> can remove group and other access.</p></details>
 <details><summary>Full solution (reveals the exercise)</summary><p>Inspect <code>legacy-backups/app.conf.bak</code>, change its mode to <code>600</code>, then write a reflection describing the exposure, repair and how to verify that the owner can still read it while an unrelated user cannot.</p></details>
-<form method="post" action="/grade"><input type="hidden" name="csrf" value="""" + token + """"><button>Grade Me</button></form>""" + result + """<p><small>Retry after fixing any failed criteria. Reset only in the instructor SSH shell with <code>sudo cloudx-reset</code>. The EC2 expiration timer continues running.</small></p></main></html>"""
+<form method="post" action="/grade"><input type="hidden" name="csrf" value='""" + token + """'><button>Grade Me</button></form>""" + result + """<p><small>Retry after fixing any failed criteria. Reset only in the instructor SSH shell with <code>sudo cloudx-reset</code>. The EC2 expiration timer continues running.</small></p></main></html>"""
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
