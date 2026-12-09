@@ -4,7 +4,7 @@ An AWS cyber-range prototype for temporary cybersecurity training labs.
 
 I am building Cloudx-CTF to make hands-on labs easier to launch, assess, and clean up. The first exercise focuses on Linux file permissions: give a learner an intentionally overexposed backup file, check the actual machine state after the repair, and produce a structured assessment report.
 
-**Status: prototype under development.** The repository contains a CloudFormation demo, a Python grader, validation tests, and architecture/planning documents. Live AWS deployment and end-to-end validation remain to be completed.
+**Status: working single-host AWS prototype; full CTFd integration remains under development.** The repository contains a CloudFormation demo, a Python grader, validation tests, and architecture/planning documents. On December 8, 2026 (US Eastern time), the demo was launched successfully in AWS Academy Learner Lab: SSH connected, an initial insecure file permissions assessment scored **20/100**, and after remediation the grader scored **100/100**. This is a manual instructor-operated validation, not a multi-student platform test. Full CloudFormation stack teardown and expiration behavior still require validation.
 
 ## Start here
 
@@ -38,11 +38,11 @@ The grader evaluates defined rules. Its reflection check measures length, not th
 | --- | --- |
 | Single-host Linux exercise | Template and grader are in the repository |
 | Automated validation | Grader tests and a CloudFormation lint/test workflow are included |
-| Live deployment evidence | Still to capture and verify |
+| Live deployment evidence | CloudFormation `CREATE_COMPLETE`, SSH and 20/100 → 100/100 grader confirmed in AWS Academy Learner Lab; expiration and stack teardown remain to be validated |
 | Multi-student platform | Future work; the current demo is instructor controlled |
 | Central launch API, CTFd integration, and full lifecycle automation | Broader platform direction, not completed demo features |
 
-The next milestone is one documented AWS run: successful deployment, before/after grading evidence, the generated report, and verified stack deletion. After that, the focus is reliable lifecycle management and a repeatable student workflow.
+The next milestone is finishing the documented AWS run with verified stack deletion and an instructor demonstration video. The CTFd Challenges page is not yet populated or integrated with the lab; student launch, hints, authenticated grading, and flag submission remain future work. Afterward, focus on reliable lifecycle management and a repeatable student workflow.
 
 ## Repository layout
 
