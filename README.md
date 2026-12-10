@@ -20,7 +20,7 @@ No service needs to run on your personal PC. The portal is hosted on Proxmox; la
 | --- | --- | --- |
 | Linux Security — Exposed Backup | Automated Linux state checks and reflection length | Live AWS tested |
 | AWS Lab Security Review | Instructor-reviewed configuration audit | Guided exercise |
-| AWS Least Privilege and Backup Protection | Read-only AWS API grader | AWS configuration assessment |
+| AWS Least Privilege and Backup Protection | Read-only AWS API grader | AWS configuration assessment |\n| Pacu EC2 Reconnaissance | Instructor-supervised read-only EC2 inventory | Installed by CloudFormation on the temporary EC2 host |
 
 The hosted CTFd platform has 20 challenges across Beginner, Intermediate and Hard, with progressive hints, guided solutions, instructor-issued completion codes and illustrated onboarding. The deployment operator confirmed the expanded catalog persisted after restart. [Explore the full catalog](ric-disposable-cyberlab/frontend/ctfd/EXPANDED-CATALOG.md). The CloudFormation template prepares the Linux workspaces and supports the AWS configuration exercises via `EnableAwsSecurityChallenge=true`. Automated website-to-AWS launch, grading, secure score submission and full stack cleanup remain development goals.
 
@@ -36,7 +36,7 @@ The recording intentionally shows **85/100**: three technical checks pass, but t
 | --- | --- |
 | [Getting Started](ric-disposable-cyberlab/learner-lab-demo/GETTING-STARTED.md) | Full illustrated deployment and SSH walkthrough |
 | [Architecture](ric-disposable-cyberlab/docs/architecture.md) | Current design, security boundaries and planned integration |
-| [AWS-native module](ric-disposable-cyberlab/learner-lab-demo/AWS-SECURITY-MODULE.md) | Optional security group and S3 exercise |
+| [AWS-native module](ric-disposable-cyberlab/learner-lab-demo/AWS-SECURITY-MODULE.md) | Security group and S3 exercise (enabled by default) |\n| [Pacu guide](ric-disposable-cyberlab/learner-lab-demo/PACU-GUIDE.md) | Pacu installation, credentials, safe read-only EC2 inventory and limitations |
 | [Instructor demo and grading](ric-disposable-cyberlab/learner-lab-demo/README.md) | Commands, reset, reports and cleanup |
 | [Cost analysis](ric-disposable-cyberlab/docs/cost-analysis.md) | Estimated AWS session costs |
 | [Documentation index](ric-disposable-cyberlab/docs/README.md) | Requirements, mentor notes, adoption plan and development backlog |
