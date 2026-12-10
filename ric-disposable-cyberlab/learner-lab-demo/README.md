@@ -4,7 +4,7 @@
 
 Deploy one temporary Amazon Linux EC2 lab for the Cloudx-CTF catalog. Use the original machine-state grader for challenge 01, the AWS configuration grader for challenge 03, and instructor review for the remaining exercises.
 
-**This is an instructor-operated proof of concept, not a secure multi-student CTF.** It uses Amazon Linux 2023 and an existing AWS key pair; it intentionally does **not** create IAM roles (which are restricted in some AWS Academy sandboxes).
+**This is an instructor-operated single-host lab, not an isolated multi-student environment.** It uses Amazon Linux 2023 and an existing AWS key pair; it intentionally does **not** create IAM roles (which are restricted in some AWS Academy sandboxes).
 
 ## One-time prerequisites
 
@@ -19,7 +19,7 @@ Deploy one temporary Amazon Linux EC2 lab for the Cloudx-CTF catalog. Use the or
 1. In Learner Lab, click **Start Lab** and open the linked **AWS Console** (not Builder ID).
 2. Open **CloudFormation → Create stack → With new resources (standard)**.
 3. Choose **Upload a template file** and upload [cloudx-demo.yaml](cloudx-demo.yaml).
-4. Stack name: `cloudx-ctf-demo`. Set **AllowedSshCidr** to your public IP plus `/32`; select an existing **key pair**; choose runtime within the budget; set `EnableAwsSecurityChallenge=true` for the full exercise set.
+4. Stack name: `cloudx-ctf-demo`. Set **AllowedSshCidr** to your public IP plus `/32`; select an existing **key pair**; choose runtime within the budget; keep `EnableAwsSecurityChallenge=true` (the default) for the full exercise set.
 5. Review the resources and create the stack. Do not grant IAM permissions unless you understand why AWS asks.
 6. Wait for `CREATE_COMPLETE`, then open stack **Outputs** for the instance public IP. The shell bootstrap can take another minute.
 
