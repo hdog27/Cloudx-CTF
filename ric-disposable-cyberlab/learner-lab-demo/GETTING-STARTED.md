@@ -181,6 +181,15 @@ sudo cloud-init status --wait
 sudo test -f /var/lib/cloudx-ctf/ready && echo READY
 ```
 
+When READY appears, verify the Pacu installation:
+
+```bash
+sudo cloudx-pacu-status
+cat /opt/cloudx-pacu/README.txt
+```
+
+Pacu is installed on this temporary EC2 instance, not on your personal computer. It is instructor-operated and requires temporary AWS Academy credentials entered interactively. Follow the [Pacu guide](PACU-GUIDE.md); do not run other Pacu modules beyond the documented read-only EC2 inventory exercise.
+
 When READY appears, run `sudo cloudx-grade` for the initial challenge 01 score. Then enter the learner shell:
 
 ```bash
