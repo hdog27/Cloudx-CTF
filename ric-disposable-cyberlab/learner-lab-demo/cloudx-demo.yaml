@@ -166,6 +166,7 @@ Resources:
           set -euo pipefail
           exec > >(tee -a /var/log/cloudx-bootstrap.log) 2>&1
           echo 'Bootstrapping Cloudx-CTF permissions exercise'
+          systemd-run --unit=cloudx-expire --on-active=${RuntimeMinutes}m /usr/sbin/shutdown -h now
           id learner >/dev/null 2>&1 || useradd -m -s /bin/bash learner
           id observer >/dev/null 2>&1 || useradd -m -s /bin/bash observer
           chmod 0755 /home/learner
@@ -320,6 +321,7 @@ Resources:
           test "$(id -u)" -eq 0 || { echo 'Run sudo cloudx-reset' >&2; exit 1; }
           chmod 0644 /home/learner/legacy-backups/app.conf.bak
           rm -f /home/learner/reflection.txt
+          rm -f /var/lib/cloudx-progress/latest.txt
           echo 'Challenge reset to world-readable demo backup; run as learner to fix it.'
           RESET_SHELL
           chmod 0755 /usr/local/bin/cloudx-reset
@@ -468,7 +470,6 @@ Resources:
           chmod 0755 /usr/local/bin/cloudx-pacu-status
           # Stop AND terminate the EC2 instance after the chosen time limit.
           # This does not delete the CloudFormation stack or its networking resources.
-          systemd-run --unit=cloudx-expire --on-active=${RuntimeMinutes}m /usr/sbin/shutdown -h now
           touch /var/lib/cloudx-ctf/ready
           echo 'Cloudx-CTF initialized; instructor: sudo cloudx-grade'
 Outputs:
