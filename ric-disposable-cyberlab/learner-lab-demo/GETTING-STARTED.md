@@ -18,7 +18,49 @@
 5. Ask the instructor to run the appropriate grader or review your findings. After approval, enter the instructor-issued completion code on the challenge page.
 6. Tell the instructor when you have finished so the assigned lab can be reset or removed.
 
+New to SSH or Linux? Read the [Linux terminal quick reference](#linux-terminal-quick-reference-student) immediately below.
+
 **Already assigned a lab? Stop here.** The following provisioning guide is for operators. The current pilot does not automatically provision labs or award website points from grader results. Shared completion codes are intended only for supervised use. Students without a lab should contact their instructor.
+
+## Linux terminal quick reference (student)
+
+For the current supervised Linux lab, ask the instructor to open the learner shell. Run these commands inside that shell, not on your own Windows or macOS computer.
+
+| Command | Purpose |
+| --- | --- |
+| `whoami` | Confirm which Linux user you are (expect learner). |
+| `pwd` | Show your current directory. |
+| `ls` / `ls -l` | List files / show permissions, owners and other details. |
+| `cd DIRECTORY` | Enter a directory by replacing DIRECTORY with its name. |
+| `cd ..` / `cd ~` | Move up one directory / return to your home directory. |
+| `cat README-LAB.txt` | Read the challenge instructions from your home directory. |
+| `cat FILENAME` | Read a training file, replacing FILENAME with its actual name. |
+| `ls -l FILENAME` | Inspect a training file's permissions before and after a change. |
+
+### Submit your explanation
+
+From the learner shell, create the reflection file with your own explanation (replace the quoted example text):
+
+```bash
+printf '%s\n' 'Describe the weakness, what you changed, and how you would verify legitimate access.' > ~/reflection.txt
+cat ~/reflection.txt
+wc -m ~/reflection.txt
+```
+
+Use at least 40 characters of meaningful explanation after trimming whitespace. The automated grader checks the length, not the accuracy; the instructor reviews the content. The example is a prompt, not an acceptable completed reflection.
+
+### Instructor: assess and approve
+
+After the learner finishes, return to the instructor shell with `exit` (from the learner shell only). Run:
+
+```bash
+sudo cloudx-grade
+sudo cat /var/lib/cloudx-ctf/reports/latest-report.json
+```
+
+Review the score and failed criteria. Return to the learner shell if changes are required. Issue the CTFd completion code only after the learner meets the requirements and you review their explanation. The simulated flag inside the backup is not that code.
+
+For a fresh supervised attempt, use `sudo cloudx-reset` in the instructor shell. This resets permissions and removes the previous reflection; the EC2 expiry timer continues running. Do not give learners your privileged SSH key or administrator credentials.
 
 ## Instructor deployment guide
 
