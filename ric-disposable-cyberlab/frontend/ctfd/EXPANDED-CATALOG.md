@@ -1,6 +1,6 @@
 # Cloudx-CTF expanded challenge catalog
 
-17 additional exercises supplement the three existing challenges, for 20 total catalog entries. The CloudFormation template deploys the AWS security resources needed for challenges 03 and 14–16 by default. Completion is instructor-assessed. See [hint policy](HINT-POLICY.md) for point deductions. ScoutSuite and Pacu activities use synthetic report-analysis/tabletop scenarios.
+17 additional exercises supplement the three existing challenges, for 20 total catalog entries. The CloudFormation template deploys the AWS security resources needed for challenges 03 and 14–16 by default. Completion is instructor-assessed. See [hint policy](HINT-POLICY.md) for point deductions. Challenges 17, 18 and 20 use synthetic evidence-analysis scenarios. Challenge 19 is a hands-on Pacu introduction limited to instructor-supervised, read-only EC2 enumeration; it is not yet an exploitation exercise.
 
 Linux exercises run as learner on the assigned lab host; the template supplies the synthetic auth.log for challenge 07, while students create files that are part of challenges 04–06 and 08. AWS exercises use resources provisioned by the same stack. Challenges 17–20 are self-contained offline analysis exercises in CTFd. No completion codes are included here.
 
