@@ -101,7 +101,7 @@ Estimated attempt cost =
   + transfer/storage charges, if applicable
 ```
 
-Also record screenshots of CloudFormation `CREATE_COMPLETE`, the grader's **before/after scores**, and `DELETE_COMPLETE`.
+Also record screenshots of CloudFormation `CREATE_COMPLETE`, the grader's **before/after scores**, Pacu installation status, and `DELETE_COMPLETE`. Pacu adds package download time and some disk use during bootstrap; it creates no additional EC2 instance or separate AWS service charge. The EC2 runtime and EBS/public IPv4 costs remain the main modeled costs.
 
 ## Important limitations
 
