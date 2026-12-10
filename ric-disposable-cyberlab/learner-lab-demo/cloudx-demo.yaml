@@ -1,11 +1,11 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: 'Cloudx-CTF - 20-challenge training environment with Linux workspaces and optional AWS security module'
+Description: 'Cloudx-CTF - complete 20-challenge training environment'
 Parameters:
   EnableAwsSecurityChallenge:
     Type: String
-    Default: 'false'
+    Default: 'true'
     AllowedValues: ['true', 'false']
-    Description: Optional AWS configuration exercise. Creates a detached training security group and empty private S3 bucket.
+    Description: Deploy the AWS training security group and private S3 bucket required for challenges 03 and 14-16. Keep true for the complete 20-challenge lab.
   ExistingKeyPair:
     Type: AWS::EC2::KeyPair::KeyName
     Default: vockey
@@ -192,16 +192,14 @@ Resources:
           5. Exit to the instructor shell: exit
           6. Run: sudo cloudx-grade
           
-          Additional exercises: cat /opt/cloudx-ctf/catalog.txt
           Teacher reset (challenge 01 only): sudo cloudx-reset
           Reports: sudo cat /var/lib/cloudx-ctf/reports/latest-report.json
           IMPORTANT: This environment is instructor-operated; not safe for
           untrusted learners or actual exploitable VM challenges.
           INSTRUCTIONS
-          # Independent learner workspaces; original backup exercise is unchanged.
-          for n in 04 05 06 07 08; do
-            install -d -o learner -g learner -m 0755 "/home/learner/cloudx-practice-$n"
-          done
+          # Challenge 07 uses a supplied synthetic log. Other Linux challenges
+          # create their own files as part of the exercise objectives.
+          install -d -o learner -g learner -m 0755 /home/learner/cloudx-practice-07
           cat > /home/learner/cloudx-practice-07/auth.log <<'CLOUDX_LOG'
           09:00 login success learner
           09:01 login failure demo
@@ -211,20 +209,6 @@ Resources:
           CLOUDX_LOG
           chown learner:learner /home/learner/cloudx-practice-07/auth.log
           chmod 0644 /home/learner/cloudx-practice-07/auth.log
-          install -d -o root -g root -m 0755 /opt/cloudx-ctf
-          cat > /opt/cloudx-ctf/catalog.txt <<'CLOUDX_CATALOG'
-          Cloudx-CTF - 20 challenges
-          01: Linux backup permissions (~/legacy-backups; instructor cloudx-grade).
-          04-08: Linux practice directories ~/cloudx-practice-04 through -08.
-          07: auth.log is supplied; run cd ~/cloudx-practice-07 before analysis.
-          02, 09-13: inspect your assigned AWS stack and its existing resources.
-          03, 14-16: require EnableAwsSecurityChallenge=true.
-          16: complete 03 before reviewing intentional configuration drift.
-          17-20: offline policy and report analysis in the website challenge descriptions.
-          Open https://ctf.hmax.space/challenges for tasks, hints and completion.
-          Instructor reviews new exercises and provides completion codes.
-          CLOUDX_CATALOG
-          chmod 0644 /opt/cloudx-ctf/catalog.txt
           chown learner:learner /home/learner/README-LAB.txt
           chmod 0644 /home/learner/README-LAB.txt
           cat > /usr/local/bin/cloudx-grade <<'GRADER_PYTHON'
@@ -348,9 +332,6 @@ Outputs:
   Challenge:
     Description: Open an instructor SSH session, then run sudo su - learner.
     Value: "cat README-LAB.txt"
-  Catalog:
-    Description: In the learner shell, read the exercise map.
-    Value: "cat /opt/cloudx-ctf/catalog.txt"
   Cleanup:
     Description: Delete the CloudFormation stack after testing, even if EC2 auto-terminates.
     Value: "aws cloudformation delete-stack --stack-name cloudx-ctf-demo --region us-east-1"
