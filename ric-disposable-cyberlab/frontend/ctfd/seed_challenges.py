@@ -26,6 +26,36 @@ def api(base, token, method, path, payload=None):
         raise RuntimeError(f"CTFd API rejected {method} {path}")
     return result["data"]
 
+def create_ordered_hints(base, token, challenge_id, hints, solution):
+    """Create two sequential hints and a solution that requires both hints."""
+    if len(hints) < 2 or not solution:
+        raise ValueError("Each challenge needs at least two hints and a full solution")
+
+    first = api(base, token, "POST", "/hints", {
+        "challenge_id": challenge_id,
+        "title": "Hint 1 (5 points)",
+        "content": hints[0],
+        "cost": 5,
+        "type": "standard",
+    })
+    second = api(base, token, "POST", "/hints", {
+        "challenge_id": challenge_id,
+        "title": "Hint 2 (10 points)",
+        "content": "\\n\\n".join(hints[1:]),
+        "cost": 10,
+        "type": "standard",
+        "requirements": {"prerequisites": [first["id"]]},
+    })
+    api(base, token, "POST", "/hints", {
+        "challenge_id": challenge_id,
+        "title": "Full solution (20 points)",
+        "content": "Full solution:\\n\\n" + solution,
+        "cost": 20,
+        "type": "standard",
+        "requirements": {"prerequisites": [first["id"], second["id"]]},
+    })
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="https://ctf.hmax.space")
@@ -51,11 +81,7 @@ def main():
         # Independent randomly generated instructor-only code, never the planted discovery flag.
         code = "CLOUDX{" + secrets.token_hex(24) + "}"
         api(base, token, "POST", "/flags", {"challenge_id": cid, "type": "static", "content": code, "data": ""})
-        hints = item["hints"]
-        if len(hints) < 2 or not item.get("solution"):
-            raise ValueError("Each challenge needs two hints and a solution")
-        for hint, cost in [(hints[0], 5), ("\n\n".join(hints[1:]), 10), ("Full solution:\n\n" + item["solution"], 20)]:
-            api(base, token, "POST", "/hints", {"challenge_id": cid, "content": hint, "cost": cost, "type": "standard"})
+        create_ordered_hints(base, token, cid, item["hints"], item["solution"])
         print("Created hidden challenge:", item["name"], "(ID", str(cid) + ")")
         print("Review the description, hints and flag in Admin Panel; publish only for supervised pilot use.")
     print("Done. Codes are visible to administrators in CTFd, not printed here.")
