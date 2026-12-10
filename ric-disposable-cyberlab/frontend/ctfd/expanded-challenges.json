@@ -166,7 +166,10 @@
       "Intentional exercise drift is different from unexpected production drift."
     ],
     "solution": "Template baseline group 10.72.0.0/16 and versioning not enabled; expected repaired group 10.72.1.0/24 and Enabled versioning. Instructor reviews actual evidence and proposed version-controlled template correction.",
-    "difficulty": "Hard"
+    "difficulty": "Hard",
+    "prerequisites": [
+      "03 - AWS Least Privilege and Backup Protection"
+    ]
   },
   {
     "name": "17 - IAM Policy Review",
