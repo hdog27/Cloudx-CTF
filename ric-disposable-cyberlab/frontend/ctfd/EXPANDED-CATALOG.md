@@ -2,7 +2,7 @@
 
 17 additional exercises supplement the three existing challenges, for 20 total catalog entries. No additional AWS resources are required beyond the current optional module. Completion is instructor-assessed. See [hint policy](HINT-POLICY.md) for point deductions. ScoutSuite and Pacu activities use synthetic report-analysis/tabletop scenarios.
 
-Linux exercises run as learner in separate home-directory practice folders. AWS exercises are read-only on the assigned stack. Offline exercises require no cloud resources. No completion codes are included here.
+Linux exercises run as learner on the assigned lab host; the template supplies the synthetic auth.log for challenge 07, while students create files that are part of challenges 04–06 and 08. AWS exercises use resources provisioned by the same stack. Challenges 17–20 are self-contained offline analysis exercises in CTFd. No completion codes are included here.
 
 ## 04 - Private Workspace
 
@@ -254,7 +254,7 @@ Offline synthetic exercise. Review these two fictional permissions: (A) s3:GetOb
 
 **Intermediate | Evidence analysis**
 
-Offline synthetic findings, NOT actual ScoutSuite output: [A] empty training bucket has all public blocks enabled; [B] fictional backup bucket allows public reads; [C] detached training group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation and specify validation evidence. Read the official ScoutSuite project: https://github.com/nccgroup/ScoutSuite. A live scan requires instructor approval and scoped read-only access.
+Offline synthetic findings, simulated ScoutSuite-style findings: [A] empty training bucket has all public blocks enabled; [B] fictional backup bucket allows public reads; [C] detached training group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation and specify validation evidence. Read the official ScoutSuite project: https://github.com/nccgroup/ScoutSuite. A live scan requires instructor approval and scoped read-only access.
 
 **Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.
 
@@ -271,7 +271,7 @@ Offline synthetic findings, NOT actual ScoutSuite output: [A] empty training buc
 
 **Hard | Evidence analysis**
 
-Offline tabletop using fictional authorized assessment observations, NOT actual Pacu output: a training assessment recorded an overly broad role, an unapproved configuration change, and a denied action. Prepare a defensive incident debrief: identify exposure, evidence to retain, containment, and how to verify least privilege. Read the official project overview: https://github.com/RhinoSecurityLabs/pacu. No live exploitation, credentials or account changes are required.
+Offline tabletop using fictional authorized assessment observations, simulated Pacu-style assessment observations: a training assessment recorded an overly broad role, an unapproved configuration change, and a denied action. Prepare a defensive incident debrief: identify exposure, evidence to retain, containment, and how to verify least privilege. Read the official project overview: https://github.com/RhinoSecurityLabs/pacu. No live exploitation, credentials or account changes are required.
 
 **Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.
 
