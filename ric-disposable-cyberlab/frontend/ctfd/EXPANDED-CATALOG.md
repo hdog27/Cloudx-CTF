@@ -248,39 +248,50 @@ Offline synthetic exercise. Review these two fictional permissions: (A) s3:GetOb
 
 **Instructor acceptance / solution:** A is narrower in action and resource. Confirm bucket/object policy, identity, and any additional permissions required in a real authorized environment.
 
-## 18 - ScoutSuite Findings Triage
+## 18 - AWS Security Findings Triage
 
-**Intermediate · Professional Tools — Report Analysis**
+**Intermediate · AWS Security Analysis**
 
 **Intermediate | Evidence analysis**
 
-Offline synthetic findings, simulated ScoutSuite-style findings: [A] empty training bucket has all public blocks enabled; [B] fictional backup bucket allows public reads; [C] detached training group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation and specify validation evidence. Read the official ScoutSuite project: https://github.com/nccgroup/ScoutSuite. A live scan requires instructor approval and scoped read-only access.
+Review three fictional AWS security findings: [A] an empty training bucket has all public-access blocks enabled; [B] a fictional backup bucket allows public reads; [C] a detached training security group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation, and specify the evidence needed to verify each fix. This is a self-contained tabletop exercise; it does not require ScoutSuite or another installed scanner.
 
-**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.
+**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the supplied fictional evidence.
 
 **Hints**
 - Differentiate a real exposure from a protected resource.
-- Consider whether the security group is attached.
-- Validate the actual resource after remediation.
+- Consider whether the security group is attached to a workload.
+- Validate the actual resource state after remediation; don't infer compromise from a configuration finding.
 
-**Instructor acceptance / solution:** B is the immediate exposure concern; C is a defense-in-depth finding requiring scope correction; A is a passing control. Explain assumptions, recommend blocking public access and verifying effective permissions. Synthetic exercise, not live tool integration.
+**Instructor acceptance / solution:** B is the immediate exposure concern because public reads are allowed. C is a defense-in-depth finding requiring scope correction, but it is detached and not attached to a workload. A is a passing control. Explain assumptions, recommend blocking public access and verifying effective permissions. This is a synthetic evidence exercise.
 
-## 19 - Pacu Assessment Debrief
+## 19 - Pacu EC2 Reconnaissance
 
-**Hard · Professional Tools — Report Analysis**
+**Hard · Professional Tools — Pacu**
 
-**Hard | Evidence analysis**
+**Hard | Hands-on AWS reconnaissance | Instructor-supervised**
 
-Offline tabletop using fictional authorized assessment observations, simulated Pacu-style assessment observations: a training assessment recorded an overly broad role, an unapproved configuration change, and a denied action. Prepare a defensive incident debrief: identify exposure, evidence to retain, containment, and how to verify least privilege. Read the official project overview: https://github.com/RhinoSecurityLabs/pacu. No live exploitation, credentials or account changes are required.
+Pacu is installed automatically on the temporary Cloudx-CTF EC2 instance. Use it to perform a read-only inventory of the authorized AWS Academy Learner Lab account, then identify the resources belonging to the Cloudx-CTF stack.
 
-**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.
+**Instructor setup:** Confirm the active Learner Lab is the authorized Cloudx-CTF sandbox. Pacu does not receive credentials automatically. The instructor runs Pacu as `ec2-user`, creates a session, and enters the temporary AWS Academy Access Key ID, Secret Access Key, and Session Token using Pacu's interactive `set_keys` prompt. Never put credentials in commands, screenshots or files.
 
-**Hints**
-- Distinguish a denied action from a successful change.
-- Use audit evidence to establish scope.
-- Containment and verification are separate phases.
+**Exercise commands:**
 
-**Instructor acceptance / solution:** Prioritize the confirmed unauthorized change and overly broad role; preserve relevant audit events, scope affected resources, revoke unauthorized access through approved procedures, restore reviewed configuration, and verify permissions. Do not claim a denied action succeeded. This is a tabletop, not an installed Pacu lab.
+```text
+pacu
+set_keys
+set_regions us-east-1
+list
+help ec2__enum
+run ec2__enum --regions us-east-1 --instances --security-groups --subnets --vpcs
+data EC2
+```
+
+Identify the Cloudx-CTF EC2 instance, VPC, subnet, and instructor security group. Compare their IDs and tags with the assigned CloudFormation stack's Resources and Outputs. Record any AccessDenied results and explain why denied enumeration does not prove a resource is absent.
+
+**Safety boundary:** Run only the documented read-only `ec2__enum` module. Pacu contains modules capable of modifying AWS resources; do not run privilege-escalation, persistence, IAM modification, data-access, exfiltration, or destructive modules. Learner Lab credentials are not restricted to this CloudFormation stack; enumeration may show other EC2 resources in the active Learner Lab account. The instructor must confirm the account scope and supervise the exercise. Pacu stores session credentials locally on the temporary EC2 host. Delete the complete CloudFormation stack after the exercise.
+
+**Completion:** Submit the resource inventory and explain the scope and limitations to the instructor. The instructor reviews the evidence and issues the CTFd completion code.
 
 ## 20 - Cloud Incident Evidence and Handover
 
