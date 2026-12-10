@@ -24,10 +24,10 @@ class CloudFormationTemplateContractTests(unittest.TestCase):
     def test_cloud_init_user_data_is_under_16k_and_valid_bash(self):
         import subprocess
         template = (ROOT / "cloudx-demo.yaml").read_text(encoding="utf-8")
-        start = template.index("        Fn::Base64: !Sub |\\n") + len("        Fn::Base64: !Sub |\\n")
-        end = template.index("\\nOutputs:", start)
+        start = template.index("        Fn::Base64: !Sub |\n") + len("        Fn::Base64: !Sub |\n")
+        end = template.index("\nOutputs:", start)
         block = template[start:end]
-        script = "\\n".join(
+        script = "\n".join(
             line[10:] if line.startswith("          ") else line
             for line in block.splitlines()
         )
