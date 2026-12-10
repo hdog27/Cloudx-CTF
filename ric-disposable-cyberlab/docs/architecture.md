@@ -24,4 +24,4 @@ CloudFormation installs Pacu on the temporary Amazon Linux EC2 host in an isolat
 
 ## AWS configuration module
 
-With `EnableAwsSecurityChallenge=true`, CloudFormation adds a detached training security group in the VPC and an empty private S3 bucket. The actual EC2 instance continues to use its restricted instructor group. An independent, read-only AWS CLI grader checks specific resource state. See [AWS module guide](../learner-lab-demo/AWS-SECURITY-MODULE.md). No public bucket or attached overbroad group is created.
+With `EnableAwsSecurityChallenge=true` (the default), CloudFormation adds a detached training security group in the VPC and an empty private S3 bucket. The actual EC2 instance continues to use its restricted instructor group. An independent, read-only AWS CLI grader checks specific resource state. See [AWS module guide](../learner-lab-demo/AWS-SECURITY-MODULE.md). No public bucket or attached overbroad group is created.
