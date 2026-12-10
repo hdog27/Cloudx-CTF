@@ -56,6 +56,8 @@ def main():
                           b("get-bucket-versioning"), b("get-bucket-encryption")["ServerSideEncryptionConfiguration"],
                           b("get-bucket-ownership-controls")["OwnershipControls"])
         print(json.dumps(report, indent=2))
+        if report['complete']:
+            print('Completion flag: CLOUDX{red-fox}')
     except (subprocess.SubprocessError, OSError, KeyError, IndexError, ValueError) as exc:
         p.exit(1, "Assessment unavailable. Confirm the optional module is deployed and your approved lab credentials permit the read-only APIs (" + type(exc).__name__ + "). Do not bypass restrictions.\n")
 if __name__ == "__main__":
