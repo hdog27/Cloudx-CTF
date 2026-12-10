@@ -317,6 +317,57 @@ Resources:
           chmod 0755 /usr/local/bin/cloudx-reset
           mkdir -p /var/lib/cloudx-ctf/reports
           chmod 0700 /var/lib/cloudx-ctf /var/lib/cloudx-ctf/reports
+          # Install Pacu in an isolated Python virtual environment. Keep it
+          # separate from the Amazon Linux system Python and AWS CLI packages.
+          mkdir -p /opt/cloudx-pacu
+          cat > /opt/cloudx-pacu/README.txt <<'PACU_README'
+          Cloudx-CTF Pacu guide
+          Pacu is installed at /usr/local/bin/pacu.
+          Check installation: sudo cloudx-pacu-status
+          Run as the instructor account ec2-user only. Do not share this shell.
+          Pacu does not receive an EC2 instance role or credentials automatically.
+          Use only temporary AWS Academy Learner Lab credentials for this lab.
+          In Pacu, create a session, then run set_keys and enter the temporary
+          Access Key ID, Secret Access Key, and Session Token interactively.
+          Set the region with: set_regions us-east-1
+          Safe exercise module only:
+            help ec2__enum
+            run ec2__enum --regions us-east-1 --instances --security-groups --subnets --vpcs
+            data EC2
+          ec2__enum performs read-only EC2 inventory, but it enumerates all EC2
+          resources visible in the Learner Lab account in us-east-1, not only this
+          CloudFormation stack. Use only a dedicated authorized Learner Lab.
+          Do not run privilege escalation, persistence, IAM modification, data
+          access, exfiltration, or destructive modules. Never save credentials
+          in shell commands, scripts, screenshots, GitHub, or the CTFd website.
+          Pacu stores session data locally under the account running it. The
+          instance is temporary; delete the complete CloudFormation stack after
+          the exercise. The instructor must supervise use of Pacu.
+          PACU_README
+          if dnf install -y python3 python3-pip >> /var/log/cloudx-pacu-install.log 2>&1 \
+            && python3 -m venv /opt/cloudx-pacu/venv >> /var/log/cloudx-pacu-install.log 2>&1 \
+            && /opt/cloudx-pacu/venv/bin/python -m pip install --no-cache-dir --upgrade pip >> /var/log/cloudx-pacu-install.log 2>&1 \
+            && /opt/cloudx-pacu/venv/bin/python -m pip install --no-cache-dir --upgrade pacu >> /var/log/cloudx-pacu-install.log 2>&1 \
+            && /opt/cloudx-pacu/venv/bin/pacu --help >> /var/log/cloudx-pacu-install.log 2>&1; then
+            ln -sfn /opt/cloudx-pacu/venv/bin/pacu /usr/local/bin/pacu
+            touch /var/log/cloudx-pacu-install.ready
+            echo 'Pacu installed and CLI help check passed.'
+          else
+            touch /var/log/cloudx-pacu-install.failed
+            echo 'Pacu installation failed; see /var/log/cloudx-pacu-install.log.'
+          fi
+          cat > /usr/local/bin/cloudx-pacu-status <<'PACU_STATUS'
+          #!/bin/bash
+          if [[ -x /opt/cloudx-pacu/venv/bin/pacu && -f /var/log/cloudx-pacu-install.ready ]]; then
+            echo 'Pacu is installed.'
+            /opt/cloudx-pacu/venv/bin/pacu --help >/dev/null 2>&1 && echo 'Pacu CLI starts successfully.'
+          else
+            echo 'Pacu installation did not complete.'
+            tail -n 40 /var/log/cloudx-pacu-install.log 2>/dev/null || true
+            exit 1
+          fi
+          PACU_STATUS
+          chmod 0755 /usr/local/bin/cloudx-pacu-status
           # Stop AND terminate the EC2 instance after the chosen time limit.
           # This does not delete the CloudFormation stack or its networking resources.
           systemd-run --unit=cloudx-expire --on-active=${RuntimeMinutes}m /usr/sbin/shutdown -h now
@@ -335,6 +386,12 @@ Outputs:
   Cleanup:
     Description: Delete the CloudFormation stack after testing, even if EC2 auto-terminates.
     Value: "aws cloudformation delete-stack --stack-name cloudx-ctf-demo --region us-east-1"
+  PacuStatus:
+    Description: Run this command over SSH to verify Pacu installation.
+    Value: "sudo cloudx-pacu-status"
+  PacuGuide:
+    Description: Read the installed Pacu usage and safety guide over SSH.
+    Value: "cat /opt/cloudx-pacu/README.txt"
   TrainingSecurityGroupId:
     Condition: DeployAwsSecurityChallenge
     Description: Detached exercise security group ID; do not attach to EC2.
