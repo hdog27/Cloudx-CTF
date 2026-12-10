@@ -174,14 +174,22 @@ ssh -i ~/Downloads/YOUR_PRIVATE_KEY.pem ec2-user@PUBLIC_IP
 
 Replace filenames and addresses with your own values. Never commit a private key to this repository.
 
-Once connected:
+Once connected, run as instructor:
 
 ```bash
-cat /home/learner/README-LAB.txt
-sudo cloudx-grade
+sudo cloud-init status --wait
+sudo test -f /var/lib/cloudx-ctf/ready && echo READY
 ```
 
-Wait for `sudo cloud-init status --wait` and confirm `sudo test -f /var/lib/cloudx-ctf/ready && echo READY` before starting. Enter the learner shell with `sudo su - learner` and read `cat /opt/cloudx-ctf/catalog.txt` to find the exercise workspaces. Follow the lab instructions to correct the permissions, provide a learner reflection, and re-run the grader. See the [full demo walkthrough](README.md) for the example commands and report location.
+When READY appears, run `sudo cloudx-grade` for the initial challenge 01 score. Then enter the learner shell:
+
+```bash
+sudo su - learner
+cat ~/README-LAB.txt
+cat /opt/cloudx-ctf/catalog.txt
+```
+
+Follow the lab instructions to correct the permissions, provide a learner reflection, and return to the instructor shell with `exit` before re-running the grader. See the [full demo walkthrough](README.md) for the example commands and report location.
 
 [Watch the 43-second demonstration](../docs/media/cloudx-permissions-demo.mp4): the grader intentionally withholds reflection points to demonstrate partial-credit assessment. A separate test achieved 100/100.
 
