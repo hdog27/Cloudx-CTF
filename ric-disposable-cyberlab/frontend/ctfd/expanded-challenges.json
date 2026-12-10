@@ -42,13 +42,13 @@
     "name": "07 - Linux Log Triage",
     "category": "Linux Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise**\n\nIn ~/cloudx-practice-07, save this synthetic log as auth.log:\n09:00 login success learner\n09:01 login failure demo\n09:02 login failure demo\n09:03 login success learner\n09:04 login failure demo\nCount failed logins and identify the affected account. Explain why the log alone does not establish a compromise.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nIn ~/cloudx-practice-07, open the supplied synthetic auth.log (or create it from the following lines if using an older lab):\n09:00 login success learner\n09:01 login failure demo\n09:02 login failure demo\n09:03 login success learner\n09:04 login failure demo\nCount failed logins and identify the affected account. Explain why the log alone does not establish a compromise.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "grep can filter matching lines.",
       "grep -c counts matching lines.",
       "Separate observations from conclusions."
     ],
-    "solution": "grep 'login failure' auth.log; grep -c 'login failure' auth.log. Expected 3 failures for demo. This synthetic evidence does not prove successful compromise.",
+    "solution": "cd ~/cloudx-practice-07; grep 'login failure' auth.log; grep -c 'login failure' auth.log. Expected 3 failures for demo. This synthetic evidence does not prove successful compromise.",
     "difficulty": "Intermediate"
   },
   {
