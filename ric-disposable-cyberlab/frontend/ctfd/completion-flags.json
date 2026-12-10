@@ -2,121 +2,121 @@
   {
     "challenge": "01",
     "flag": "CLOUDX{blue-otter}",
-    "release": "technical checks plus instructor review",
+    "release": "automatic local technical checks",
     "coach": "Inspect backup modes; preserve owner read access; explain the repair."
   },
   {
     "challenge": "02",
     "flag": "CLOUDX{grey-panda}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Inspect EC2 security, storage and metadata in the assigned stack."
   },
   {
     "challenge": "03",
     "flag": "CLOUDX{red-fox}",
-    "release": "instructor approval",
+    "release": "AWS grader after successful configuration checks",
     "coach": "Locate the training group and bucket; check CIDR and versioning."
   },
   {
     "challenge": "04",
     "flag": "CLOUDX{green-gecko}",
-    "release": "instructor approval",
+    "release": "automatic local technical checks",
     "coach": "Create directory and file; inspect modes with ls -ld and ls -l."
   },
   {
     "challenge": "05",
     "flag": "CLOUDX{silver-wolf}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Use sha256sum to verify a document before and after changing it."
   },
   {
     "challenge": "06",
     "flag": "CLOUDX{golden-lynx}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Copy configuration, record checksum, change original, restore and verify."
   },
   {
     "challenge": "07",
     "flag": "CLOUDX{purple-raven}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Filter supplied auth.log with grep; count failures and identify account."
   },
   {
     "challenge": "08",
     "flag": "CLOUDX{white-tiger}",
-    "release": "instructor approval",
+    "release": "automatic local technical checks",
     "coach": "Create public/private files; check directory traversal and observer access."
   },
   {
     "challenge": "09",
     "flag": "CLOUDX{black-bear}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Find metadata options in EC2 Details; explain IMDSv2."
   },
   {
     "challenge": "10",
     "flag": "CLOUDX{pink-flamingo}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Inspect root volume encryption and delete-on-termination."
   },
   {
     "challenge": "11",
     "flag": "CLOUDX{brown-bison}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Map VPC, subnet, routes, gateway and SSH boundary."
   },
   {
     "challenge": "12",
     "flag": "CLOUDX{teal-turtle}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Inspect expiration timer and list resources remaining after termination."
   },
   {
     "challenge": "13",
     "flag": "CLOUDX{amber-owl}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Multiply hourly rates by runtime; distinguish modeled and actual cost."
   },
   {
     "challenge": "14",
     "flag": "CLOUDX{violet-hare}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Review all four public access blocks on the assigned bucket."
   },
   {
     "challenge": "15",
     "flag": "CLOUDX{indigo-seal}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Compare bucket encryption, ownership and versioning."
   },
   {
     "challenge": "16",
     "flag": "CLOUDX{coral-crane}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Compare baseline with remediated resources after challenge 03."
   },
   {
     "challenge": "17",
     "flag": "CLOUDX{yellow-finch}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Compare fictional policies by action and resource scope."
   },
   {
     "challenge": "18",
     "flag": "CLOUDX{navy-dolphin}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Rank fictional findings by exposure; consider detached resources."
   },
   {
     "challenge": "19",
     "flag": "CLOUDX{ivory-eagle}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Follow the instructor-supervised Pacu guide and compare authorized inventory with stack resources."
   },
   {
     "challenge": "20",
     "flag": "CLOUDX{crimson-koala}",
-    "release": "instructor approval",
+    "release": "self-service knowledge check; not live task verification",
     "coach": "Separate known facts from unknowns; plan evidence retention and cleanup."
   }
 ]
