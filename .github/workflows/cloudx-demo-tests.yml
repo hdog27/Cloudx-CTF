@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'ric-disposable-cyberlab/learner-lab-demo/**'
+      - 'ric-disposable-cyberlab/frontend/ctfd/**'
       - '.github/workflows/cloudx-demo-tests.yml'
   push:
     branches: [main]
@@ -35,3 +36,8 @@ jobs:
       - name: Test AWS configuration assessment
         working-directory: ric-disposable-cyberlab/learner-lab-demo
         run: python -m unittest test_aws_grade -v
+      - name: Test CloudFormation template fixtures
+        run: python -m unittest discover -s ric-disposable-cyberlab/learner-lab-demo/tests -p 'test_template_*.py' -v
+      - name: Test CTFd sequential hint prerequisites
+        working-directory: ric-disposable-cyberlab/frontend/ctfd
+        run: python -m unittest test_seed_challenges -v
