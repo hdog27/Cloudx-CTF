@@ -190,8 +190,8 @@ Resources:
           3. Use chmod to restrict the file so only its owner can read it.
           4. Write at least 40 characters in ~/reflection.txt describing:
              what was wrong, what you changed, and how to verify legitimate access.
-          5. Run cloudx-progress to view the automatic assessment (every five minutes).
-          6. Show the result to your instructor for website completion credit.
+          5. Run cloudx-progress to view the automatic assessment (every minute).
+          6. Submit the completion flag shown by cloudx-progress.
           Cloudx Coach gives guidance automatically; type cloudx-coach to repeat it.
           
           Teacher reset (challenge 01 only): sudo cloudx-reset
@@ -374,103 +374,106 @@ Resources:
           20 CLOUDX{crimson-koala}
           FLAGS
           chmod 0600 /var/lib/cloudx-flags/answers.txt
-          cat > /usr/local/bin/cloudx-award <<'AWARD'
-          #!/bin/bash
-          set -eu
-          [[ $(id -u) == 0 && $# == 1 ]] || exit 1
-          [[ "$1" =~ ^(0[1-9]|1[0-9]|20)$ ]] || exit 1
-          if [[ "$1" == 01 ]]; then
-            /usr/local/bin/cloudx-grade >/dev/null
-            python3 -c 'import json,sys; sys.exit(not json.load(open("/var/lib/cloudx-ctf/reports/latest-report.json"))["complete"])' || { echo 'Technical checks incomplete.'; exit 1; }
-          fi
-          # Instructor reviews evidence before issuing flags.
-          awk -v n="$1" '$1 == n {print $2}' /var/lib/cloudx-flags/answers.txt
-          AWARD
-          chmod 0700 /usr/local/bin/cloudx-award
-          # Student guidance runs unprivileged and never reads shell history.
+          install -d -m 0755 /var/lib/cloudx-progress
           cat > /usr/local/bin/cloudx-coach <<'COACH'
           #!/usr/bin/env python3
-          import os
-          import stat
+          import os, stat, sys
           from pathlib import Path
-          import sys
-          home = Path.home()
-          if os.getuid() == 0 or home != Path("/home/learner"):
-              print("Cloudx Coach: enter the learner shell first.")
-              sys.exit(0)
-          if len(sys.argv) > 1:
-              number = sys.argv[1].zfill(2)
-              if number != "01":
-                  for line in Path("/opt/cloudx/guidance.txt").read_text().splitlines():
-                      key, advice = line.split("|", 1)
-                      if key == number:
-                          print("Cloudx Coach " + key + ": " + advice)
-                          sys.exit(0)
-                  sys.exit("Use a challenge number 01-20.")
-          backup = home / "legacy-backups/app.conf.bak"
-          reflection = home / "reflection.txt"
-          try:
-              mode = stat.S_IMODE(backup.stat().st_mode)
-              if mode & 0o077 or not mode & 0o400:
-                  message = "Inspect the backup with ls -l. Use chmod --help to learn how to restrict access while preserving owner read access."
-              elif not reflection.is_file() or reflection.stat().st_size < 40:
-                  message = "Owner-only permissions detected. Verify with ls -l, then explain your change in ~/reflection.txt (at least 40 characters)."
-              else:
-                  message = "Your work appears ready for assessment. The automatic grader checks it every five minutes. Run cloudx-progress to see the latest result."
-          except OSError:
-              message = "The backup is missing or unavailable. Ask your instructor to reset the exercise."
-          print("Cloudx Coach: " + message)
+          n = (sys.argv[1] if len(sys.argv)>1 else os.getenv("CLOUDX_CHALLENGE","01")).zfill(2)
+          advice = dict(line.split("|",1) for line in Path("/opt/cloudx/guidance.txt").read_text().splitlines())
+          if n not in advice: sys.exit("Choose 01-20.")
+          p = Path.home() / ("cloudx-practice-"+n)
+          def mode(p):
+              try: return stat.S_IMODE(p.stat().st_mode)
+              except OSError: return -1
+          def guide():
+              if n=="01":
+                  if mode(Path.home()/"legacy-backups/app.conf.bak")!=0o600: return "Inspect backup permissions; try chmod --help."
+                  f=Path.home()/"reflection.txt"
+                  if not f.is_file() or f.stat().st_size<40: return "Write your reflection (40 characters minimum)."
+              elif n=="04":
+                  if mode(p)!=0o700: return "Create a private directory; inspect with ls -ld."
+                  if mode(p/"notes.txt")!=0o600: return "Create notes.txt and restrict its permissions."
+              elif n=="05":
+                  if not (p/"document.txt").is_file(): return "Create document.txt with fake text."
+                  if not (p/"checksums.txt").is_file(): return "Save a SHA-256 checksum manifest."
+                  return "Verify before and after changing your document."
+              elif n=="06":
+                  if not (p/"app.conf.bak").is_file(): return "Make a backup of your configuration."
+                  if mode(p/"app.conf.bak")!=0o600: return "Protect your backup."
+                  return "Verify checksum after restoring the original."
+              elif n=="08":
+                  if mode(p)!=0o755: return "Create the directory and inspect traversal permissions."
+                  if mode(p/"public.txt")!=0o644 or mode(p/"private.txt")!=0o600: return "Create both files and check their modes."
+              else: return advice[n]
+              return "Check cloudx-progress for your verified result and flag."
+          print("Cloudx Coach "+n+": "+guide())
           COACH
           chmod 0755 /usr/local/bin/cloudx-coach
           cat > /usr/local/bin/cloudx-progress <<'PROGRESS'
           #!/bin/bash
-          if test -r /var/lib/cloudx-progress/latest.txt; then
-            cat /var/lib/cloudx-progress/latest.txt
-          else
-            echo 'Assessment pending; check again in five minutes.'
-          fi
+          cat /var/lib/cloudx-progress/latest.txt 2>/dev/null || echo 'Assessment pending.'
           PROGRESS
           chmod 0755 /usr/local/bin/cloudx-progress
-          install -d -m 0755 /var/lib/cloudx-progress
           cat > /usr/local/bin/cloudx-auto-grade <<'AUTO'
-          #!/bin/bash
-          set -eu
-          umask 077
-          tmp=$(mktemp /var/lib/cloudx-progress/result.XXXXXX)
-          trap 'rm -f "$tmp"' EXIT
-          if /usr/local/bin/cloudx-grade >/dev/null; then
-            python3 -c 'import json; r=json.load(open("/var/lib/cloudx-ctf/reports/latest-report.json")); print("Latest lab assessment: %s/%s (%s)" % (r["score"],r["max_score"],r["timestamp_utc"])); print(r["feedback"])' > "$tmp"
-          else
-            echo 'Assessment unavailable; contact your instructor.' > "$tmp"
-          fi
-          chmod 0644 "$tmp"
-          mv -f "$tmp" /var/lib/cloudx-progress/latest.txt
+          #!/usr/bin/env python3
+          import json, os, subprocess, tempfile
+          from pathlib import Path
+          d=Path("/var/lib/cloudx-progress")
+          flags=dict(line.split() for line in Path("/var/lib/cloudx-flags/answers.txt").read_text().splitlines())
+          lines=[]
+          try:
+              subprocess.run(["/usr/local/bin/cloudx-grade"],stdout=subprocess.DEVNULL,check=True,timeout=20)
+              r=json.loads(Path("/var/lib/cloudx-ctf/reports/latest-report.json").read_text())
+              lines.append("01: %s/100 - %s"%(r["score"],r["feedback"]))
+              if r["complete"]: lines.append("01 flag: "+flags["01"])
+          except (OSError,ValueError,subprocess.SubprocessError): lines.append("01 assessment unavailable.")
+          for n,checks in [("04",[("","700"),("notes.txt","600")]),("08",[("","755"),("public.txt","644"),("private.txt","600")])]:
+              try:
+                  ok=True
+                  for f,m in checks:
+                      path="/home/learner/cloudx-practice-"+n+"/"+f
+                      args=["runuser","-u","learner","--","test","-f" if f else "-d",path]
+                      ok=ok and subprocess.run(args,timeout=2).returncode==0
+                      ok=ok and subprocess.check_output(["runuser","-u","learner","--","stat","-c","%a",path],timeout=2,text=True).strip()==m
+                  if n=="08" and ok:
+                      ok=subprocess.run(["runuser","-u","observer","--","test","-r","/home/learner/cloudx-practice-08/public.txt"],timeout=2).returncode==0 and subprocess.run(["runuser","-u","observer","--","test","-r","/home/learner/cloudx-practice-08/private.txt"],timeout=2).returncode==1
+              except (OSError,subprocess.SubprocessError): ok=False
+              lines.append(n+" flag: "+flags[n] if ok else n+": objectives incomplete")
+          with tempfile.NamedTemporaryFile(mode="w",dir=d,delete=False) as f:
+              f.write("\n".join(lines)+"\n")
+              name=f.name
+          os.chmod(name,0o644)
+          os.replace(name,d/"latest.txt")
           AUTO
           chmod 0700 /usr/local/bin/cloudx-auto-grade
           cat > /etc/systemd/system/cloudx-auto-grade.service <<'SERVICE'
-          [Unit]
-          Description=Cloudx-CTF periodic assessment
           [Service]
           Type=oneshot
           ExecStart=/usr/local/bin/cloudx-auto-grade
-          TimeoutStartSec=30
+          TimeoutStartSec=60
           SERVICE
           cat > /etc/systemd/system/cloudx-auto-grade.timer <<'TIMER'
-          [Unit]
-          Description=Refresh Cloudx-CTF assessment every five minutes
           [Timer]
           OnActiveSec=5s
-          OnUnitActiveSec=5min
-          AccuracySec=1s
+          OnUnitActiveSec=1min
           [Install]
           WantedBy=timers.target
           TIMER
           cat >> /home/learner/.bashrc <<'BASH_COACH'
-          # Cloudx Coach: state changes only; no command logging.
           if [[ $- == *i* ]]; then
+            CLOUDX_CHALLENGE=01
+            cloudx-start() {
+              if [[ "$1" =~ ^(0[1-9]|1[0-9]|20)$ ]]; then
+                export CLOUDX_CHALLENGE="$1"
+                cloudx-coach "$1"
+              else
+                echo 'Usage: cloudx-start 01 through 20'
+              fi
+            }
             cloudx_coach_prompt() {
               local guidance
-              guidance=$(cloudx-coach)
+              guidance=$(cloudx-coach "$CLOUDX_CHALLENGE")
               if [[ "$guidance" != "$CLOUDX_PREVIOUS_GUIDANCE" ]]; then
                 printf '%s\n' "$guidance"
                 CLOUDX_PREVIOUS_GUIDANCE=$guidance
