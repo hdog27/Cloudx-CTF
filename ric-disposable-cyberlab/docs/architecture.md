@@ -6,18 +6,18 @@
 
 [Open or download the architecture SVG](cloudx-architecture.svg) · [Live training portal](https://ctf.hmax.space) · [Illustrated deployment guide](../learner-lab-demo/GETTING-STARTED.md)
 
-This is the same diagram used on the repository home page. It distinguishes the verified Linux deployment, the hosted guided pilot, and the optional AWS-native module awaiting a live test.
+This is the same diagram used on the repository home page. It shows the hosted training portal, shared exercise infrastructure, and optional AWS configuration module.
 
 Verified: CloudFormation CREATE_COMPLETE, SSH from Windows, a 20/100 baseline, file mode 0644 → 0600 and 100/100 with reflection, JSON report, EC2 later observed Terminated. This is evidence from an instructor-operated lab, not a business pilot. Complete stack deletion still needs documented verification. Termination is consistent with the timer; exact cause/timing has not been independently checked.
 
-Security: dedicated VPC, public IPv4 restricted SSH, existing instructor key, IMDSv2 required, encrypted root volume; no separate IAM identity for students. Do not expose instructor SSH, privileged grading, or real secrets to untrusted learners. One instance is not multi-tenant isolation. The deployment operator reports the guided CTFd catalog and onboarding are live on Proxmox and persist after restart. The portal provides manual completion codes; it does not invoke AWS graders or launch labs. The separate local instructor console is not required for the hosted portal.
+Security: dedicated VPC, public IPv4 restricted SSH, existing instructor key, IMDSv2 required, encrypted root volume; no separate IAM identity for students. Do not expose instructor SSH, privileged grading, or real secrets to untrusted learners. One instance is not multi-tenant isolation. The deployment operator reports all 20 CTFd challenges and onboarding are live on Proxmox and persist after restart. The portal provides manual completion codes; it does not invoke AWS graders or launch labs. The separate local instructor console is not required for the hosted portal.
 
-## Target architecture (not implemented)
+## Future architecture
 CTFd provides challenge catalog, teams, hints, persistent progress. An authenticated launch/status API would create isolated per-student environments using least privilege and temporary credentials, track expiration, validate attempt-specific results and submit trusted completion records. A teardown worker would remove entire stacks; a separate persistent store would retain authorized reports. API Gateway, Lambda, EventBridge, Terraform and centralized telemetry are future options, not deployed services.
 
 ## Design trade-off
 Manual CloudFormation deployment avoids dependencies on restricted classroom IAM operations and proves IaC reproducibility. It sacrifices one-click self-service and complete automated teardown. Start with instructor-controlled pilot use; only offer self-service after secure identity binding, tenant isolation and lifecycle cleanup have been tested.
 
-## Optional v0.2 extension (not live-tested)
+## AWS configuration module
 
 With `EnableAwsSecurityChallenge=true`, CloudFormation adds a detached training security group in the VPC and an empty private S3 bucket. The actual EC2 instance continues to use its restricted instructor group. An independent, read-only AWS CLI grader checks specific resource state. See [AWS module guide](../learner-lab-demo/AWS-SECURITY-MODULE.md). No public bucket or attached overbroad group is created.
