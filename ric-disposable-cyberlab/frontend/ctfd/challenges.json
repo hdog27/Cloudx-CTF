@@ -8,7 +8,8 @@
       "Inspect the learner's home directory and look for a directory containing backups.",
       "Use ls -l to compare owner, group, and other access. A backup should remain readable by its legitimate owner only.",
       "After repair, use the instructor's grading workflow to test access as learner and observer; write a reflection explaining the change."
-    ]
+    ],
+    "solution": "Inspect the backup as learner, run chmod 600 ~/legacy-backups/app.conf.bak, and write your own reflection of at least 40 characters in ~/reflection.txt. Return to the instructor shell and run sudo cloudx-grade; review the rubric and explanation before approval."
   },
   {
     "name": "02 - AWS Lab Security Review",
@@ -19,7 +20,8 @@
       "CloudFormation Resources and Outputs identify your assigned EC2 instance and security group.",
       "Inspect EC2 Details, Security, and Storage. Find metadata options and the attached root volume.",
       "The instance shutdown timer does not delete the whole CloudFormation stack. Explain which resources still need cleanup."
-    ]
+    ],
+    "solution": "Inspect the assigned instance and security group; verify SSH is restricted to the approved source, IMDSv2 is required, and the root EBS volume is encrypted and set to delete on termination. Explain public subnet trade-offs and manual stack cleanup."
   },
   {
     "name": "03 - AWS Least Privilege and Backup Protection",
@@ -30,6 +32,7 @@
       "Look for TrainingSecurityGroupId and TrainingBackupBucketName in CloudFormation Outputs.",
       "In EC2 Security Groups, inspect the inbound rule of the detached training group only. Restrict its IPv4 range to the specified management subnet.",
       "In the assigned S3 bucket Properties, review Bucket Versioning. Keep all public access blocked and leave the bucket empty."
-    ]
+    ],
+    "solution": "On the detached training security group only, narrow inbound SSH to 10.72.1.0/24. Enable versioning on the empty training S3 bucket; preserve all public access blocks, encryption and bucket-owner-enforced ownership. Keep the group detached and the bucket empty. Ask the instructor to run the AWS grader."
   }
 ]
