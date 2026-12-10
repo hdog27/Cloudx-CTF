@@ -1,6 +1,6 @@
-# Optional AWS-native remediation module
+# AWS-native remediation module
 
-To include challenges 03 and 14–16, set `EnableAwsSecurityChallenge` to `true` when launching a fresh stack. This adds an intentionally overbroad *private* inbound rule to a detached training security group, plus an empty, encrypted, private S3 bucket with versioning initially disabled. It does not expose a workload, create an IAM role, or change the instructor SSH security group. Never attach the training group to an instance or put data in the training bucket.
+The template enables this module by default. Keep `EnableAwsSecurityChallenge=true` when launching a fresh stack to support challenges 03 and 14–16. Set it to `false` only if your account cannot create the training resources; those four challenges will then be unavailable. This adds an intentionally overbroad *private* inbound rule to a detached training security group, plus an empty, encrypted, private S3 bucket with versioning initially disabled. It does not expose a workload, create an IAM role, or change the instructor SSH security group. Never attach the training group to an instance or put data in the training bucket.
 
 ## Challenge
 1. Identify the two training resources in stack Outputs.
