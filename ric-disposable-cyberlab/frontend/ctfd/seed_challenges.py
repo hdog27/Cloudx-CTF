@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Create hidden Cloudx-CTF pilot challenges through the CTFd API.
-Run on the instructor's computer. No credentials are stored in the repo.
+Run on the CTFd hosting guest or another authorized instructor system. No credentials are stored in the repo.
 """
 import argparse
 import getpass
@@ -29,12 +29,13 @@ def api(base, token, method, path, payload=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="https://ctf.hmax.space")
+    parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("challenges.json"), help="Challenge JSON manifest; additions are created hidden.")
     args = parser.parse_args()
     base = args.url.rstrip("/")
     parsed = urlsplit(base)
     if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path:
         parser.error("Use the HTTPS origin of your own CTFd site, without a path or credentials.")
-    entries = json.loads(Path(__file__).with_name("challenges.json").read_text(encoding="utf-8"))
+    entries = json.loads(args.manifest.read_text(encoding="utf-8"))
     token = getpass.getpass("CTFd administrator API token (not stored): ").strip()
     if not token:
         parser.error("Administrator token required.")
