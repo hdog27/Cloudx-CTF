@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - 'ric-disposable-cyberlab/learner-lab-demo/**'
+      - 'ric-disposable-cyberlab/frontend/ctfd/**'
       - '.github/workflows/cloudx-demo-tests.yml'
   workflow_dispatch:
 
