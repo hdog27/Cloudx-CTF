@@ -1,6 +1,6 @@
 # Cloudx-CTF expanded challenge catalog
 
-17 additional exercises supplement the three existing challenges, for 20 total catalog entries. No additional AWS resources are required beyond the current optional module. Completion is instructor-assessed. ScoutSuite and Pacu activities use synthetic report-analysis/tabletop scenarios.
+17 additional exercises supplement the three existing challenges, for 20 total catalog entries. No additional AWS resources are required beyond the current optional module. Completion is instructor-assessed. See [hint policy](HINT-POLICY.md) for point deductions. ScoutSuite and Pacu activities use synthetic report-analysis/tabletop scenarios.
 
 Linux exercises run as learner in separate home-directory practice folders. AWS exercises are read-only on the assigned stack. Offline exercises require no cloud resources. No completion codes are included here.
 
@@ -61,7 +61,7 @@ In ~/cloudx-practice-06, create a fake configuration file, make an owner-only ba
 
 **Intermediate | Guided exercise**
 
-In ~/cloudx-practice-07, save this synthetic log as auth.log:
+In ~/cloudx-practice-07, open the supplied synthetic auth.log (or create it from the following lines if using an older lab):
 09:00 login success learner
 09:01 login failure demo
 09:02 login failure demo
@@ -76,7 +76,7 @@ Count failed logins and identify the affected account. Explain why the log alone
 - grep -c counts matching lines.
 - Separate observations from conclusions.
 
-**Instructor acceptance / solution:** grep 'login failure' auth.log; grep -c 'login failure' auth.log. Expected 3 failures for demo. This synthetic evidence does not prove successful compromise.
+**Instructor acceptance / solution:** cd ~/cloudx-practice-07; grep 'login failure' auth.log; grep -c 'login failure' auth.log. Expected 3 failures for demo. This synthetic evidence does not prove successful compromise.
 
 ## 08 - Least Privilege File Review
 
