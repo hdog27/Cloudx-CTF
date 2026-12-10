@@ -20,9 +20,9 @@ No service needs to run on your personal PC. The portal is hosted on Proxmox; la
 | --- | --- | --- |
 | Linux Security — Exposed Backup | Automated Linux state checks and reflection length | Live AWS tested |
 | AWS Lab Security Review | Instructor-reviewed configuration audit | Guided exercise |
-| AWS Least Privilege and Backup Protection | Read-only AWS API grader | Optional module; live testing pending |
+| AWS Least Privilege and Backup Protection | Read-only AWS API grader | AWS configuration assessment |
 
-The hosted CTFd pilot has three challenge listings, free progressive hints, manual instructor-issued completion codes and illustrated onboarding. Persistence across restarts was reported by the deployment operator. Automated website-to-AWS launch, grading, secure score submission and full stack cleanup remain development goals.
+The hosted CTFd platform has 20 challenges across Beginner, Intermediate and Hard, with progressive hints, guided solutions, instructor-issued completion codes and illustrated onboarding. The deployment operator confirmed the expanded catalog persisted after restart. [Explore the full catalog](ric-disposable-cyberlab/frontend/ctfd/EXPANDED-CATALOG.md). The CloudFormation template prepares the Linux workspaces and supports the AWS configuration exercises via `EnableAwsSecurityChallenge=true`. Automated website-to-AWS launch, grading, secure score submission and full stack cleanup remain development goals.
 
 ## Demonstration
 
@@ -46,7 +46,7 @@ The recording intentionally shows **85/100**: three technical checks pass, but t
 
 ## Safety and limitations
 
-Use only instructor-authorized lab resources and fake training data. The template restricts SSH access and schedules EC2 termination, but **you must delete the entire CloudFormation stack separately** and verify cleanup. Do not share privileged SSH keys, AWS credentials or CTFd administrator tokens. Full stack teardown still needs documented verification. The optional AWS module passes automated validation but has not yet been live-tested.
+Use only instructor-authorized lab resources and fake training data. The template restricts SSH access and schedules EC2 termination, but **you must delete the entire CloudFormation stack separately** and verify cleanup. Do not share privileged SSH keys, AWS credentials or CTFd administrator tokens. See the [capstone evidence checklist](ric-disposable-cyberlab/docs/capstone-final-checklist.md) for validation status.
 
 ---
 
