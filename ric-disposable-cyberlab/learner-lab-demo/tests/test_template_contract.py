@@ -21,6 +21,23 @@ class CloudFormationTemplateContractTests(unittest.TestCase):
         self.assertNotIn("/home/learner/cloudx-practice-06", template)
         self.assertNotIn("/home/learner/cloudx-practice-08", template)
 
+    def test_cloud_init_user_data_is_under_16k_and_valid_bash(self):
+        import subprocess
+        template = (ROOT / "cloudx-demo.yaml").read_text(encoding="utf-8")
+        start = template.index("        Fn::Base64: !Sub |\\n") + len("        Fn::Base64: !Sub |\\n")
+        end = template.index("\\nOutputs:", start)
+        block = template[start:end]
+        script = "\\n".join(
+            line[10:] if line.startswith("          ") else line
+            for line in block.splitlines()
+        )
+        self.assertLess(len(script.encode("utf-8")), 16384)
+        result = subprocess.run(
+            ["bash", "-n"], input=script, text=True,
+            capture_output=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_pacu_is_installed_on_the_temporary_ec2_host(self):
         template = (ROOT / "cloudx-demo.yaml").read_text(encoding="utf-8")
         self.assertIn("python3 -m venv /opt/cloudx-pacu/venv", template)
