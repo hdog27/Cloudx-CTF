@@ -173,7 +173,7 @@ Resources:
           cat > /home/learner/legacy-backups/app.conf.bak <<'EXAMPLE'
           # Training data only. Never place real secrets in CTF challenges.
           APP=Cloudx-CTF
-          DEMO_FLAG=CLOUDX{OWNER_ONLY_BACKUP}
+          DEMO_FLAG=CLOUDX{orange-weasel}
           EXAMPLE
           chown learner:learner /home/learner/legacy-backups/app.conf.bak
           chmod 0644 /home/learner/legacy-backups/app.conf.bak
@@ -189,8 +189,9 @@ Resources:
           3. Use chmod to restrict the file so only its owner can read it.
           4. Write at least 40 characters in ~/reflection.txt describing:
              what was wrong, what you changed, and how to verify legitimate access.
-          5. Exit to the instructor shell: exit
-          6. Run: sudo cloudx-grade
+          5. Run cloudx-progress to view the automatic assessment (every five minutes).
+          6. Show the result to your instructor for website completion credit.
+          Cloudx Coach gives guidance automatically; type cloudx-coach to repeat it.
           
           Teacher reset (challenge 01 only): sudo cloudx-reset
           Reports: sudo cat /var/lib/cloudx-ctf/reports/latest-report.json
@@ -246,9 +247,16 @@ Resources:
               secure_mode = (mode & 0o077) == 0
               outsider_blocked = not can_read_as(outsider, backup)
               owner_can_read = can_read_as(owner, backup)
-              reflection_ok = reflection.is_file() and len(
-                  reflection.read_text(encoding="utf-8", errors="replace").strip()
-              ) >= 40
+              reflection_ok = False
+              try:
+                  result = subprocess.run(
+                      ["runuser", "-u", owner, "--", "head", "-c", "4096", str(reflection)],
+                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                      timeout=3, check=False,
+                  )
+                  reflection_ok = result.returncode == 0 and len(result.stdout.decode("utf-8", errors="replace").strip()) >= 40
+              except (OSError, subprocess.TimeoutExpired):
+                  pass
               checks = [
                   ("Restrict the backup to its owner", 35, secure_mode),
                   ("Verify a different unprivileged user is denied", 30, outsider_blocked),
@@ -317,6 +325,96 @@ Resources:
           chmod 0755 /usr/local/bin/cloudx-reset
           mkdir -p /var/lib/cloudx-ctf/reports
           chmod 0700 /var/lib/cloudx-ctf /var/lib/cloudx-ctf/reports
+          # Student guidance runs unprivileged and never reads shell history.
+          cat > /usr/local/bin/cloudx-coach <<'COACH'
+          #!/usr/bin/env python3
+          import os
+          import stat
+          from pathlib import Path
+          import sys
+          home = Path.home()
+          if os.getuid() == 0 or home != Path("/home/learner"):
+              print("Cloudx Coach: enter the learner shell first.")
+              sys.exit(0)
+          backup = home / "legacy-backups/app.conf.bak"
+          reflection = home / "reflection.txt"
+          try:
+              mode = stat.S_IMODE(backup.stat().st_mode)
+              if mode & 0o077 or not mode & 0o400:
+                  message = "Inspect the backup with ls -l. Use chmod --help to learn how to restrict access while preserving owner read access."
+              elif not reflection.is_file() or reflection.stat().st_size < 40:
+                  message = "Owner-only permissions detected. Verify with ls -l, then explain your change in ~/reflection.txt (at least 40 characters)."
+              else:
+                  message = "Your work appears ready for assessment. The automatic grader checks it every five minutes. Run cloudx-progress to see the latest result."
+          except OSError:
+              message = "The backup is missing or unavailable. Ask your instructor to reset the exercise."
+          print("Cloudx Coach: " + message)
+          COACH
+          chmod 0755 /usr/local/bin/cloudx-coach
+          cat > /usr/local/bin/cloudx-progress <<'PROGRESS'
+          #!/bin/bash
+          if test -r /var/lib/cloudx-progress/latest.txt; then
+            cat /var/lib/cloudx-progress/latest.txt
+          else
+            echo 'Assessment pending; check again in five minutes.'
+          fi
+          PROGRESS
+          chmod 0755 /usr/local/bin/cloudx-progress
+          install -d -m 0755 /var/lib/cloudx-progress
+          cat > /usr/local/bin/cloudx-auto-grade <<'AUTO'
+          #!/bin/bash
+          set -eu
+          umask 077
+          tmp=$(mktemp /var/lib/cloudx-progress/result.XXXXXX)
+          trap 'rm -f "$tmp"' EXIT
+          if /usr/local/bin/cloudx-grade >/dev/null; then
+            python3 -c 'import json; r=json.load(open("/var/lib/cloudx-ctf/reports/latest-report.json")); print("Latest lab assessment: %s/%s (%s)" % (r["score"],r["max_score"],r["timestamp_utc"])); print(r["feedback"])' > "$tmp"
+          else
+            echo 'Assessment unavailable; contact your instructor.' > "$tmp"
+          fi
+          chmod 0644 "$tmp"
+          mv -f "$tmp" /var/lib/cloudx-progress/latest.txt
+          AUTO
+          chmod 0700 /usr/local/bin/cloudx-auto-grade
+          cat > /etc/systemd/system/cloudx-auto-grade.service <<'SERVICE'
+          [Unit]
+          Description=Cloudx-CTF periodic assessment
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/local/bin/cloudx-auto-grade
+          TimeoutStartSec=30
+          SERVICE
+          cat > /etc/systemd/system/cloudx-auto-grade.timer <<'TIMER'
+          [Unit]
+          Description=Refresh Cloudx-CTF assessment every five minutes
+          [Timer]
+          OnActiveSec=5s
+          OnUnitActiveSec=5min
+          AccuracySec=1s
+          [Install]
+          WantedBy=timers.target
+          TIMER
+          cat >> /home/learner/.bashrc <<'BASH_COACH'
+          # Cloudx Coach: state changes only; no command logging.
+          if [[ $- == *i* ]]; then
+            cloudx_coach_prompt() {
+              local guidance
+              guidance=$(cloudx-coach)
+              if [[ "$guidance" != "$CLOUDX_PREVIOUS_GUIDANCE" ]]; then
+                printf '%s\n' "$guidance"
+                CLOUDX_PREVIOUS_GUIDANCE=$guidance
+              fi
+            }
+            if [[ -n "$PROMPT_COMMAND" ]]; then
+              PROMPT_COMMAND="cloudx_coach_prompt; $PROMPT_COMMAND"
+            else
+              PROMPT_COMMAND=cloudx_coach_prompt
+            fi
+          fi
+          BASH_COACH
+          chown learner:learner /home/learner/.bashrc
+          systemctl daemon-reload
+          systemctl enable --now cloudx-auto-grade.timer
           # Install Pacu in an isolated Python virtual environment. Keep it
           # separate from the Amazon Linux system Python and AWS CLI packages.
           mkdir -p /opt/cloudx-pacu
