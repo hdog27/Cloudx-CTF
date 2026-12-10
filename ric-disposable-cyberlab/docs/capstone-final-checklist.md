@@ -28,11 +28,11 @@ Based on CIS 350 Capstone Mentorship slides 4–7 and Week 12 slide 6. The final
 - [ ] Confirm each team member's actual contributions and one defensible design decision.
 - [ ] Complete slides and rehearse.
 
-The additional AWS-native exercise is a worthwhile optional strengthening of the demo; its live validation is pending. Advanced tools, more challenges, AI, integrated grading, automated self-service and production isolation are not explicit course requirements. Do not make them prerequisites for the final.
+The 20-challenge catalog uses the shared lab template, optional AWS resources and offline scenarios. Live validation of the expanded lab is tracked in [VALIDATION.md](../learner-lab-demo/VALIDATION.md). Advanced tools, more challenges, AI, integrated grading, automated self-service and production isolation are not explicit course requirements. Do not make them prerequisites for the final.
 
 ## Validation evidence
 
-The original Linux lab reached CREATE_COMPLETE, accepted authorized SSH, and generated a 20/100 baseline and 100/100 repaired assessment. The 43-second video intentionally shows 85/100 when the reflection-length check fails. The instance was later observed Terminated; this is consistent with expiry but does not establish exact timer causation. Full stack deletion still needs evidence. The operator reports the three hosted CTFd challenges, hints, guide and restart persistence; automatic website-to-AWS grading is not implemented.
+The original Linux lab reached CREATE_COMPLETE, accepted authorized SSH, and generated a 20/100 baseline and 100/100 repaired assessment. The 43-second video intentionally shows 85/100 when the reflection-length check fails. The instance was later observed Terminated; this is consistent with expiry but does not establish exact timer causation. Full stack deletion still needs evidence. The operator reports all 20 hosted CTFd challenges, hints, guide and restart persistence; automatic website-to-AWS grading is not implemented.
 
 ## Measurement procedure for business value
 
