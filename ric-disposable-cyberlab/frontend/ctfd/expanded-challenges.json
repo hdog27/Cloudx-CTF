@@ -185,7 +185,7 @@
     "name": "18 - ScoutSuite Findings Triage",
     "category": "Professional Tools — Report Analysis",
     "value": 150,
-    "description": "**Intermediate | Evidence analysis**\n\nOffline synthetic findings, NOT actual ScoutSuite output: [A] empty training bucket has all public blocks enabled; [B] fictional backup bucket allows public reads; [C] detached training group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation and specify validation evidence. Read the official ScoutSuite project: https://github.com/nccgroup/ScoutSuite. A live scan requires instructor approval and scoped read-only access.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Evidence analysis**\n\nOffline simulated ScoutSuite-style findings: [A] empty training bucket has all public blocks enabled; [B] fictional backup bucket allows public reads; [C] detached training group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation and specify validation evidence. Read the official ScoutSuite project: https://github.com/nccgroup/ScoutSuite. A live scan requires instructor approval and scoped read-only access.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Differentiate a real exposure from a protected resource.",
       "Consider whether the security group is attached.",
@@ -198,7 +198,7 @@
     "name": "19 - Pacu Assessment Debrief",
     "category": "Professional Tools — Report Analysis",
     "value": 200,
-    "description": "**Hard | Evidence analysis**\n\nOffline tabletop using fictional authorized assessment observations, NOT actual Pacu output: a training assessment recorded an overly broad role, an unapproved configuration change, and a denied action. Prepare a defensive incident debrief: identify exposure, evidence to retain, containment, and how to verify least privilege. Read the official project overview: https://github.com/RhinoSecurityLabs/pacu. No live exploitation, credentials or account changes are required.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Hard | Evidence analysis**\n\nOffline tabletop using simulated Pacu-style assessment observations: a training assessment recorded an overly broad role, an unapproved configuration change, and a denied action. Prepare a defensive incident debrief: identify exposure, evidence to retain, containment, and how to verify least privilege. Read the official project overview: https://github.com/RhinoSecurityLabs/pacu. No live exploitation, credentials or account changes are required.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Distinguish a denied action from a successful change.",
       "Use audit evidence to establish scope.",
