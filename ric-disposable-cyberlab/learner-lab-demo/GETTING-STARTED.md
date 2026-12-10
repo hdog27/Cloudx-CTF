@@ -133,7 +133,7 @@ Click **Create stack → With new resources (standard)**. Do **not** choose the 
 - **Stack name:** `cloudx-ctf-demo`
 - **AllowedSshCidr:** your current public IPv4 address followed by `/32`. Find it on your local computer using `curl -4 https://checkip.amazonaws.com`. This is your SSH *client's* IP, not the terminal address shown inside Vocareum. If using a VPN, use the egress IP you will connect through, and avoid rotating the endpoint.
 - **ExistingKeyPair:** select an EC2 key pair for which you actually have the matching private key; `vockey` is only a default, **not** a guarantee that the key is available.
-- **EnableAwsSecurityChallenge:** `true` for the complete AWS exercise set (03, 14–16); select `false` for Linux and the baseline AWS reviews only. See [AWS module guide](AWS-SECURITY-MODULE.md).
+- **EnableAwsSecurityChallenge:** leave at `true` (the default) to deploy all AWS resources needed for challenges 03 and 14–16. Only select `false` if your account cannot create the training security group or S3 bucket; those challenges will then be unavailable. See [AWS module guide](AWS-SECURITY-MODULE.md).
 - **InstanceSize:** `t3.micro`
 - **RuntimeMinutes:** `90` by default; select 30–180 minutes within your remaining lab session and budget.
 
@@ -186,7 +186,6 @@ When READY appears, run `sudo cloudx-grade` for the initial challenge 01 score. 
 ```bash
 sudo su - learner
 cat ~/README-LAB.txt
-cat /opt/cloudx-ctf/catalog.txt
 ```
 
 Follow the lab instructions to correct the permissions, provide a learner reflection, and return to the instructor shell with `exit` before re-running the grader. See the [full demo walkthrough](README.md) for the example commands and report location.
@@ -195,7 +194,7 @@ Follow the lab instructions to correct the permissions, provide a learner reflec
 
 ## 8. Clean up and verify
 
-The template schedules **EC2 instance termination**, not whole-stack deletion. Select your **Cloudx-CTF stack → Delete**, confirm it reaches `DELETE_COMPLETE`, then check that no relevant EC2 instances, EBS volumes, public IPv4 allocations, or networking resources remain. If you enabled the optional AWS module, verify its empty training bucket and detached practice security group are also deleted. **Do not delete AWS Academy-managed stacks.**
+The template schedules **EC2 instance termination**, not whole-stack deletion. Select your **Cloudx-CTF stack → Delete**, confirm it reaches `DELETE_COMPLETE`, then check that no relevant EC2 instances, EBS volumes, public IPv4 allocations, or networking resources remain. Verify the training bucket and detached practice security group are also deleted. **Do not delete AWS Academy-managed stacks.**
 
 ## Documentation notes
 
