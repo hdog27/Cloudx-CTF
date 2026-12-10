@@ -27,7 +27,7 @@ If stack creation fails with an authorization error, **stop and record the error
 
 ## Exercise map
 
-Run `sudo cloud-init status --wait` and `sudo test -f /var/lib/cloudx-ctf/ready && echo READY` as instructor after SSH. In the learner shell, read `cat /opt/cloudx-ctf/catalog.txt`. Workspaces 04–08 are prepared in the learner home, including the synthetic log for 07. AWS exercises use the assigned stack resources; 17–20 use the offline evidence in the website challenge descriptions. The existing reset command resets challenge 01 only. Use the [challenge catalog](../frontend/ctfd/EXPANDED-CATALOG.md) for the remaining tasks and acceptance criteria.
+Run `sudo cloud-init status --wait` and `sudo test -f /var/lib/cloudx-ctf/ready && echo READY` as instructor after SSH. The template supplies the synthetic log for challenge 07 at `~/cloudx-practice-07/auth.log`; challenges 04–06 and 08 ask learners to create their own files as part of the exercise. AWS exercises use the assigned stack resources; 17–20 use the offline evidence in the website challenge descriptions. The existing reset command resets challenge 01 only. Use the [challenge catalog](../frontend/ctfd/EXPANDED-CATALOG.md) for the remaining tasks and acceptance criteria.
 
 ## Demonstrate challenge 01
 
