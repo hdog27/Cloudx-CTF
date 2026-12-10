@@ -1,6 +1,6 @@
 # Cloudx-CTF expanded challenge catalog
 
-17 additional exercises supplement the three existing challenges, for 20 total catalog entries. No additional AWS resources are required beyond the current optional module. Completion is instructor-assessed. See [hint policy](HINT-POLICY.md) for point deductions. ScoutSuite and Pacu activities use synthetic report-analysis/tabletop scenarios.
+17 additional exercises supplement the three existing challenges, for 20 total catalog entries. The CloudFormation template deploys the AWS security resources needed for challenges 03 and 14–16 by default. Completion is instructor-assessed. See [hint policy](HINT-POLICY.md) for point deductions. ScoutSuite and Pacu activities use synthetic report-analysis/tabletop scenarios.
 
 Linux exercises run as learner on the assigned lab host; the template supplies the synthetic auth.log for challenge 07, while students create files that are part of challenges 04–06 and 08. AWS exercises use resources provisioned by the same stack. Challenges 17–20 are self-contained offline analysis exercises in CTFd. No completion codes are included here.
 
@@ -186,7 +186,7 @@ Use the actual assigned stack resource types and the repository cost analysis to
 
 **Intermediate | Guided exercise**
 
-Requires optional AWS module. Review only the empty training bucket listed in TrainingBackupBucketName. Verify all four public access blocks and explain why public access should remain blocked. Do not upload objects or change controls.
+Requires the AWS security resources deployed by the default CloudFormation configuration. Review only the empty training bucket listed in TrainingBackupBucketName. Verify all four public access blocks and explain why public access should remain blocked. Do not upload objects or change controls.
 
 **Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.
 
@@ -220,7 +220,7 @@ Requires optional AWS module. Inspect training bucket encryption, ownership and 
 
 **Hard | Guided exercise**
 
-Requires optional AWS module and completed challenge 03. Compare the declared template baseline with the current detached training group and bucket versioning. Identify intended differences, explain why remediation differs from baseline, and propose how an instructor would version the corrected infrastructure. Do not update the stack.
+Requires the AWS security resources deployed by the default CloudFormation configuration and completion of challenge 03. Compare the declared template baseline with the current detached training group and bucket versioning. Identify intended differences, explain why remediation differs from baseline, and propose how an instructor would version the corrected infrastructure. Do not update the stack.
 
 **Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.
 
