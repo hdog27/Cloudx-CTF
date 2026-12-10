@@ -1,14 +1,22 @@
-# Cloudx Coach and assessment
+# Cloudx Coach and completion
 
-Challenge 01 has a state-aware coach in the learner Bash shell. Enter using the instructor's existing supervised workflow. The coach checks the backup permissions and reflection file size, displays advice when the state changes, and does not record commands or send data externally.
+The instructor provisions one disposable lab with cloudx-demo.yaml. The template downloads a version-pinned coach installer during bootstrap. Students use the existing learner shell; no local application or AI subscription is required.
 
-- `cloudx-coach`: repeat current advice.
-- `cloudx-progress`: read the latest automatic assessment, refreshed every five minutes.
-- `sudo cloudx-grade`: instructor-only immediate detailed assessment.
-- `sudo cloudx-reset`: instructor-only reset.
+## Student workflow
 
-The automatic score is formative feedback, not CTFd points. The instructor reviews the explanation and issues the website completion code for challenge 01. The backup contains the discovery marker CLOUDX{orange-weasel}; finding it demonstrates discovery, not successful remediation. A separate discovery challenge could accept this marker, but do not replace the remediation completion code with it. Static discovery flags are public in the template and suitable only for practice, not competitive proof. Other challenges retain their current assessment methods.
+1. Open a challenge on Cloudx-CTF.
+2. Enter the assigned learner shell and type `cloudx-start 04` (replace 04 with the challenge number).
+3. Follow the task and coach guidance. `cloudx-coach 04` repeats guidance.
+4. Obtain the flag using the route below, then submit it on CTFd.
 
-The coach is rule-based, limited to challenge 01, and does not identify the exact command typed. No AI service or additional AWS resources are required. The expiration timer begins during bootstrap, so package installation counts toward the selected session runtime.
+| Challenges | Completion |
+| --- | --- |
+| 01, 04, 08 | `cloudx-progress` displays verified local technical results and earned flags, refreshed every minute. |
+| 03 | In the authorized AWS Academy browser terminal, run the documented AWS grader. It prints the flag when all configuration checks pass. |
+| 02, 05–07, 09–20 | After performing the task, run `cloudx-check NN` in the learner shell. The interactive knowledge check gives feedback and releases a practice flag for a correct answer. It does not verify that the live task was performed. Challenge 19's actual Pacu activity remains instructor-supervised. |
 
-Verify on a fresh deployment: enter learner shell, inspect the backup, change permissions, write a reflection, wait for the next assessment, check cloudx-progress, reset, and verify expiration and full stack deletion.
+State-aware terminal guidance exists for 01, 04, 05, 06, 08; other challenges provide contextual guidance. Knowledge checks test one concept each and are not substitutes for evidence of complete practical work. No instructor needs to issue a flag. The existing instructor-only deployment, access and reset workflow remains. Do not share AWS credentials or privileged shells with students.
+
+The central scoreboard is CTFd. Lab results are formative feedback, not additional scoreboard points. All 20 static practice flags are public in the repository; they are not suitable as secure exam secrets. The orange-weasel discovery marker is separate from challenge 01's completion flag.
+
+Verify fresh deployment, the timer and learner prompt, correct and incorrect knowledge checks, all three local technical flag releases, the AWS grader, expiration and full stack deletion. The runtime includes bootstrap downloads.
