@@ -20,7 +20,7 @@
 
 New to SSH or Linux? Read the [Linux terminal quick reference](#linux-terminal-quick-reference-student) immediately below.
 
-**Already assigned a lab? Stop here.** The following provisioning guide is for operators. The current pilot does not automatically provision labs or award website points from grader results. Shared completion codes are intended only for supervised use. Students without a lab should contact their instructor.
+**Already assigned a lab?** Use the terminal reference below; skip the instructor deployment guide. The current pilot does not automatically provision labs or award website points from grader results. Shared completion codes are intended only for supervised use. Students without a lab should contact their instructor.
 
 ## Linux terminal quick reference (student)
 
@@ -64,20 +64,20 @@ For a fresh supervised attempt, use `sudo cloudx-reset` in the instructor shell.
 
 ## Instructor deployment guide
 
-These 11 annotated screenshots document the verified AWS Academy Learner Lab Linux exercise, not the separate Cloud Foundations Sandbox. The optional AWS-native module requires live testing.
+These 11 annotated screenshots walk through deployment in AWS Academy Learner Lab (not Cloud Foundations Sandbox).
 
 ## 0. Obtain AWS access
 
 Choose one route; a personal AWS account is not a prerequisite for AWS Academy.
 
-**Route A — AWS Academy (tested path)**
+**Route A — AWS Academy**
 
 - Visit [AWS Academy](https://aws.amazon.com/training/awsacademy/) or read the [AWS Academy FAQ](https://aws.amazon.com/training/awsacademy/faq/). AWS Academy is an institutional education program; it is not a public self-service Learner Lab signup.
 - If your institution participates, contact its AWS Academy coordinator to obtain educator access or accept the course invitation from your educator.
 - Sign in using the account associated with your institution's invitation. Open the course that includes AWS Academy Learner Lab.
 - Confirm access to Learner Lab, your available budget and the authorized AWS region. Continue to Step 1.
 
-**Route B — Personal or organization-managed AWS account (not yet live-tested)**
+**Route B — Personal or organization-managed AWS account**
 
 - If you have no AWS account, follow the [official account creation instructions](https://aws.amazon.com/resources/create-account/). Choose a plan appropriate for your needs and review [AWS Free Tier eligibility and limits](https://aws.amazon.com/free/).
 - If using an organization account, obtain permission from its administrator. Enable MFA, use an authorized non-root identity with suitable permissions, and configure billing alerts and budget controls.
@@ -133,7 +133,7 @@ Click **Create stack → With new resources (standard)**. Do **not** choose the 
 - **Stack name:** `cloudx-ctf-demo`
 - **AllowedSshCidr:** your current public IPv4 address followed by `/32`. Find it on your local computer using `curl -4 https://checkip.amazonaws.com`. This is your SSH *client's* IP, not the terminal address shown inside Vocareum. If using a VPN, use the egress IP you will connect through, and avoid rotating the endpoint.
 - **ExistingKeyPair:** select an EC2 key pair for which you actually have the matching private key; `vockey` is only a default, **not** a guarantee that the key is available.
-- **EnableAwsSecurityChallenge:** `false` for the verified Linux lab; `true` to try the optional AWS-native exercise (not yet live-tested). See [AWS module guide](AWS-SECURITY-MODULE.md).
+- **EnableAwsSecurityChallenge:** `true` for the complete AWS exercise set (03, 14–16); select `false` for Linux and the baseline AWS reviews only. See [AWS module guide](AWS-SECURITY-MODULE.md).
 - **InstanceSize:** `t3.micro`
 - **RuntimeMinutes:** `90` by default; select 30–180 minutes within your remaining lab session and budget.
 
@@ -181,7 +181,7 @@ cat /home/learner/README-LAB.txt
 sudo cloudx-grade
 ```
 
-Follow the lab instructions to correct the permissions, provide a learner reflection, and re-run the grader. See the [full demo walkthrough](README.md) for the example commands and report location.
+Wait for `sudo cloud-init status --wait` and confirm `sudo test -f /var/lib/cloudx-ctf/ready && echo READY` before starting. Enter the learner shell with `sudo su - learner` and read `cat /opt/cloudx-ctf/catalog.txt` to find the exercise workspaces. Follow the lab instructions to correct the permissions, provide a learner reflection, and re-run the grader. See the [full demo walkthrough](README.md) for the example commands and report location.
 
 [Watch the 43-second demonstration](../docs/media/cloudx-permissions-demo.mp4): the grader intentionally withholds reflection points to demonstrate partial-credit assessment. A separate test achieved 100/100.
 
