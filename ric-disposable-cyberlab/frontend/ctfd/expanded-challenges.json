@@ -3,7 +3,7 @@
     "name": "04 - Private Workspace",
     "category": "Linux Security",
     "value": 100,
-    "description": "**Beginner | Guided exercise | Draft — instructor validation required**\n\nOn the existing EC2 lab, create a separate directory ~/cloudx-practice-04 and a file notes.txt containing only fake training text. Restrict the directory to owner access and the file to owner read/write. Do not modify the original backup.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Beginner | Guided exercise**\n\nOn the existing EC2 lab, create a separate directory ~/cloudx-practice-04 and a file notes.txt containing only fake training text. Restrict the directory to owner access and the file to owner read/write. Do not modify the original backup.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Use mkdir and a shell redirection.",
       "Directory and file permissions are different.",
@@ -16,7 +16,7 @@
     "name": "05 - Integrity Baseline",
     "category": "Linux Security",
     "value": 100,
-    "description": "**Beginner | Guided exercise | Draft — instructor validation required**\n\nCreate ~/cloudx-practice-05/document.txt containing fake text. Produce a SHA-256 checksum manifest, verify it, append a line to the document, and show that verification detects the change. Explain why a hash alone does not authenticate the source.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Beginner | Guided exercise**\n\nCreate ~/cloudx-practice-05/document.txt containing fake text. Produce a SHA-256 checksum manifest, verify it, append a line to the document, and show that verification detects the change. Explain why a hash alone does not authenticate the source.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Use sha256sum.",
       "Save the checksum before changing the file.",
@@ -29,7 +29,7 @@
     "name": "06 - Protected Backup Restore",
     "category": "Linux Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise | Draft — instructor validation required**\n\nIn ~/cloudx-practice-06, create a fake configuration file, make an owner-only backup, record its checksum, deliberately replace the original with different fake text, then restore and verify the original checksum. Do not touch any system or existing challenge file.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nIn ~/cloudx-practice-06, create a fake configuration file, make an owner-only backup, record its checksum, deliberately replace the original with different fake text, then restore and verify the original checksum. Do not touch any system or existing challenge file.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Use cp and chmod on your own files.",
       "Save the original checksum before changing the original.",
@@ -42,7 +42,7 @@
     "name": "07 - Linux Log Triage",
     "category": "Linux Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise | Draft — instructor validation required**\n\nIn ~/cloudx-practice-07, save this synthetic log as auth.log:\n09:00 login success learner\n09:01 login failure demo\n09:02 login failure demo\n09:03 login success learner\n09:04 login failure demo\nCount failed logins and identify the affected account. Explain why the log alone does not establish a compromise.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nIn ~/cloudx-practice-07, save this synthetic log as auth.log:\n09:00 login success learner\n09:01 login failure demo\n09:02 login failure demo\n09:03 login success learner\n09:04 login failure demo\nCount failed logins and identify the affected account. Explain why the log alone does not establish a compromise.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "grep can filter matching lines.",
       "grep -c counts matching lines.",
@@ -55,7 +55,7 @@
     "name": "08 - Least Privilege File Review",
     "category": "Linux Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise | Draft — instructor validation required**\n\nCreate ~/cloudx-practice-08 containing public.txt (fake public notice) and private.txt (fake private note). Make the directory traversable but not writable by other users, public.txt readable by others and private.txt owner-only. Ask the instructor to verify observer access without sharing privileged credentials.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nCreate ~/cloudx-practice-08 containing public.txt (fake public notice) and private.txt (fake private note). Make the directory traversable but not writable by other users, public.txt readable by others and private.txt owner-only. Ask the instructor to verify observer access without sharing privileged credentials.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "A directory needs execute permission for traversal.",
       "Use 755 on the practice directory and choose separate file modes.",
@@ -68,7 +68,7 @@
     "name": "09 - Metadata Security Review",
     "category": "AWS Security",
     "value": 100,
-    "description": "**Beginner | Guided exercise | Draft — instructor validation required**\n\nInspect the assigned EC2 instance metadata options in the AWS console. Record whether HttpTokens is required and explain the security purpose of IMDSv2. Read-only: do not change settings or query instance credentials.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Beginner | Guided exercise**\n\nInspect the assigned EC2 instance metadata options in the AWS console. Record whether HttpTokens is required and explain the security purpose of IMDSv2. Read-only: do not change settings or query instance credentials.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Find the assigned instance using CloudFormation Outputs.",
       "Inspect instance metadata options.",
@@ -81,7 +81,7 @@
     "name": "10 - Encrypted Storage Review",
     "category": "AWS Security",
     "value": 100,
-    "description": "**Beginner | Guided exercise | Draft — instructor validation required**\n\nInspect the assigned instance root EBS volume. Record encryption, volume type, size and delete-on-termination setting. Explain what each control contributes to security or cost. Do not modify the volume.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Beginner | Guided exercise**\n\nInspect the assigned instance root EBS volume. Record encryption, volume type, size and delete-on-termination setting. Explain what each control contributes to security or cost. Do not modify the volume.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "EC2 Storage identifies the attached root volume.",
       "Inspect the volume details and root device mapping.",
@@ -94,7 +94,7 @@
     "name": "11 - Network Boundary Mapping",
     "category": "AWS Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise | Draft — instructor validation required**\n\nUsing the assigned stack's Resources, draw the VPC, public subnet, route table, internet gateway and EC2 security group. Explain the route to the internet and how the instructor SSH rule limits inbound access. Read-only; no network changes.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nUsing the assigned stack's Resources, draw the VPC, public subnet, route table, internet gateway and EC2 security group. Explain the route to the internet and how the instructor SSH rule limits inbound access. Read-only; no network changes.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Start with the VPC and subnet.",
       "Find the route table association and default route.",
@@ -107,7 +107,7 @@
     "name": "12 - Expiration and Cleanup Audit",
     "category": "AWS Operations",
     "value": 150,
-    "description": "**Intermediate | Guided exercise | Draft — instructor validation required**\n\nAsk the instructor to inspect the existing expiration timer and compare the CloudFormation resource list with the EC2 instance lifecycle. Identify resources that can remain after termination and produce a cleanup checklist. Do not terminate or delete resources while another exercise is in progress.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nAsk the instructor to inspect the existing expiration timer and compare the CloudFormation resource list with the EC2 instance lifecycle. Identify resources that can remain after termination and produce a cleanup checklist. Do not terminate or delete resources while another exercise is in progress.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Inspect cloudx-expire.timer on the instance.",
       "EC2 termination does not delete the stack.",
@@ -120,7 +120,7 @@
     "name": "13 - Session Cost Investigation",
     "category": "AWS Operations",
     "value": 100,
-    "description": "**Beginner | Guided exercise | Draft — instructor validation required**\n\nUse the actual assigned stack resource types and the repository cost analysis to estimate a 90-minute and 180-minute session. Record the assumptions and at least two excluded costs. Do not launch additional resources.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Beginner | Guided exercise**\n\nUse the actual assigned stack resource types and the repository cost analysis to estimate a 90-minute and 180-minute session. Record the assumptions and at least two excluded costs. Do not launch additional resources.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Separate EC2, EBS and public IPv4.",
       "Multiply hourly rates by session length.",
@@ -133,7 +133,7 @@
     "name": "14 - S3 Public Access Review",
     "category": "AWS Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise | Draft — instructor validation required**\n\nRequires optional AWS module. Review only the empty training bucket listed in TrainingBackupBucketName. Verify all four public access blocks and explain why public access should remain blocked. Do not upload objects or change controls.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nRequires optional AWS module. Review only the empty training bucket listed in TrainingBackupBucketName. Verify all four public access blocks and explain why public access should remain blocked. Do not upload objects or change controls.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Find the bucket in stack Outputs.",
       "Inspect Permissions and Block Public Access.",
@@ -146,7 +146,7 @@
     "name": "15 - Backup Recovery Design",
     "category": "AWS Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise | Draft — instructor validation required**\n\nRequires optional AWS module. Inspect training bucket encryption, ownership and versioning. Explain how encryption, ownership controls and versioning address distinct risks, and what versioning can cost if real objects are retained. Read-only; leave the bucket empty.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nRequires optional AWS module. Inspect training bucket encryption, ownership and versioning. Explain how encryption, ownership controls and versioning address distinct risks, and what versioning can cost if real objects are retained. Read-only; leave the bucket empty.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Use S3 Properties and Permissions.",
       "Versioning is not encryption.",
@@ -159,7 +159,7 @@
     "name": "16 - Configuration Drift Review",
     "category": "AWS Operations",
     "value": 200,
-    "description": "**Hard | Guided exercise | Draft — instructor validation required**\n\nRequires optional AWS module and completed challenge 03. Compare the declared template baseline with the current detached training group and bucket versioning. Identify intended differences, explain why remediation differs from baseline, and propose how an instructor would version the corrected infrastructure. Do not update the stack.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Hard | Guided exercise**\n\nRequires optional AWS module and completed challenge 03. Compare the declared template baseline with the current detached training group and bucket versioning. Identify intended differences, explain why remediation differs from baseline, and propose how an instructor would version the corrected infrastructure. Do not update the stack.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Read cloudx-demo.yaml.",
       "Compare the group CIDR and versioning.",
@@ -172,7 +172,7 @@
     "name": "17 - IAM Policy Review",
     "category": "Cloud Security Analysis",
     "value": 150,
-    "description": "**Intermediate | Evidence analysis | Draft — instructor validation required**\n\nOffline synthetic exercise. Review these two fictional permissions: (A) s3:GetObject on arn:aws:s3:::training-bucket/reports/*; (B) s3:* on *. A learner only needs to read reports. Choose the better policy and explain the scope and remaining assumptions. Do not create real IAM identities or policies.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Evidence analysis**\n\nOffline synthetic exercise. Review these two fictional permissions: (A) s3:GetObject on arn:aws:s3:::training-bucket/reports/*; (B) s3:* on *. A learner only needs to read reports. Choose the better policy and explain the scope and remaining assumptions. Do not create real IAM identities or policies.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Compare allowed actions.",
       "Compare resource scope.",
@@ -185,7 +185,7 @@
     "name": "18 - ScoutSuite Findings Triage",
     "category": "Professional Tools — Report Analysis",
     "value": 150,
-    "description": "**Intermediate | Evidence analysis | Draft — instructor validation required**\n\nOffline synthetic findings, NOT actual ScoutSuite output: [A] empty training bucket has all public blocks enabled; [B] fictional backup bucket allows public reads; [C] detached training group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation and specify validation evidence. Read the official ScoutSuite project: https://github.com/nccgroup/ScoutSuite. A live scan requires instructor approval and scoped read-only access.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Evidence analysis**\n\nOffline synthetic findings, NOT actual ScoutSuite output: [A] empty training bucket has all public blocks enabled; [B] fictional backup bucket allows public reads; [C] detached training group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation and specify validation evidence. Read the official ScoutSuite project: https://github.com/nccgroup/ScoutSuite. A live scan requires instructor approval and scoped read-only access.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Differentiate a real exposure from a protected resource.",
       "Consider whether the security group is attached.",
@@ -198,7 +198,7 @@
     "name": "19 - Pacu Assessment Debrief",
     "category": "Professional Tools — Report Analysis",
     "value": 200,
-    "description": "**Hard | Evidence analysis | Draft — instructor validation required**\n\nOffline tabletop using fictional authorized assessment observations, NOT actual Pacu output: a training assessment recorded an overly broad role, an unapproved configuration change, and a denied action. Prepare a defensive incident debrief: identify exposure, evidence to retain, containment, and how to verify least privilege. Read the official project overview: https://github.com/RhinoSecurityLabs/pacu. No live exploitation, credentials or account changes are required.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Hard | Evidence analysis**\n\nOffline tabletop using fictional authorized assessment observations, NOT actual Pacu output: a training assessment recorded an overly broad role, an unapproved configuration change, and a denied action. Prepare a defensive incident debrief: identify exposure, evidence to retain, containment, and how to verify least privilege. Read the official project overview: https://github.com/RhinoSecurityLabs/pacu. No live exploitation, credentials or account changes are required.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Distinguish a denied action from a successful change.",
       "Use audit evidence to establish scope.",
@@ -211,7 +211,7 @@
     "name": "20 - Cloud Incident Evidence and Handover",
     "category": "Cloud Security Analysis",
     "value": 200,
-    "description": "**Hard | Evidence analysis | Draft — instructor validation required**\n\nOffline capstone scenario: a fictional backup was publicly readable for an unknown period; public access has now been blocked, but audit evidence is incomplete. Write a short incident report separating confirmed facts, unknowns, remediation verification, evidence preservation and next steps. Explain how a temporary lab can be safely cleaned up after authorized evidence retention.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. This exercise does not have integrated automated grading. Use only the assigned environment and fake data.",
+    "description": "**Hard | Evidence analysis**\n\nOffline capstone scenario: a fictional backup was publicly readable for an unknown period; public access has now been blocked, but audit evidence is incomplete. Write a short incident report separating confirmed facts, unknowns, remediation verification, evidence preservation and next steps. Explain how a temporary lab can be safely cleaned up after authorized evidence retention.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
     "hints": [
       "Do not equate public readability with proven data theft.",
       "Preserve evidence before deleting temporary resources.",
