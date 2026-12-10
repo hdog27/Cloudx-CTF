@@ -26,6 +26,19 @@ def api(base, token, method, path, payload=None):
         raise RuntimeError(f"CTFd API rejected {method} {path}")
     return result["data"]
 
+def apply_challenge_prerequisites(challenge, item, challenge_ids_by_name):
+    """Resolve named challenge dependencies to CTFd challenge IDs."""
+    names = item.get("prerequisites", [])
+    if not names:
+        return
+    missing = [name for name in names if name not in challenge_ids_by_name]
+    if missing:
+        raise ValueError("Missing prerequisite challenge(s): " + ", ".join(missing))
+    challenge["requirements"] = {
+        "prerequisites": [challenge_ids_by_name[name] for name in names]
+    }
+
+
 def create_ordered_hints(base, token, challenge_id, hints, solution):
     """Create two sequential hints and a solution that requires both hints."""
     if len(hints) < 2 or not solution:
@@ -70,14 +83,17 @@ def main():
     if not token:
         parser.error("Administrator token required.")
     existing = api(base, token, "GET", "/challenges")
+    challenge_ids_by_name = {c["name"]: c["id"] for c in existing if c.get("name") and c.get("id")}
     for item in entries:
-        if any(c.get("name") == item["name"] for c in existing):
+        if item["name"] in challenge_ids_by_name:
             print("Already exists; skipped:", item["name"], "(review it in Admin Panel before publishing)")
             continue
         challenge = {k: item[k] for k in ("name", "category", "description", "value")}
         challenge.update(type="standard", state="hidden")
+        apply_challenge_prerequisites(challenge, item, challenge_ids_by_name)
         created = api(base, token, "POST", "/challenges", challenge)
         cid = created["id"]
+        challenge_ids_by_name[item["name"]] = cid
         # Independent randomly generated instructor-only code, never the planted discovery flag.
         code = "CLOUDX{" + secrets.token_hex(24) + "}"
         api(base, token, "POST", "/flags", {"challenge_id": cid, "type": "static", "content": code, "data": ""})
