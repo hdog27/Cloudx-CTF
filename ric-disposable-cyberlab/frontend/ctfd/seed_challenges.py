@@ -51,8 +51,11 @@ def main():
         # Independent randomly generated instructor-only code, never the planted discovery flag.
         code = "CLOUDX{" + secrets.token_hex(24) + "}"
         api(base, token, "POST", "/flags", {"challenge_id": cid, "type": "static", "content": code, "data": ""})
-        for hint in item["hints"]:
-            api(base, token, "POST", "/hints", {"challenge_id": cid, "content": hint, "cost": 0, "type": "standard"})
+        hints = item["hints"]
+        if len(hints) < 2 or not item.get("solution"):
+            raise ValueError("Each challenge needs two hints and a solution")
+        for hint, cost in [(hints[0], 5), ("\n\n".join(hints[1:]), 10), ("Full solution:\n\n" + item["solution"], 20)]:
+            api(base, token, "POST", "/hints", {"challenge_id": cid, "content": hint, "cost": cost, "type": "standard"})
         print("Created hidden challenge:", item["name"], "(ID", str(cid) + ")")
         print("Review the description, hints and flag in Admin Panel; publish only for supervised pilot use.")
     print("Done. Codes are visible to administrators in CTFd, not printed here.")
