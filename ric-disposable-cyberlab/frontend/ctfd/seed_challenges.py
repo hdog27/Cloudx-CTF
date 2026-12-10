@@ -41,7 +41,7 @@ def create_ordered_hints(base, token, challenge_id, hints, solution):
     second = api(base, token, "POST", "/hints", {
         "challenge_id": challenge_id,
         "title": "Hint 2 (10 points)",
-        "content": "\\n\\n".join(hints[1:]),
+        "content": "\n\n".join(hints[1:]),
         "cost": 10,
         "type": "standard",
         "requirements": {"prerequisites": [first["id"]]},
@@ -49,7 +49,7 @@ def create_ordered_hints(base, token, challenge_id, hints, solution):
     api(base, token, "POST", "/hints", {
         "challenge_id": challenge_id,
         "title": "Full solution (20 points)",
-        "content": "Full solution:\\n\\n" + solution,
+        "content": "Full solution:\n\n" + solution,
         "cost": 20,
         "type": "standard",
         "requirements": {"prerequisites": [first["id"], second["id"]]},
