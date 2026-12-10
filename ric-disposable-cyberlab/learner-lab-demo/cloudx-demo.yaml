@@ -327,6 +327,66 @@ Resources:
           chmod 0755 /usr/local/bin/cloudx-reset
           mkdir -p /var/lib/cloudx-ctf/reports
           chmod 0700 /var/lib/cloudx-ctf /var/lib/cloudx-ctf/reports
+          install -d -m 0755 /opt/cloudx
+          cat > /opt/cloudx/guidance.txt <<'GUIDANCE'
+          01|Inspect backup modes; preserve owner read access; explain the repair.
+          02|Inspect EC2 security, storage and metadata in the assigned stack.
+          03|Locate the training group and bucket; check CIDR and versioning.
+          04|Create directory and file; inspect modes with ls -ld and ls -l.
+          05|Use sha256sum to verify a document before and after changing it.
+          06|Copy configuration, record checksum, change original, restore and verify.
+          07|Filter supplied auth.log with grep; count failures and identify account.
+          08|Create public/private files; check directory traversal and observer access.
+          09|Find metadata options in EC2 Details; explain IMDSv2.
+          10|Inspect root volume encryption and delete-on-termination.
+          11|Map VPC, subnet, routes, gateway and SSH boundary.
+          12|Inspect expiration timer and list resources remaining after termination.
+          13|Multiply hourly rates by runtime; distinguish modeled and actual cost.
+          14|Review all four public access blocks on the assigned bucket.
+          15|Compare bucket encryption, ownership and versioning.
+          16|Compare baseline with remediated resources after challenge 03.
+          17|Compare fictional policies by action and resource scope.
+          18|Rank fictional findings by exposure; consider detached resources.
+          19|Follow the instructor-supervised Pacu guide and compare authorized inventory with stack resources.
+          20|Separate known facts from unknowns; plan evidence retention and cleanup.
+          GUIDANCE
+          install -d -m 0700 /var/lib/cloudx-flags
+          cat > /var/lib/cloudx-flags/answers.txt <<'FLAGS'
+          01 CLOUDX{blue-otter}
+          02 CLOUDX{grey-panda}
+          03 CLOUDX{red-fox}
+          04 CLOUDX{green-gecko}
+          05 CLOUDX{silver-wolf}
+          06 CLOUDX{golden-lynx}
+          07 CLOUDX{purple-raven}
+          08 CLOUDX{white-tiger}
+          09 CLOUDX{black-bear}
+          10 CLOUDX{pink-flamingo}
+          11 CLOUDX{brown-bison}
+          12 CLOUDX{teal-turtle}
+          13 CLOUDX{amber-owl}
+          14 CLOUDX{violet-hare}
+          15 CLOUDX{indigo-seal}
+          16 CLOUDX{coral-crane}
+          17 CLOUDX{yellow-finch}
+          18 CLOUDX{navy-dolphin}
+          19 CLOUDX{ivory-eagle}
+          20 CLOUDX{crimson-koala}
+          FLAGS
+          chmod 0600 /var/lib/cloudx-flags/answers.txt
+          cat > /usr/local/bin/cloudx-award <<'AWARD'
+          #!/bin/bash
+          set -eu
+          [[ $(id -u) == 0 && $# == 1 ]] || exit 1
+          [[ "$1" =~ ^(0[1-9]|1[0-9]|20)$ ]] || exit 1
+          if [[ "$1" == 01 ]]; then
+            /usr/local/bin/cloudx-grade >/dev/null
+            python3 -c 'import json,sys; sys.exit(not json.load(open("/var/lib/cloudx-ctf/reports/latest-report.json"))["complete"])' || { echo 'Technical checks incomplete.'; exit 1; }
+          fi
+          # Instructor reviews evidence before issuing flags.
+          awk -v n="$1" '$1 == n {print $2}' /var/lib/cloudx-flags/answers.txt
+          AWARD
+          chmod 0700 /usr/local/bin/cloudx-award
           # Student guidance runs unprivileged and never reads shell history.
           cat > /usr/local/bin/cloudx-coach <<'COACH'
           #!/usr/bin/env python3
@@ -338,6 +398,15 @@ Resources:
           if os.getuid() == 0 or home != Path("/home/learner"):
               print("Cloudx Coach: enter the learner shell first.")
               sys.exit(0)
+          if len(sys.argv) > 1:
+              number = sys.argv[1].zfill(2)
+              if number != "01":
+                  for line in Path("/opt/cloudx/guidance.txt").read_text().splitlines():
+                      key, advice = line.split("|", 1)
+                      if key == number:
+                          print("Cloudx Coach " + key + ": " + advice)
+                          sys.exit(0)
+                  sys.exit("Use a challenge number 01-20.")
           backup = home / "legacy-backups/app.conf.bak"
           reflection = home / "reflection.txt"
           try:
@@ -421,28 +490,9 @@ Resources:
           # separate from the Amazon Linux system Python and AWS CLI packages.
           mkdir -p /opt/cloudx-pacu
           cat > /opt/cloudx-pacu/README.txt <<'PACU_README'
-          Cloudx-CTF Pacu guide
-          Pacu is installed at /usr/local/bin/pacu.
-          Check installation: sudo cloudx-pacu-status
-          Run as the instructor account ec2-user only. Do not share this shell.
-          Pacu does not receive an EC2 instance role or credentials automatically.
-          Use only temporary AWS Academy Learner Lab credentials for this lab.
-          In Pacu, create a session, then run set_keys and enter the temporary
-          Access Key ID, Secret Access Key, and Session Token interactively.
-          Set the region with: set_regions us-east-1
-          Safe exercise module only:
-            help ec2__enum
-            run ec2__enum --regions us-east-1 --instances --security-groups --subnets --vpcs
-            data EC2
-          ec2__enum performs read-only EC2 inventory, but it enumerates all EC2
-          resources visible in the Learner Lab account in us-east-1, not only this
-          CloudFormation stack. Use only a dedicated authorized Learner Lab.
-          Do not run privilege escalation, persistence, IAM modification, data
-          access, exfiltration, or destructive modules. Never save credentials
-          in shell commands, scripts, screenshots, GitHub, or the CTFd website.
-          Pacu stores session data locally under the account running it. The
-          instance is temporary; delete the complete CloudFormation stack after
-          the exercise. The instructor must supervise use of Pacu.
+          Instructor-operated Pacu: sudo cloudx-pacu-status
+          Use only the authorized read-only exercise; never share credentials.
+          See the repository learner-lab-demo/PACU-GUIDE.md.
           PACU_README
           if dnf install -y python3 python3-pip >> /var/log/cloudx-pacu-install.log 2>&1 \
             && python3 -m venv /opt/cloudx-pacu/venv >> /var/log/cloudx-pacu-install.log 2>&1 \
