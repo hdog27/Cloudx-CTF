@@ -1,8 +1,8 @@
 # Cloudx-CTF — working AWS Academy demo
 
-📸 **[Step-by-step AWS Academy Learner Lab setup (screenshots)](GETTING-STARTED.md)**
+📸 **[Step-by-step AWS Academy Learner Lab setup (screenshots)](GETTING-STARTED.md)** · **[Pacu guide](PACU-GUIDE.md)**
 
-Deploy one temporary Amazon Linux EC2 lab for the Cloudx-CTF catalog. Use the original machine-state grader for challenge 01, the AWS configuration grader for challenge 03, and instructor review for the remaining exercises.
+Deploy one temporary Amazon Linux 2023 EC2 lab for the Cloudx-CTF catalog. The template installs Pacu in an isolated Python virtual environment; use the original machine-state grader for challenge 01, the AWS configuration grader for challenge 03, and instructor review for the remaining exercises.
 
 **This is an instructor-operated single-host lab, not an isolated multi-student environment.** It uses Amazon Linux 2023 and an existing AWS key pair; it intentionally does **not** create IAM roles (which are restricted in some AWS Academy sandboxes).
 
@@ -28,6 +28,21 @@ If stack creation fails with an authorization error, **stop and record the error
 ## Exercise map
 
 Run `sudo cloud-init status --wait` and `sudo test -f /var/lib/cloudx-ctf/ready && echo READY` as instructor after SSH. The template supplies the synthetic log for challenge 07 at `~/cloudx-practice-07/auth.log`; challenges 04–06 and 08 ask learners to create their own files as part of the exercise. AWS exercises use the assigned stack resources; 17–20 use the offline evidence in the website challenge descriptions. The existing reset command resets challenge 01 only. Use the [challenge catalog](../frontend/ctfd/EXPANDED-CATALOG.md) for the remaining tasks and acceptance criteria.
+
+## Pacu installation and safe use
+
+The CloudFormation bootstrap installs Pacu into an isolated Python virtual environment on the temporary EC2 instance. It does not install Pacu on your PC or the permanent Proxmox CTFd host, and it does not create an IAM role or configure AWS credentials.
+
+After SSH and cloud-init complete, check:
+
+```bash
+sudo cloudx-pacu-status
+cat /opt/cloudx-pacu/README.txt
+```
+
+Use Pacu only as the instructor's `ec2-user` account. It requires temporary AWS Academy credentials entered through its interactive `set_keys` prompt. Those credentials are not restricted to this CloudFormation stack, so the instructor must confirm the active Learner Lab account is the authorized Cloudx-CTF sandbox. For this pilot, run only the documented read-only `ec2__enum` module. See the [Pacu guide](PACU-GUIDE.md) for the exact commands, scope limitation and safety boundary.
+
+Pacu installation logs: `/var/log/cloudx-pacu-install.log`. If `sudo cloudx-pacu-status` reports failure, inspect the log and do not assume Pacu installed successfully.
 
 ## Demonstrate challenge 01
 
