@@ -254,7 +254,7 @@ Offline synthetic exercise. Review these two fictional permissions: (A) s3:GetOb
 
 **Intermediate | Evidence analysis**
 
-Review three fictional AWS security findings: [A] an empty training bucket has all public-access blocks enabled; [B] a fictional backup bucket allows public reads; [C] a detached training security group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation, and specify the evidence needed to verify each fix. This is a self-contained tabletop exercise; it does not require ScoutSuite or another installed scanner.
+Review three fictional AWS security findings: [A] an empty training bucket has all public-access blocks enabled; [B] a fictional backup bucket allows public reads; [C] a detached training security group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation, and specify the evidence needed to verify each fix. This is a self-contained tabletop exercise using the supplied fictional evidence.
 
 **Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the supplied fictional evidence.
 
