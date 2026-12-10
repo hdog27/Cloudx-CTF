@@ -1,0 +1,5 @@
+# Expanded lab validation
+
+Development record, December 9, 2026. The original Linux challenge was tested in AWS Academy Learner Lab. The site operator reported all 20 challenges visible and persistent. Expanded bootstrap workspaces and AWS module require live deployment validation. The personal AWS account route has not been exercised.
+
+Deploy a fresh stack with EnableAwsSecurityChallenge=true. Record budget before/after, stack creation and readiness time. Check challenge 01, workspaces 04–08, AWS reviews 02 and 09–13, and AWS module 03 and 14–16; review offline scenarios 17–20 separately. Verify expiration and full stack deletion. The two existing graders do not automatically assess the other exercises. Record defects and results here, not as repetitive learner-facing warnings. See [capstone checklist](../docs/capstone-final-checklist.md).
