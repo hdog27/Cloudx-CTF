@@ -160,7 +160,7 @@ def guide():
         return "Output exists but checks are incomplete. Review the required content and permissions, then check progress."
     else: return advice[n] + (" Run cloudx-check "+n+" when ready." if n!="03" else " Use the AWS grader in your authorized browser terminal.")
     return "Check cloudx-progress for your verified result and flag."
-print("Cloudx Coach "+n+": "+guide())
+print("💡 Cloudx Coach "+n+": "+guide())
 COACH
 chmod 0755 /usr/local/bin/cloudx-coach
 cat > /usr/local/bin/cloudx-progress <<'PROGRESS'
