@@ -39,6 +39,7 @@ The recording intentionally shows **85/100**: three technical checks pass, but t
 | [Architecture](ric-disposable-cyberlab/docs/architecture.md) | Current design, security boundaries and planned integration |
 | [AWS-native module](ric-disposable-cyberlab/learner-lab-demo/AWS-SECURITY-MODULE.md) | Security group and S3 exercise (enabled by default) |
 | [Pacu guide](ric-disposable-cyberlab/learner-lab-demo/PACU-GUIDE.md) | Pacu installation, credentials, safe read-only EC2 inventory and limitations |
+| [Cloudx Coach guide](ric-disposable-cyberlab/learner-lab-demo/COACH-GUIDE.md) | Contextual guidance, challenge completion and flag submission |
 | [Instructor demo and grading](ric-disposable-cyberlab/learner-lab-demo/README.md) | Commands, reset, reports and cleanup |
 | [Cost analysis](ric-disposable-cyberlab/docs/cost-analysis.md) | Estimated AWS session costs |
 | [Documentation index](ric-disposable-cyberlab/docs/README.md) | Requirements, mentor notes, adoption plan and development backlog |
