@@ -26,19 +26,19 @@
   {
     "challenge": "05",
     "flag": "CLOUDX{silver-wolf}",
-    "release": "self-service knowledge check; not live task verification",
+    "release": "automatic local technical checks",
     "coach": "Use sha256sum to verify a document before and after changing it."
   },
   {
     "challenge": "06",
     "flag": "CLOUDX{golden-lynx}",
-    "release": "self-service knowledge check; not live task verification",
+    "release": "automatic local technical checks",
     "coach": "Copy configuration, record checksum, change original, restore and verify."
   },
   {
     "challenge": "07",
     "flag": "CLOUDX{purple-raven}",
-    "release": "self-service knowledge check; not live task verification",
+    "release": "automatic local technical checks",
     "coach": "Filter supplied auth.log with grep; count failures and identify account."
   },
   {
@@ -118,5 +118,35 @@
     "flag": "CLOUDX{crimson-koala}",
     "release": "self-service knowledge check; not live task verification",
     "coach": "Separate known facts from unknowns; plan evidence retention and cleanup."
+  },
+  {
+    "challenge": "21",
+    "flag": "CLOUDX{copper-badger}",
+    "release": "automatic local technical checks",
+    "coach": "Use a text editor or printf to create the practice file."
+  },
+  {
+    "challenge": "22",
+    "flag": "CLOUDX{mint-hedgehog}",
+    "release": "automatic local technical checks",
+    "coach": "Use find and ls to examine file modes."
+  },
+  {
+    "challenge": "23",
+    "flag": "CLOUDX{plum-elk}",
+    "release": "automatic local technical checks",
+    "coach": "Use grep to select matching lines."
+  },
+  {
+    "challenge": "24",
+    "flag": "CLOUDX{azure-lynx}",
+    "release": "automatic local technical checks",
+    "coach": "Use sha256sum -c to verify a manifest."
+  },
+  {
+    "challenge": "25",
+    "flag": "CLOUDX{ruby-sparrow}",
+    "release": "automatic local technical checks",
+    "coach": "Use tar to create a compressed archive."
   }
 ]

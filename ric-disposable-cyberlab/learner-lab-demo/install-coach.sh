@@ -22,6 +22,11 @@ cat > /opt/cloudx/guidance.txt <<'GUIDANCE'
 18|Rank fictional findings by exposure; consider detached resources.
 19|Follow the instructor-supervised Pacu guide and compare authorized inventory with stack resources.
 20|Separate known facts from unknowns; plan evidence retention and cleanup.
+21|Use a text editor or printf to create the practice file.
+22|Use find and ls to examine file modes.
+23|Use grep to select matching lines.
+24|Use sha256sum -c to verify a manifest.
+25|Use tar to create a compressed archive.
 GUIDANCE
 install -d -m 0700 /var/lib/cloudx-flags
 cat > /var/lib/cloudx-flags/answers.txt <<'FLAGS'
@@ -45,21 +50,88 @@ cat > /var/lib/cloudx-flags/answers.txt <<'FLAGS'
 18 CLOUDX{navy-dolphin}
 19 CLOUDX{ivory-eagle}
 20 CLOUDX{crimson-koala}
+21 CLOUDX{copper-badger}
+22 CLOUDX{mint-hedgehog}
+23 CLOUDX{plum-elk}
+24 CLOUDX{azure-lynx}
+25 CLOUDX{ruby-sparrow}
 FLAGS
 chmod 0600 /var/lib/cloudx-flags/answers.txt
+install -d -m 0755 /opt/cloudx/fixtures/{22,23,24,25}
+printf 'training=true\n' > /opt/cloudx/fixtures/22/app.conf
+printf 'debug=false\n' > /opt/cloudx/fixtures/22/service.conf
+printf 'private training\n' > /opt/cloudx/fixtures/22/private.conf
+chmod 0644 /opt/cloudx/fixtures/22/{app,service}.conf
+chmod 0600 /opt/cloudx/fixtures/22/private.conf
+printf '09:00 ALLOWED demo\n09:01 DENIED demo\n09:02 ALLOWED learner\n09:03 DENIED demo\n' > /opt/cloudx/fixtures/23/events.log
+printf 'baseline config\n' > /opt/cloudx/fixtures/24/settings.conf
+printf 'stable training data\n' > /opt/cloudx/fixtures/24/data.txt
+(cd /opt/cloudx/fixtures/24; sha256sum settings.conf data.txt > trusted.sha256)
+printf 'changed config\n' > /opt/cloudx/fixtures/24/settings.conf
+printf 'training evidence report\n' > /opt/cloudx/fixtures/25/report.txt
+printf 'training event\n' > /opt/cloudx/fixtures/25/events.log
+chmod 0644 /opt/cloudx/fixtures/{23,24,25}/*
 install -d -m 0755 /var/lib/cloudx-progress
+cat > /usr/local/bin/cloudx-local-check <<'LOCAL_CHECK'
+#!/usr/bin/env python3
+import hashlib, stat, sys, tarfile
+from pathlib import Path
+FIX=Path("/opt/cloudx/fixtures")
+def mode(p):
+    return stat.S_IMODE(p.stat().st_mode)
+def read(p):
+    if not p.is_file() or p.stat().st_size>1048576: raise ValueError("Expected small regular training file")
+    return p.read_bytes()
+def sha(p):
+    return hashlib.sha256(read(p)).hexdigest()
+def manifest(p,name):
+    parts=read(p).decode().strip().split()
+    if len(parts)!=2 or parts[1].lstrip("*")!=name or len(parts[0])!=64: raise ValueError("Invalid checksum manifest")
+    int(parts[0],16)
+    return parts[0].lower()
+def check(n,home):
+    p=home/("cloudx-practice-"+n)
+    if n=="05":
+        return bool(read(p/"document.txt")) and sha(p/"document.txt")!=manifest(p/"checksums.txt","document.txt")
+    if n=="06":
+        return mode(p/"app.conf.bak")==0o600 and sha(p/"app.conf")==sha(p/"app.conf.bak")==manifest(p/"original.sha256","app.conf")
+    if n=="07":
+        expected=b"09:01 login failure demo\n09:02 login failure demo\n09:04 login failure demo\n"
+        return read(p/"count.txt").strip()==b"3" and read(p/"failures.txt")==expected
+    if n=="21":
+        return mode(p/"sshd_config")==0o600 and sorted(read(p/"sshd_config").decode().splitlines())==["PasswordAuthentication no","PermitRootLogin no"]
+    if n=="22":
+        return sorted(read(p/"inventory.txt").decode().splitlines())==["app.conf","service.conf"]
+    if n=="23":
+        return read(p/"denied.log")==b"".join(l for l in read(FIX/"23/events.log").splitlines(keepends=True) if b" DENIED " in l)
+    if n=="24":
+        return read(p/"changed.txt").strip()==b"settings.conf"
+    if n=="25":
+        a=p/"evidence.tar.gz"
+        if mode(a)!=0o600 or a.stat().st_size>1048576: return False
+        with tarfile.open(a,"r:gz") as t:
+            members=t.getmembers()
+            if sorted(m.name for m in members)!=["events.log","report.txt"]: return False
+            return all(m.isfile() and m.size<=1048576 and t.extractfile(m).read()==read(FIX/"25"/m.name) for m in members)
+    return False
+if __name__=="__main__":
+    try: sys.exit(0 if check(sys.argv[1],Path.home()) else 1)
+    except (OSError,ValueError,IndexError,tarfile.TarError): sys.exit(1)
+LOCAL_CHECK
+chmod 0755 /usr/local/bin/cloudx-local-check
 cat > /usr/local/bin/cloudx-coach <<'COACH'
 #!/usr/bin/env python3
-import os, stat, sys
+import os, stat, sys, subprocess
 from pathlib import Path
 n = (sys.argv[1] if len(sys.argv)>1 else os.getenv("CLOUDX_CHALLENGE","01")).zfill(2)
 advice = dict(line.split("|",1) for line in Path("/opt/cloudx/guidance.txt").read_text().splitlines())
-if n not in advice: sys.exit("Choose 01-20.")
+if n not in advice: sys.exit("Choose 01-25.")
 p = Path.home() / ("cloudx-practice-"+n)
 def mode(p):
     try: return stat.S_IMODE(p.stat().st_mode)
     except OSError: return -1
 def guide():
+    if n in ("05","06","07","21","22","23","24","25") and subprocess.run(["/usr/local/bin/cloudx-local-check",n],timeout=3).returncode==0: return "Objectives verified locally. Check cloudx-progress for your flag."
     if n=="01":
         if mode(Path.home()/"legacy-backups/app.conf.bak")!=0o600: return "Inspect backup permissions; try chmod --help."
         f=Path.home()/"reflection.txt"
@@ -70,14 +142,17 @@ def guide():
     elif n=="05":
         if not (p/"document.txt").is_file(): return "Create document.txt with fake text."
         if not (p/"checksums.txt").is_file(): return "Save a SHA-256 checksum manifest."
-        return "Verify before and after changing your document; then cloudx-check 05."
+        return "Preserve the original checksum and change the document; then check progress."
     elif n=="06":
         if not (p/"app.conf.bak").is_file(): return "Make a backup of your configuration."
         if mode(p/"app.conf.bak")!=0o600: return "Protect your backup."
-        return "Verify checksum after restoring the original; then cloudx-check 06."
+        return "Restore the configuration, preserve the original checksum, and check progress."
     elif n=="08":
         if mode(p)!=0o755: return "Create the directory and inspect traversal permissions."
         if mode(p/"public.txt")!=0o644 or mode(p/"private.txt")!=0o600: return "Create both files and check their modes."
+    elif n in ("07","21","22","23","24","25"):
+        if not p.is_dir(): return "Create your practice directory: mkdir -p ~/cloudx-practice-"+n
+        return advice[n]+" Follow the website task and verify your output; check cloudx-progress."
     else: return advice[n] + (" Run cloudx-check "+n+" when ready." if n!="03" else " Use the AWS grader in your authorized browser terminal.")
     return "Check cloudx-progress for your verified result and flag."
 print("Cloudx Coach "+n+": "+guide())
@@ -113,6 +188,11 @@ for n,checks in [("04",[("","700"),("notes.txt","600")]),("08",[("","755"),("pub
             ok=subprocess.run(["runuser","-u","observer","--","test","-r","/home/learner/cloudx-practice-08/public.txt"],timeout=2).returncode==0 and subprocess.run(["runuser","-u","observer","--","test","-r","/home/learner/cloudx-practice-08/private.txt"],timeout=2).returncode==1
     except (OSError,subprocess.SubprocessError): ok=False
     lines.append(n+" flag: "+flags[n] if ok else n+": objectives incomplete")
+for n in ("05","06","07","21","22","23","24","25"):
+    try:
+        ok=subprocess.run(["runuser","-u","learner","--","/usr/local/bin/cloudx-local-check",n],timeout=3).returncode==0
+    except (OSError,subprocess.SubprocessError): ok=False
+    lines.append(n+" flag: "+flags[n] if ok else n+": objectives incomplete")
 with tempfile.NamedTemporaryFile(mode="w",dir=d,delete=False) as f:
     f.write("\n".join(lines)+"\n")
     name=f.name
@@ -124,7 +204,7 @@ cat > /etc/systemd/system/cloudx-auto-grade.service <<'SERVICE'
 [Service]
 Type=oneshot
 ExecStart=/usr/local/bin/cloudx-auto-grade
-TimeoutStartSec=60
+TimeoutStartSec=90
 SERVICE
 cat > /etc/systemd/system/cloudx-auto-grade.timer <<'TIMER'
 [Timer]
@@ -137,11 +217,11 @@ cat >> /home/learner/.bashrc <<'BASH_COACH'
 if [[ $- == *i* ]]; then
   CLOUDX_CHALLENGE=01
   cloudx-start() {
-    if [[ "$1" =~ ^(0[1-9]|1[0-9]|20)$ ]]; then
+    if [[ "$1" =~ ^(0[1-9]|1[0-9]|2[0-5])$ ]]; then
       export CLOUDX_CHALLENGE="$1"
       cloudx-coach "$1"
     else
-      echo 'Usage: cloudx-start 01 through 20'
+      echo 'Usage: cloudx-start 01 through 25'
     fi
   }
   cloudx_coach_prompt() {
@@ -166,9 +246,9 @@ import random, sys
 from pathlib import Path
 questions = [["02","Which inbound SSH source should the instructor security group allow?","The approved client IPv4 /32","The entire internet","Every private subnet"],["05","After changing a document, what should checking its original SHA-256 manifest report?","A mismatch","A guaranteed match","A new authenticated identity"],["06","What verifies the restored configuration against its original baseline?","Matching the original checksum","Checking its filename only","Deleting the checksum"],["07","How many failures appear for demo in the supplied auth.log?","3","1","5"],["09","Which metadata setting requires IMDSv2 tokens?","HttpTokens required","HttpTokens optional","Public IP enabled"],["10","What root volume setting avoids retaining the disk after instance termination?","Delete on termination","Public access","Versioning"],["11","What controls inbound SSH independently of the subnet route table?","Security group","Internet gateway","Volume encryption"],["12","After EC2 terminates, what must still be deleted to clean up the deployment?","The entire CloudFormation stack","Only the SSH client","Nothing"],["13","At the documented rates, approximately how much is a three-hour t3.micro session before excluded charges?","$0.049","$4.90","$49"],["14","How many S3 public access block settings should remain enabled?","4","0","1"],["15","Which control retains previous object versions for recovery?","Versioning","Encryption alone","Bucket ownership alone"],["16","What describes an intentional difference between the template baseline and remediated resources?","Configuration drift","Disk encryption","DNS resolution"],["17","Which fictional policy is narrower for reading reports?","s3:GetObject on the reports prefix","s3:* on *","Administrator access"],["18","Which supplied finding is the immediate exposure concern?","B: fictional public-readable backup","A: protected empty bucket","C: detached training group"],["19","What does AccessDenied during authorized inventory establish?","The action was denied, not that the resource is absent","The resource definitely does not exist","The account has no resources"],["20","Does a publicly readable backup prove that data was stolen?","No; access history must be established from evidence","Yes, always","Yes, if encryption is enabled"]]
 n = sys.argv[1].zfill(2) if len(sys.argv)==2 else ""
-entry = next((x for x in questions if x[0]==n),None)
+entry = next((x for x in questions if x[0]==n and n not in ("05","06","07")),None)
 if entry is None:
-    sys.exit("Use cloudx-check for a knowledge-check challenge; use cloudx-progress for 01, 04, 08 and the AWS grader for 03.")
+    sys.exit("Use cloudx-check for a knowledge-check challenge; use cloudx-progress for 01, 04-08, 21-25 and the AWS grader for 03.")
 _, question, correct, *wrong = entry
 options = [correct]+wrong
 random.shuffle(options)

@@ -3,7 +3,7 @@
     "name": "04 - Private Workspace",
     "category": "Linux Security",
     "value": 100,
-    "description": "**Beginner | Guided exercise**\n\nOn the existing EC2 lab, create a separate directory ~/cloudx-practice-04 and a file notes.txt containing only fake training text. Restrict the directory to owner access and the file to owner read/write. Do not modify the original backup.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Beginner | Guided exercise**\n\nOn the existing EC2 lab, create a separate directory ~/cloudx-practice-04 and a file notes.txt containing only fake training text. Restrict the directory to owner access and the file to owner read/write. Do not modify the original backup.\n\n**Completion:** Run `cloudx-progress` after completing the task and submit the earned flag on CTFd. Use only the assigned lab and fake data.",
     "hints": [
       "Use mkdir and a shell redirection.",
       "Directory and file permissions are different.",
@@ -16,7 +16,7 @@
     "name": "05 - Integrity Baseline",
     "category": "Linux Security",
     "value": 100,
-    "description": "**Beginner | Guided exercise**\n\nCreate ~/cloudx-practice-05/document.txt containing fake text. Produce a SHA-256 checksum manifest, verify it, append a line to the document, and show that verification detects the change. Explain why a hash alone does not authenticate the source.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Beginner | Practical Linux exercise**\n\nCreate ~/cloudx-practice-05/document.txt with nonempty fake text. Save its original SHA-256 checksum to checksums.txt using sha256sum, then append a line to document.txt so the original checksum no longer matches. Preserve both files. Run `cloudx-start 05` for guidance and `cloudx-progress` for the completion flag. The grader checks the final mismatch; it does not prove the earlier verification command was executed.",
     "hints": [
       "Use sha256sum.",
       "Save the checksum before changing the file.",
@@ -29,7 +29,7 @@
     "name": "06 - Protected Backup Restore",
     "category": "Linux Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise**\n\nIn ~/cloudx-practice-06, create a fake configuration file, make an owner-only backup, record its checksum, deliberately replace the original with different fake text, then restore and verify the original checksum. Do not touch any system or existing challenge file.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Practical Linux exercise**\n\nCreate ~/cloudx-practice-06/app.conf with fake configuration text, copy it to app.conf.bak, protect the backup with mode 600, and save the original checksum as original.sha256. Change app.conf, then restore it from the backup. Run `cloudx-start 06` and `cloudx-progress`. The grader verifies the restored file and backup match the recorded checksum; it does not prove the earlier modification occurred.",
     "hints": [
       "Use cp and chmod on your own files.",
       "Save the original checksum before changing the original.",
@@ -42,20 +42,20 @@
     "name": "07 - Linux Log Triage",
     "category": "Linux Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise**\n\nIn ~/cloudx-practice-07, open the supplied synthetic auth.log (or create it from the following lines if using an older lab):\n09:00 login success learner\n09:01 login failure demo\n09:02 login failure demo\n09:03 login success learner\n09:04 login failure demo\nCount failed logins and identify the affected account. Explain why the log alone does not establish a compromise.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Practical Linux exercise**\n\nRead the supplied ~/cloudx-practice-07/auth.log. Write the number of failed logins for demo (digits only) to count.txt and the matching original log lines to failures.txt in the same directory. Use `cloudx-start 07` for guidance and `cloudx-progress` for the flag. Explain to yourself why failed attempts do not prove compromise.",
     "hints": [
       "grep can filter matching lines.",
       "grep -c counts matching lines.",
       "Separate observations from conclusions."
     ],
-    "solution": "cd ~/cloudx-practice-07; grep 'login failure' auth.log; grep -c 'login failure' auth.log. Expected 3 failures for demo. This synthetic evidence does not prove successful compromise.",
+    "solution": "cd ~/cloudx-practice-07; grep 'login failure demo' auth.log > failures.txt; grep -c 'login failure demo' auth.log > count.txt",
     "difficulty": "Intermediate"
   },
   {
     "name": "08 - Least Privilege File Review",
     "category": "Linux Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise**\n\nCreate ~/cloudx-practice-08 containing public.txt (fake public notice) and private.txt (fake private note). Make the directory traversable but not writable by other users, public.txt readable by others and private.txt owner-only. Ask the instructor to verify observer access without sharing privileged credentials.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nCreate ~/cloudx-practice-08 containing public.txt (fake public notice) and private.txt (fake private note). Make the directory traversable but not writable by other users, public.txt readable by others and private.txt owner-only. The automatic grader checks observer access.\n\n**Completion:** Run `cloudx-progress` after completing the task and submit the earned flag on CTFd. Use only the assigned lab and fake data.",
     "hints": [
       "A directory needs execute permission for traversal.",
       "Use 755 on the practice directory and choose separate file modes.",
@@ -68,7 +68,7 @@
     "name": "09 - Metadata Security Review",
     "category": "AWS Security",
     "value": 100,
-    "description": "**Beginner | Guided exercise**\n\nInspect the assigned EC2 instance metadata options in the AWS console. Record whether HttpTokens is required and explain the security purpose of IMDSv2. Read-only: do not change settings or query instance credentials.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Beginner | Guided exercise**\n\nInspect the assigned EC2 instance metadata options in the AWS console. Record whether HttpTokens is required and explain the security purpose of IMDSv2. Read-only: do not change settings or query instance credentials.\n\n**Completion:** After performing the exercise, run `cloudx-check 09` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "Find the assigned instance using CloudFormation Outputs.",
       "Inspect instance metadata options.",
@@ -81,7 +81,7 @@
     "name": "10 - Encrypted Storage Review",
     "category": "AWS Security",
     "value": 100,
-    "description": "**Beginner | Guided exercise**\n\nInspect the assigned instance root EBS volume. Record encryption, volume type, size and delete-on-termination setting. Explain what each control contributes to security or cost. Do not modify the volume.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Beginner | Guided exercise**\n\nInspect the assigned instance root EBS volume. Record encryption, volume type, size and delete-on-termination setting. Explain what each control contributes to security or cost. Do not modify the volume.\n\n**Completion:** After performing the exercise, run `cloudx-check 10` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "EC2 Storage identifies the attached root volume.",
       "Inspect the volume details and root device mapping.",
@@ -94,7 +94,7 @@
     "name": "11 - Network Boundary Mapping",
     "category": "AWS Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise**\n\nUsing the assigned stack's Resources, draw the VPC, public subnet, route table, internet gateway and EC2 security group. Explain the route to the internet and how the instructor SSH rule limits inbound access. Read-only; no network changes.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nUsing the assigned stack's Resources, draw the VPC, public subnet, route table, internet gateway and EC2 security group. Explain the route to the internet and how the instructor SSH rule limits inbound access. Read-only; no network changes.\n\n**Completion:** After performing the exercise, run `cloudx-check 11` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "Start with the VPC and subnet.",
       "Find the route table association and default route.",
@@ -107,7 +107,7 @@
     "name": "12 - Expiration and Cleanup Audit",
     "category": "AWS Operations",
     "value": 150,
-    "description": "**Intermediate | Guided exercise**\n\nAsk the instructor to inspect the existing expiration timer and compare the CloudFormation resource list with the EC2 instance lifecycle. Identify resources that can remain after termination and produce a cleanup checklist. Do not terminate or delete resources while another exercise is in progress.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nAsk the instructor to inspect the existing expiration timer and compare the CloudFormation resource list with the EC2 instance lifecycle. Identify resources that can remain after termination and produce a cleanup checklist. Do not terminate or delete resources while another exercise is in progress.\n\n**Completion:** After performing the exercise, run `cloudx-check 12` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "Inspect cloudx-expire.timer on the instance.",
       "EC2 termination does not delete the stack.",
@@ -120,7 +120,7 @@
     "name": "13 - Session Cost Investigation",
     "category": "AWS Operations",
     "value": 100,
-    "description": "**Beginner | Guided exercise**\n\nUse the actual assigned stack resource types and the repository cost analysis to estimate a 90-minute and 180-minute session. Record the assumptions and at least two excluded costs. Do not launch additional resources.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Beginner | Guided exercise**\n\nUse the actual assigned stack resource types and the repository cost analysis to estimate a 90-minute and 180-minute session. Record the assumptions and at least two excluded costs. Do not launch additional resources.\n\n**Completion:** After performing the exercise, run `cloudx-check 13` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "Separate EC2, EBS and public IPv4.",
       "Multiply hourly rates by session length.",
@@ -133,7 +133,7 @@
     "name": "14 - S3 Public Access Review",
     "category": "AWS Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise**\n\nRequires optional AWS module. Review only the empty training bucket listed in TrainingBackupBucketName. Verify all four public access blocks and explain why public access should remain blocked. Do not upload objects or change controls.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nRequires optional AWS module. Review only the empty training bucket listed in TrainingBackupBucketName. Verify all four public access blocks and explain why public access should remain blocked. Do not upload objects or change controls.\n\n**Completion:** After performing the exercise, run `cloudx-check 14` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "Find the bucket in stack Outputs.",
       "Inspect Permissions and Block Public Access.",
@@ -146,7 +146,7 @@
     "name": "15 - Backup Recovery Design",
     "category": "AWS Security",
     "value": 150,
-    "description": "**Intermediate | Guided exercise**\n\nRequires optional AWS module. Inspect training bucket encryption, ownership and versioning. Explain how encryption, ownership controls and versioning address distinct risks, and what versioning can cost if real objects are retained. Read-only; leave the bucket empty.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Guided exercise**\n\nRequires optional AWS module. Inspect training bucket encryption, ownership and versioning. Explain how encryption, ownership controls and versioning address distinct risks, and what versioning can cost if real objects are retained. Read-only; leave the bucket empty.\n\n**Completion:** After performing the exercise, run `cloudx-check 15` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "Use S3 Properties and Permissions.",
       "Versioning is not encryption.",
@@ -159,7 +159,7 @@
     "name": "16 - Configuration Drift Review",
     "category": "AWS Operations",
     "value": 200,
-    "description": "**Hard | Guided exercise**\n\nRequires optional AWS module and completed challenge 03. Compare the declared template baseline with the current detached training group and bucket versioning. Identify intended differences, explain why remediation differs from baseline, and propose how an instructor would version the corrected infrastructure. Do not update the stack.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Hard | Guided exercise**\n\nRequires optional AWS module and completed challenge 03. Compare the declared template baseline with the current detached training group and bucket versioning. Identify intended differences, explain why remediation differs from baseline, and propose how an instructor would version the corrected infrastructure. Do not update the stack.\n\n**Completion:** After performing the exercise, run `cloudx-check 16` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "Read cloudx-demo.yaml.",
       "Compare the group CIDR and versioning.",
@@ -175,7 +175,7 @@
     "name": "17 - IAM Policy Review",
     "category": "Cloud Security Analysis",
     "value": 150,
-    "description": "**Intermediate | Evidence analysis**\n\nOffline synthetic exercise. Review these two fictional permissions: (A) s3:GetObject on arn:aws:s3:::training-bucket/reports/*; (B) s3:* on *. A learner only needs to read reports. Choose the better policy and explain the scope and remaining assumptions. Do not create real IAM identities or policies.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Intermediate | Evidence analysis**\n\nOffline synthetic exercise. Review these two fictional permissions: (A) s3:GetObject on arn:aws:s3:::training-bucket/reports/*; (B) s3:* on *. A learner only needs to read reports. Choose the better policy and explain the scope and remaining assumptions. Do not create real IAM identities or policies.\n\n**Completion:** After performing the exercise, run `cloudx-check 17` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "Compare allowed actions.",
       "Compare resource scope.",
@@ -188,7 +188,7 @@
     "name": "18 - AWS Security Findings Triage",
     "category": "AWS Security Analysis",
     "value": 150,
-    "description": "**Intermediate | Evidence analysis**\n\nReview three fictional AWS security findings: [A] an empty training bucket has all public-access blocks enabled; [B] a fictional backup bucket allows public reads; [C] a detached training security group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation, and specify the evidence needed to verify each fix. This is a self-contained tabletop exercise using the supplied fictional evidence.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the supplied fictional evidence.",
+    "description": "**Intermediate | Evidence analysis**\n\nReview three fictional AWS security findings: [A] an empty training bucket has all public-access blocks enabled; [B] a fictional backup bucket allows public reads; [C] a detached training security group permits SSH from a wider private CIDR than intended. Rank the findings, propose remediation, and specify the evidence needed to verify each fix. This is a self-contained tabletop exercise using the supplied fictional evidence.\n\n**Completion:** After performing the exercise, run `cloudx-check 18` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "Differentiate a real exposure from a protected resource.",
       "Consider whether the security group is attached to a workload.",
@@ -201,7 +201,7 @@
     "name": "19 - Pacu EC2 Reconnaissance",
     "category": "Professional Tools — Pacu",
     "value": 200,
-    "description": "**Hard | Hands-on AWS reconnaissance | Instructor-supervised**\n\nPacu is installed automatically on the temporary Cloudx-CTF EC2 instance. Use it to perform a read-only inventory of the authorized AWS Academy Learner Lab account, then identify the resources belonging to the Cloudx-CTF stack.\n\n**Instructor setup:** Confirm the active Learner Lab is the authorized Cloudx-CTF sandbox. Pacu does not receive credentials automatically. The instructor runs Pacu as `ec2-user`, creates a session, and enters the temporary AWS Academy Access Key ID, Secret Access Key, and Session Token using Pacu's interactive `set_keys` prompt. Never put credentials in commands, screenshots, or files.\n\n**Exercise commands:**\n```text\npacu\nset_keys\nset_regions us-east-1\nlist\nhelp ec2__enum\nrun ec2__enum --regions us-east-1 --instances --security-groups --subnets --vpcs\ndata EC2\n```\n\nIdentify the Cloudx-CTF EC2 instance, VPC, subnet, and instructor security group. Compare their IDs and tags with the assigned CloudFormation stack's Resources and Outputs. Record any AccessDenied results and explain why denied enumeration does not prove a resource is absent.\n\n**Safety boundary:** Run only the documented read-only `ec2__enum` module. Pacu contains modules capable of modifying AWS resources; do not run privilege-escalation, persistence, IAM modification, data-access, exfiltration, or destructive modules. Learner Lab credentials are not restricted to this CloudFormation stack; enumeration may show other EC2 resources in the active Learner Lab account. The instructor must confirm the account scope and supervise the exercise. Pacu stores session credentials locally on the temporary EC2 host. Delete the complete CloudFormation stack after the exercise.\n\n**Completion:** Submit the resource inventory and explain the scope and limitations to the instructor. The instructor reviews the evidence and issues the CTFd completion code.",
+    "description": "**Hard | Hands-on AWS reconnaissance | Instructor-supervised**\n\nPacu is installed automatically on the temporary Cloudx-CTF EC2 instance. Use it to perform a read-only inventory of the authorized AWS Academy Learner Lab account, then identify the resources belonging to the Cloudx-CTF stack.\n\n**Instructor setup:** Confirm the active Learner Lab is the authorized Cloudx-CTF sandbox. Pacu does not receive credentials automatically. The instructor runs Pacu as `ec2-user`, creates a session, and enters the temporary AWS Academy Access Key ID, Secret Access Key, and Session Token using Pacu's interactive `set_keys` prompt. Never put credentials in commands, screenshots, or files.\n\n**Exercise commands:**\n```text\npacu\nset_keys\nset_regions us-east-1\nlist\nhelp ec2__enum\nrun ec2__enum --regions us-east-1 --instances --security-groups --subnets --vpcs\ndata EC2\n```\n\nIdentify the Cloudx-CTF EC2 instance, VPC, subnet, and instructor security group. Compare their IDs and tags with the assigned CloudFormation stack's Resources and Outputs. Record any AccessDenied results and explain why denied enumeration does not prove a resource is absent.\n\n**Safety boundary:** Run only the documented read-only `ec2__enum` module. Pacu contains modules capable of modifying AWS resources; do not run privilege-escalation, persistence, IAM modification, data-access, exfiltration, or destructive modules. Learner Lab credentials are not restricted to this CloudFormation stack; enumeration may show other EC2 resources in the active Learner Lab account. The instructor must confirm the account scope and supervise the exercise. Pacu stores session credentials locally on the temporary EC2 host. Delete the complete CloudFormation stack after the exercise.\n\n**Completion:** After performing the exercise, run `cloudx-check 19` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "First verify Pacu installation with `sudo cloudx-pacu-status`; run the tool as the instructor's `ec2-user` account.",
       "Use the temporary credentials from the active Learner Lab AWS Details panel with Pacu's interactive `set_keys` command. Never paste them into a shell command.",
@@ -214,7 +214,7 @@
     "name": "20 - Cloud Incident Evidence and Handover",
     "category": "Cloud Security Analysis",
     "value": 200,
-    "description": "**Hard | Evidence analysis**\n\nOffline capstone scenario: a fictional backup was publicly readable for an unknown period; public access has now been blocked, but audit evidence is incomplete. Write a short incident report separating confirmed facts, unknowns, remediation verification, evidence preservation and next steps. Explain how a temporary lab can be safely cleaned up after authorized evidence retention.\n\n**Completion:** Show your results and explain your reasoning to the instructor. The instructor checks the published acceptance criteria and issues the completion code. Use only the assigned environment and fake data.",
+    "description": "**Hard | Evidence analysis**\n\nOffline capstone scenario: a fictional backup was publicly readable for an unknown period; public access has now been blocked, but audit evidence is incomplete. Write a short incident report separating confirmed facts, unknowns, remediation verification, evidence preservation and next steps. Explain how a temporary lab can be safely cleaned up after authorized evidence retention.\n\n**Completion:** After performing the exercise, run `cloudx-check 20` in the learner shell and submit the returned flag. This checks knowledge, not proof of live task execution.",
     "hints": [
       "Do not equate public readability with proven data theft.",
       "Preserve evidence before deleting temporary resources.",
@@ -222,5 +222,70 @@
     ],
     "solution": "Confirm public exposure and mitigation only; unknown access history and data impact remain unknown. Preserve authorized redacted logs/configuration, verify effective access controls, assign an owner, and document teardown. Instructor assesses accuracy and reasoning.",
     "difficulty": "Hard"
+  },
+  {
+    "name": "21 - Secure SSH Configuration Review",
+    "category": "Linux Security",
+    "value": 150,
+    "difficulty": "Intermediate",
+    "description": "**Intermediate | Practical Linux exercise**\n\nCreate ~/cloudx-practice-21/sshd_config containing the two directives PermitRootLogin no and PasswordAuthentication no, each on its own line. This is a practice file, not the live SSH configuration. Restrict the file to mode 600.\n\n**Completion:** Run `cloudx-start 21` for guidance. Complete the task, then run `cloudx-progress` to see the earned flag and submit it on CTFd.",
+    "hints": [
+      "Use a text editor or printf to create the practice file.",
+      "Use chmod to protect the practice configuration.",
+      "The grader checks both directives and mode 600."
+    ],
+    "solution": "mkdir -p ~/cloudx-practice-21; printf '%s\\n' 'PermitRootLogin no' 'PasswordAuthentication no' > ~/cloudx-practice-21/sshd_config; chmod 600 ~/cloudx-practice-21/sshd_config"
+  },
+  {
+    "name": "22 - Sensitive File Inventory",
+    "category": "Linux Security",
+    "value": 150,
+    "difficulty": "Intermediate",
+    "description": "**Intermediate | Practical Linux exercise**\n\nInspect the supplied files in /opt/cloudx/fixtures/22. Create ~/cloudx-practice-22/inventory.txt listing the basenames of the two world-readable .conf files, one per line. Do not change the supplied files.\n\n**Completion:** Run `cloudx-start 22` for guidance. Complete the task, then run `cloudx-progress` to see the earned flag and submit it on CTFd.",
+    "hints": [
+      "Use find and ls to examine file modes.",
+      "Look for files with read permission for other users.",
+      "Only include .conf files that are readable by other users."
+    ],
+    "solution": "mkdir -p ~/cloudx-practice-22; find /opt/cloudx/fixtures/22 -type f -name '*.conf' -perm -004 -printf '%f\\n' | sort > ~/cloudx-practice-22/inventory.txt"
+  },
+  {
+    "name": "23 - Log Evidence Extraction",
+    "category": "Linux Security",
+    "value": 150,
+    "difficulty": "Intermediate",
+    "description": "**Intermediate | Practical Linux exercise**\n\nUse the supplied /opt/cloudx/fixtures/23/events.log to create ~/cloudx-practice-23/denied.log containing only the original lines with status DENIED, in their original order.\n\n**Completion:** Run `cloudx-start 23` for guidance. Complete the task, then run `cloudx-progress` to see the earned flag and submit it on CTFd.",
+    "hints": [
+      "Use grep to select matching lines.",
+      "Redirect output to your own evidence file.",
+      "Do not include allowed events or modify the original log."
+    ],
+    "solution": "mkdir -p ~/cloudx-practice-23; grep ' DENIED ' /opt/cloudx/fixtures/23/events.log > ~/cloudx-practice-23/denied.log"
+  },
+  {
+    "name": "24 - File Integrity Verification",
+    "category": "Linux Security",
+    "value": 150,
+    "difficulty": "Intermediate",
+    "description": "**Intermediate | Practical Linux exercise**\n\nCompare the two files in /opt/cloudx/fixtures/24 with the trusted SHA-256 manifest in that directory. Create ~/cloudx-practice-24/changed.txt containing only the basename of the file that fails verification.\n\n**Completion:** Run `cloudx-start 24` for guidance. Complete the task, then run `cloudx-progress` to see the earned flag and submit it on CTFd.",
+    "hints": [
+      "Use sha256sum -c to verify a manifest.",
+      "Run verification from the directory holding the files.",
+      "Record the filename that reports FAILED."
+    ],
+    "solution": "mkdir -p ~/cloudx-practice-24; cd /opt/cloudx/fixtures/24; sha256sum -c trusted.sha256; printf '%s\\n' settings.conf > ~/cloudx-practice-24/changed.txt"
+  },
+  {
+    "name": "25 - Secure Evidence Archive",
+    "category": "Linux Security",
+    "value": 150,
+    "difficulty": "Intermediate",
+    "description": "**Intermediate | Practical Linux exercise**\n\nCreate ~/cloudx-practice-25/evidence.tar.gz containing exactly the supplied report.txt and events.log from /opt/cloudx/fixtures/25, at the archive root. Protect the archive with mode 600. Do not alter the source files.\n\n**Completion:** Run `cloudx-start 25` for guidance. Complete the task, then run `cloudx-progress` to see the earned flag and submit it on CTFd.",
+    "hints": [
+      "Use tar to create a compressed archive.",
+      "Use tar -tzf to inspect the member names.",
+      "Use chmod to restrict access to the archive."
+    ],
+    "solution": "mkdir -p ~/cloudx-practice-25; tar -czf ~/cloudx-practice-25/evidence.tar.gz -C /opt/cloudx/fixtures/25 report.txt events.log; chmod 600 ~/cloudx-practice-25/evidence.tar.gz"
   }
 ]
