@@ -23,7 +23,7 @@ No service needs to run on your personal PC. The portal is hosted on Proxmox; la
 | AWS Least Privilege and Backup Protection | Read-only AWS API grader | AWS configuration assessment |
 | Pacu EC2 Reconnaissance | Instructor-supervised read-only EC2 inventory | Installed by CloudFormation on the temporary EC2 host |
 
-The hosted CTFd platform has 20 challenges across Beginner, Intermediate and Hard, with progressive hints, guided solutions, instructor-issued completion codes and illustrated onboarding. The deployment operator confirmed the expanded catalog persisted after restart. [Explore the full catalog](ric-disposable-cyberlab/frontend/ctfd/EXPANDED-CATALOG.md). The CloudFormation template prepares the Linux workspaces and supports the AWS configuration exercises via `EnableAwsSecurityChallenge=true`. Automated website-to-AWS launch, grading, secure score submission and full stack cleanup remain development goals.
+The hosted CTFd platform has 20 challenges; the repository now defines 25 across Beginner, Intermediate and Hard, with progressive hints, guided solutions, self-service practice completion and illustrated onboarding. The five additional entries require website synchronization. The deployment operator confirmed the expanded catalog persisted after restart. [Explore the full catalog](ric-disposable-cyberlab/frontend/ctfd/EXPANDED-CATALOG.md). The CloudFormation template prepares the Linux workspaces and supports the AWS configuration exercises via `EnableAwsSecurityChallenge=true`. Automated website-to-AWS launch, grading, secure score submission and full stack cleanup remain development goals.
 
 ## Demonstration
 
