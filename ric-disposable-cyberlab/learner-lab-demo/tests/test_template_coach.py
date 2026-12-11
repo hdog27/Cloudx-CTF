@@ -31,3 +31,11 @@ class CoachTests(unittest.TestCase):
             self.assertTrue(ns["check"]("21",pathlib.Path(tmp)))
             f.chmod(0o644)
             self.assertFalse(ns["check"]("21",pathlib.Path(tmp)))
+
+    def test_automatic_context_and_manual_override(self):
+        hook=SCRIPT.split("<<'BASH_COACH'\n",1)[1].split("\nBASH_COACH",1)[0]
+        subprocess.run(["bash","-n"],input=hook,text=True,check=True)
+        # Exercise the actual classifier without invoking the installed coach.
+        classifier=hook.split("  cloudx_detect() {\n",1)[1].split("\n  cloudx_coach_prompt()",1)[0]
+        code="cloudx_detect() {\n"+classifier+"\nCLOUDX_AUTO=1\nCLOUDX_CHALLENGE=01\ncloudx_detect 'mkdir -p ~/cloudx-practice-21'\n[[ $CLOUDX_CHALLENGE == 21 ]] || exit 1\ncloudx_detect 'grep DENIED /opt/cloudx/fixtures/23/events.log'\n[[ $CLOUDX_CHALLENGE == 23 ]] || exit 2\nCLOUDX_AUTO=0\ncloudx_detect 'cd ~/cloudx-practice-25'\n[[ $CLOUDX_CHALLENGE == 23 ]] || exit 3\nCLOUDX_AUTO=1\ncloudx_detect 'ls -l ~/legacy-backups/'\n[[ $CLOUDX_CHALLENGE == 01 ]] || exit 4\n"
+        subprocess.run(["bash","-c",code],check=True)
