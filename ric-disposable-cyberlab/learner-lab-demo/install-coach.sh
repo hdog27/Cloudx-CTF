@@ -221,22 +221,56 @@ TIMER
 cat >> /home/learner/.bashrc <<'BASH_COACH'
 if [[ $- == *i* ]]; then
   CLOUDX_CHALLENGE=01
+  CLOUDX_AUTO=1
   cloudx-start() {
-    if [[ "$1" =~ ^(0[1-9]|1[0-9]|2[0-5])$ ]]; then
+    if [[ "$1" == auto ]]; then
+      CLOUDX_AUTO=1
+      cloudx_coach_prompt
+    elif [[ "$1" =~ ^(0[1-9]|1[0-9]|2[0-5])$ ]]; then
+      CLOUDX_AUTO=0
       export CLOUDX_CHALLENGE="$1"
       cloudx-coach "$1"
     else
-      echo 'Usage: cloudx-start 01 through 25'
+      echo 'Usage: cloudx-start auto or 01 through 25'
     fi
+  }
+  cloudx_detect() {
+    [[ "$CLOUDX_AUTO" == 1 ]] || return 0
+    # Inspect only the current shell command for known practice paths.
+    # Retain the challenge number, not the command or its arguments.
+    local cmd="$1"
+    case "$cmd" in
+      mkdir\ *|cd\ *|ls\ *|cat\ *|chmod\ *|cp\ *|grep\ *|find\ *|sha256sum\ *|tar\ *|printf\ *|echo\ *|touch\ *|nano\ *|vi\ *|vim\ *)
+        if [[ "$cmd" =~ (cloudx-practice-|/opt/cloudx/fixtures/)(0[1-9]|1[0-9]|2[0-5])([^0-9]|$) ]]; then
+          export CLOUDX_CHALLENGE="${BASH_REMATCH[2]}"
+        elif [[ "$cmd" == *legacy-backups* || "$cmd" == *reflection.txt* ]]; then
+          export CLOUDX_CHALLENGE=01
+        fi
+        ;;
+    esac
+    return 0
   }
   cloudx_coach_prompt() {
     local guidance
+    if [[ "$CLOUDX_AUTO" == 1 ]]; then
+      if [[ "$PWD" =~ /cloudx-practice-(0[1-9]|1[0-9]|2[0-5])(/|$) ]]; then
+        CLOUDX_CHALLENGE="${BASH_REMATCH[1]}"
+      elif [[ "$PWD" == "$HOME/legacy-backups" || "$PWD" == "$HOME/legacy-backups/"* ]]; then
+        CLOUDX_CHALLENGE=01
+      fi
+    fi
+    export CLOUDX_CHALLENGE
     guidance=$(cloudx-coach "$CLOUDX_CHALLENGE")
     if [[ "$guidance" != "$CLOUDX_PREVIOUS_GUIDANCE" ]]; then
       printf '%s\n' "$guidance"
       CLOUDX_PREVIOUS_GUIDANCE=$guidance
     fi
+    return 0
   }
+  # Preserve an existing DEBUG trap rather than replacing another integration.
+  if [[ -z "$(trap -p DEBUG)" ]]; then
+    trap 'cloudx_detect "$BASH_COMMAND"' DEBUG
+  fi
   if [[ -n "$PROMPT_COMMAND" ]]; then
     PROMPT_COMMAND="cloudx_coach_prompt; $PROMPT_COMMAND"
   else
