@@ -1,11 +1,11 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: 'Cloudx-CTF - complete 20-challenge training environment'
+Description: 'Cloudx-CTF - complete 25-challenge training environment'
 Parameters:
   EnableAwsSecurityChallenge:
     Type: String
     Default: 'true'
     AllowedValues: ['true', 'false']
-    Description: Deploy the AWS training security group and private S3 bucket required for challenges 03 and 14-16. Keep true for the complete 20-challenge lab.
+    Description: Deploy the AWS training security group and private S3 bucket required for challenges 03 and 14-16. Keep true for the complete 25-challenge lab.
   ExistingKeyPair:
     Type: AWS::EC2::KeyPair::KeyName
     Default: vockey
@@ -328,7 +328,7 @@ Resources:
           mkdir -p /var/lib/cloudx-ctf/reports
           chmod 0700 /var/lib/cloudx-ctf /var/lib/cloudx-ctf/reports
           # Fetch the versioned coach runtime over HTTPS; no mutable main-branch execution.
-          curl --fail --silent --show-error --location --retry 3 --max-time 90 -o /root/cloudx-install-coach.sh https://raw.githubusercontent.com/hdog27/Cloudx-CTF/9808a9972f77e96a14a8f567cfca028601e27017/ric-disposable-cyberlab/learner-lab-demo/install-coach.sh
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 -o /root/cloudx-install-coach.sh https://raw.githubusercontent.com/hdog27/Cloudx-CTF/d3dd3246e4a3a0fcf7cf757cb609be18fa0bb9fd/ric-disposable-cyberlab/learner-lab-demo/install-coach.sh
           bash /root/cloudx-install-coach.sh
           # Install Pacu in an isolated Python virtual environment. Keep it
           # separate from the Amazon Linux system Python and AWS CLI packages.
