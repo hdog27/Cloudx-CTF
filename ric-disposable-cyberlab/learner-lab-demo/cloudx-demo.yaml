@@ -328,7 +328,7 @@ Resources:
           mkdir -p /var/lib/cloudx-ctf/reports
           chmod 0700 /var/lib/cloudx-ctf /var/lib/cloudx-ctf/reports
           # Fetch the versioned coach runtime over HTTPS; no mutable main-branch execution.
-          curl --fail --silent --show-error --location --retry 3 --max-time 90 -o /root/cloudx-install-coach.sh https://raw.githubusercontent.com/hdog27/Cloudx-CTF/cbfe8bda0863adda7adfa6155166ae28d24dbfe6/ric-disposable-cyberlab/learner-lab-demo/install-coach.sh
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 -o /root/cloudx-install-coach.sh https://raw.githubusercontent.com/hdog27/Cloudx-CTF/135ecfc3cb0103e16d6e68e056037569c313a93f/ric-disposable-cyberlab/learner-lab-demo/install-coach.sh
           bash /root/cloudx-install-coach.sh
           # Install Pacu in an isolated Python virtual environment. Keep it
           # separate from the Amazon Linux system Python and AWS CLI packages.
