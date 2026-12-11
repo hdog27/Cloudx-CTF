@@ -131,7 +131,10 @@ def mode(p):
     try: return stat.S_IMODE(p.stat().st_mode)
     except OSError: return -1
 def guide():
-    if n in ("05","06","07","21","22","23","24","25") and subprocess.run(["/usr/local/bin/cloudx-local-check",n],timeout=3).returncode==0: return "Objectives verified locally. Check cloudx-progress for your flag."
+    if n in ("05","06","07","21","22","23","24","25"):
+        try:
+            if subprocess.run(["/usr/local/bin/cloudx-local-check",n],timeout=3).returncode==0: return "Objectives verified locally. Check cloudx-progress for your flag."
+        except (OSError,subprocess.SubprocessError): pass
     if n=="01":
         if mode(Path.home()/"legacy-backups/app.conf.bak")!=0o600: return "Inspect backup permissions; try chmod --help."
         f=Path.home()/"reflection.txt"
@@ -152,7 +155,9 @@ def guide():
         if mode(p/"public.txt")!=0o644 or mode(p/"private.txt")!=0o600: return "Create both files and check their modes."
     elif n in ("07","21","22","23","24","25"):
         if not p.is_dir(): return "Create your practice directory: mkdir -p ~/cloudx-practice-"+n
-        return advice[n]+" Follow the website task and verify your output; check cloudx-progress."
+        target={"07":"failures.txt","21":"sshd_config","22":"inventory.txt","23":"denied.log","24":"changed.txt","25":"evidence.tar.gz"}[n]
+        if not (p/target).is_file(): return "Create "+target+" in your workspace. "+advice[n]
+        return "Output exists but checks are incomplete. Review the required content and permissions, then check progress."
     else: return advice[n] + (" Run cloudx-check "+n+" when ready." if n!="03" else " Use the AWS grader in your authorized browser terminal.")
     return "Check cloudx-progress for your verified result and flag."
 print("Cloudx Coach "+n+": "+guide())
