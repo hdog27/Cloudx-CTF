@@ -17,7 +17,7 @@ Sources: [AWS T3 prices](https://aws.amazon.com/ec2/instance-types/t3/), [AWS VP
 
 ## Budget preservation and evidence for the final
 
-The baseline covers the verified Linux deployment, not the optional AWS-native module or future automation. The optional module adds a detached security group and empty private S3 bucket; any S3 requests and other billable usage are outside the modeled total. No new paid services are required for the capstone.
+The baseline covers the Linux host, disk and public address. Coach, session reviews and the drill run on that host. They add no separate service to the model. CPU use and bootstrap time are part of the live measurement. The optional module adds a detached security group and empty private S3 bucket; any S3 requests and other billable usage are outside the modeled total. No new paid services are required for the capstone.
 
 - Before starting the session, record remaining Learner Lab budget and usage shown in AWS Details or the lab toolbar.
 - Set an appropriate runtime (90 minutes by default, within the session budget). Confirm only intended resources were provisioned.

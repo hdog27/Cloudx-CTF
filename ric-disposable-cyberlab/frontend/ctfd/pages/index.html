@@ -1,0 +1,101 @@
+<style>
+.cloudx-home{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e8f1ff;background:#07111f;margin:-3rem 0 0;min-height:calc(100vh - 70px);overflow:hidden}
+.cloudx-hero{position:relative;padding:7.5rem 1.5rem 6rem;background:radial-gradient(circle at 80% 10%,rgba(46,168,255,.20),transparent 34%),radial-gradient(circle at 15% 90%,rgba(52,211,153,.10),transparent 30%),linear-gradient(145deg,#07111f 0%,#0b1c31 58%,#07111f 100%);border-bottom:1px solid rgba(148,163,184,.18)}
+.cloudx-grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(125,211,252,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.25) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent)}
+.cloudx-wrap{position:relative;max-width:1120px;margin:0 auto}
+.cloudx-kicker{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .8rem;border:1px solid rgba(56,189,248,.35);border-radius:999px;background:rgba(14,165,233,.08);color:#7dd3fc;font-size:.78rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.cloudx-title{margin:1.4rem 0 .75rem;font-size:clamp(3.2rem,8vw,6.7rem);line-height:.92;font-weight:800;letter-spacing:-.065em;color:#fff}
+.cloudx-title span{color:#38bdf8}
+.cloudx-tagline{margin:0 0 1rem;font-size:clamp(1.35rem,3vw,2.1rem);font-weight:650;color:#cbd5e1}
+.cloudx-copy{max-width:690px;margin:0;color:#94a3b8;font-size:1.08rem;line-height:1.8}
+.cloudx-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2.25rem}
+.cloudx-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.2rem;border-radius:.6rem;font-weight:700;text-decoration:none!important;transition:transform .18s ease,box-shadow .18s ease}
+.cloudx-btn-primary{background:#0ea5e9;color:#03111c!important;box-shadow:0 14px 35px rgba(14,165,233,.22)}
+.cloudx-btn-primary:hover{transform:translateY(-2px);background:#38bdf8}
+.cloudx-btn-secondary{border:1px solid rgba(148,163,184,.32);color:#e2e8f0!important;background:rgba(15,23,42,.55)}
+.cloudx-btn-secondary:hover{transform:translateY(-2px);border-color:#38bdf8}
+.cloudx-section{max-width:1120px;margin:0 auto;padding:4.5rem 1.5rem}
+.cloudx-eyebrow{color:#38bdf8;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.cloudx-heading{margin:.55rem 0 2rem;color:#f8fafc;font-size:clamp(1.8rem,4vw,2.65rem);font-weight:750;letter-spacing:-.035em}
+.cloudx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.cloudx-card{padding:1.45rem;border:1px solid rgba(148,163,184,.16);border-radius:.85rem;background:linear-gradient(145deg,rgba(15,34,56,.92),rgba(9,22,38,.92));box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.cloudx-icon{display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;margin-bottom:1rem;border-radius:.65rem;background:rgba(14,165,233,.12);color:#38bdf8}
+.cloudx-card h3{margin:0 0 .55rem;color:#f1f5f9;font-size:1.05rem;font-weight:750}
+.cloudx-card p{margin:0;color:#8fa2ba;line-height:1.65;font-size:.93rem}
+.cloudx-status{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1.1rem 1.25rem;border:1px solid rgba(52,211,153,.20);border-radius:.8rem;background:rgba(16,185,129,.06)}
+.cloudx-status strong{color:#d1fae5}.cloudx-status span{color:#7c93ad;font-size:.9rem}.cloudx-dot{width:.6rem;height:.6rem;flex:none;border-radius:50%;background:#34d399;box-shadow:0 0 18px #34d399}
+@media(max-width:760px){.cloudx-hero{padding-top:5.5rem}.cloudx-cards{grid-template-columns:1fr}.cloudx-status{align-items:flex-start}.cloudx-title{letter-spacing:-.045em}}
+.cloudx-hero .cloudx-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.25rem);align-items:center}
+.cloudx-title{font-size:clamp(3.2rem,6.6vw,5.75rem)}
+.cloudx-hero{padding-top:6rem;padding-bottom:5rem}
+.cloudx-home .cloudx-copy,.cloudx-home .cloudx-card p{color:#b6c7dc}
+.cloudx-home .cloudx-section{padding-top:3.2rem;padding-bottom:2rem}
+.cloudx-home .cloudx-actions{gap:.65rem;margin-top:1.7rem}
+.cloudx-home .cloudx-btn{padding:.8rem 1.05rem}
+.cloudx-window{border:1px solid #335778;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px #0004;background:#050e1b;min-width:0}
+.cloudx-home .cloudx-bar{display:flex;align-items:center;gap:.75rem;background:#142942;color:#c3d5e9;padding:.85rem 1.2rem;font-size:.8rem;font-weight:650}
+.cloudx-home .cloudx-bar span:last-child{margin-left:auto;color:#98bad5}
+.cloudx-home .cloudx-shell{padding:1.3rem;font: .94rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#eaf6ff;overflow-wrap:anywhere}
+.cloudx-home .cloudx-shell b{color:#5ee5b6}.cloudx-home .cloudx-shell p{font:inherit;color:#a9c0d8;margin:.35rem 0 1.15rem}
+.cloudx-home .cloudx-shell p:last-child{margin-bottom:0}
+.cloudx-shell strong,.cloudx-home .cloudx-card a,.cloudx-home .cloudx-note a{color:#7dd3fc}
+.cloudx-home .cloudx-card a{font-weight:650}.cloudx-home .cloudx-card a:hover,.cloudx-home .cloudx-note a:hover{color:#fff}
+.cloudx-home .cloudx-paths{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cloudx-home .cloudx-paths .cloudx-card{display:flex;flex-direction:column;gap:.7rem}
+.cloudx-home .cloudx-paths h3,.cloudx-home .cloudx-paths p{margin:0}
+.cloudx-home .cloudx-paths a{margin-top:auto;align-self:flex-start}
+.cloudx-home .cloudx-note{margin:1.6rem 0 0;color:#b6c7dc;line-height:1.7}
+.cloudx-home code{color:#67e8c1;font-size:.95em}
+.cloudx-home a:focus-visible{outline:3px solid #fcd34d;outline-offset:4px}
+.cloudx-home section:last-child{padding-bottom:5rem}
+@media(max-width:900px){.cloudx-hero .cloudx-wrap{grid-template-columns:1fr}.cloudx-hero{padding:5rem 1.25rem 3rem}.cloudx-home .cloudx-title{font-size:clamp(2.6rem,10vw,4.8rem)}.cloudx-home .cloudx-shell{font-size:.86rem}}
+@media(max-width:670px){.cloudx-home .cloudx-paths{grid-template-columns:1fr}.cloudx-home .cloudx-bar{font-size:.73rem}.cloudx-home .cloudx-section{padding:2.15rem 1.25rem}.cloudx-home .cloudx-btn{flex:1 1 auto;justify-content:center}}
+</style>
+<div class="cloudx-home">
+  <section class="cloudx-hero">
+    <div class="cloudx-grid"></div>
+    <div class="cloudx-wrap">
+      <div><div class="cloudx-kicker"><i class="fas fa-cloud" aria-hidden="true"></i> 25 challenges · 4 learning paths</div>
+      <h1 class="cloudx-title">Cloudx<span>-CTF</span></h1>
+      <p class="cloudx-tagline">Practice Linux and AWS security.</p>
+      <p class="cloudx-copy">Work in a temporary lab with your instructor. Cloudx Coach gives you feedback in the terminal as you investigate, fix and verify your work.</p>
+      <div class="cloudx-actions">
+        <a class="cloudx-btn cloudx-btn-primary" href="/challenges"><i class="fas fa-flag" aria-hidden="true"></i> View Challenges</a>
+        <a class="cloudx-btn cloudx-btn-secondary" href="/getting-started"><i class="fas fa-compass" aria-hidden="true"></i> Start Here</a>
+        <a class="cloudx-btn cloudx-btn-secondary" href="/lab-commands">Lab Commands</a>
+      </div>
+    </div>
+    <div class="cloudx-window" aria-label="Example terminal session">
+      <div class="cloudx-bar"><span class="cloudx-dot" aria-hidden="true"></span>Cloudx Coach<span>Example · 04</span></div>
+      <div class="cloudx-shell"><b>$</b> cloudx-start 04
+        <p><strong>04 · Private workspace</strong><br>Create your practice directory:<br>mkdir -p ~/cloudx-practice-04</p>
+        <b>$</b> cloudx-why 04
+        <p>A directory controls traversal. The file controls who can read its contents.</p>
+        <b>$</b> mkdir -p ~/cloudx-practice-04
+        <p>Check directory permissions with ls -ld ~/cloudx-practice-04.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+  <section class="cloudx-section">
+    <div class="cloudx-eyebrow">Choose a learning path</div>
+    <h2 class="cloudx-heading">What would you like to practice?</h2>
+    <div class="cloudx-cards cloudx-paths">
+      <article class="cloudx-card"><div class="cloudx-eyebrow">04 · 01 · 08 · 21 · 22 · 05 · 06</div><h3>Linux fundamentals</h3><p>Create a private workspace, review access and restore a protected backup.</p><a href="/challenges#04%20-%20Private%20Workspace-4">Start with 04 · Private Workspace →</a></article>
+      <article class="cloudx-card"><div class="cloudx-eyebrow">02 · 09 · 10 · 11 · 13 · 12</div><h3>Cloud operations</h3><p>Review an assigned deployment, map its network and account for running costs.</p><a href="/challenges#02%20-%20AWS%20Lab%20Security%20Review-2">Start with 02 · AWS Lab Security Review →</a></article>
+      <article class="cloudx-card"><div class="cloudx-eyebrow">17 · 14 · 15 · 03 · 16 · 19</div><h3>Cloud security review</h3><p>Compare permissions, protect storage and account for configuration drift. Complete 03 before 16.</p><a href="/challenges#17%20-%20IAM%20Policy%20Review-17">Start with 17 · IAM Policy Review →</a></article>
+      <article class="cloudx-card"><div class="cloudx-eyebrow">07 · 23 · 24 · 25 · 18 · 20</div><h3>Incident response</h3><p>Read a login log, preserve evidence and write a handoff that separates facts from assumptions.</p><a href="/challenges#07%20-%20Linux%20Log%20Triage-7">Start with 07 · Linux Log Triage →</a></article>
+    </div>
+    <p class="cloudx-note">Already assigned a challenge? Open <a href="/challenges">Challenges</a> and follow your instructor’s assignment. Use <code>cloudx-path</code> to see your practice markers.</p>
+  </section>
+  <section class="cloudx-section">
+    <div class="cloudx-eyebrow">Your first session</div>
+    <h2 class="cloudx-heading">From your first command to the scoreboard</h2>
+    <div class="cloudx-cards">
+      <article class="cloudx-card"><h3>1 · Get access</h3><p>Sign in and ask your instructor for the learner shell. Run <code>whoami</code> and check that it says <code>learner</code>.</p></article>
+      <article class="cloudx-card"><h3>2 · Try a fix</h3><p>Coach follows known practice paths. Try <code>cloudx-why 04</code> for context. Guidance is free. Website hints and the solution cost 5, 10 and 20 points in order.</p></article>
+      <article class="cloudx-card"><h3>3 · Submit your flag</h3><p>Use the <a href="/getting-started">completion method</a> for your exercise. Submit the earned flag on its challenge page. Check your points on the <a href="/scoreboard">scoreboard</a>.</p></article>
+    </div>
+    <p class="cloudx-note">Before the lab expires, run <code>cloudx-review</code> and copy your practice bookmark. Your submissions stay on CTFd. <a href="/lab-commands">See all lab commands →</a></p>
+  </section>
+<section class="cloudx-section"><div class="cloudx-eyebrow">Architecture</div><h2 class="cloudx-heading">A persistent portal. Temporary AWS labs.</h2><figure><a href="https://github.com/hdog27/Cloudx-CTF/blob/main/ric-disposable-cyberlab/docs/cloudx-architecture.svg"><img src="https://raw.githubusercontent.com/hdog27/Cloudx-CTF/7ad051a53c50dc9c860d7ebb70cb658b379ca81b/ric-disposable-cyberlab/docs/cloudx-architecture.svg" alt="Cloudx-CTF architecture showing the Proxmox CTFd portal, instructor-operated AWS lab deployment, rule-based assessment and temporary EC2 lifecycle" style="width:100%;height:auto;border-radius:12px;background:#f8fafc"></a><figcaption style="color:#94a3b8;margin-top:1rem">The portal hosts challenge content and scores. AWS hosts the assigned training workload; instructors control deployment, assessment and cleanup.</figcaption></figure><div class="cloudx-cards"><article class="cloudx-card"><h3>AWS infrastructure</h3><p>The tested CloudFormation path creates an Amazon Linux EC2 instance, encrypted EBS storage and VPC networking. SSH is restricted to the operator's source IP.</p></article><article class="cloudx-card"><h3>Rule-based feedback</h3><p>The Linux grader checks real permissions and access, then writes a JSON report. Reflection length is checked automatically; explanation quality requires instructor review.</p></article><article class="cloudx-card"><h3>Temporary lifecycle</h3><p>A runtime timer terminates EC2. The instructor must separately delete the entire CloudFormation stack and verify remaining resources are removed.</p></article></div><div class="cloudx-actions"><a class="cloudx-btn cloudx-btn-primary" href="/challenges">Explore Challenges</a><a class="cloudx-btn cloudx-btn-secondary" href="/getting-started">Getting Started</a><a class="cloudx-btn cloudx-btn-secondary" href="https://github.com/hdog27/Cloudx-CTF">GitHub source &amp; documentation</a></div></section></div>

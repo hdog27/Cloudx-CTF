@@ -24,15 +24,25 @@ Based on CIS 350 Capstone Mentorship slides 4–7 and Week 12 slide 6. The final
 - [ ] Capture actual Learner Lab budget/usage and deployment duration.
 - [ ] Compare one meaningful before-and-after measure. Separate lab evidence from estimated business impact.
 - [ ] Obtain named customer demo review and agree on a useful outcome; confirm actual owner and update the adoption plan.
-- [ ] Meet Wayne again, record real feedback and finalize the mentor impact recap.
+- [x] Review the follow-up mentor feedback. Add a learner walkthrough, learning paths and a fictional incident handoff.
+- [ ] Confirm the mentorship recap with the team and share the verified results with the mentor.
 - [ ] Confirm each team member's actual contributions and one defensible design decision.
 - [ ] Complete slides and rehearse.
 
-The 20-challenge catalog uses the shared lab template, optional AWS resources and offline scenarios. Live validation of the expanded lab is tracked in [VALIDATION.md](../learner-lab-demo/VALIDATION.md). Advanced tools, more challenges, AI, integrated grading, automated self-service and production isolation are not explicit course requirements. Do not make them prerequisites for the final.
+## December 12 release
+
+All 25 live challenge numbers and configured practice flags matched the manifest. The four path links opened their intended starter exercises. The student flow uses local checks, an external AWS grader or knowledge questions. The new session review and planning bookmark have no authority over CTFd points. The instructor still provisions AWS manually.
 
 ## Validation evidence
 
-The original Linux lab reached CREATE_COMPLETE, accepted authorized SSH, and generated a 20/100 baseline and 100/100 repaired assessment. The 43-second video intentionally shows 85/100 when the reflection-length check fails. The instance was later observed Terminated; this is consistent with expiry but does not establish exact timer causation. Full stack deletion still needs evidence. The operator reports all 20 hosted CTFd challenges, hints, guide and restart persistence; automatic website-to-AWS grading is not implemented.
+The original Linux lab reached CREATE_COMPLETE, accepted SSH and produced 20/100 before repair and 100/100 after. The 43-second recording shows a separate 85/100 partial result. The original instance was seen terminated. Verify the new release using the [live run sheet](../learner-lab-demo/VALIDATION.md).
+
+- [x] Verify 25 hosted entries and compare configured static flags.
+- [x] Check the updated template and learner commands offline and in CI.
+- [ ] Capture budget, stack timing, the new preflight and an actual AWS learner session.
+- [ ] Record a failed check, correction, flag release and CTFd score delta with a fresh approved participant. Redact private details.
+- [ ] Verify real timer expiry and complete stack removal. Record observed usage separately from estimates.
+- [ ] Document outreach to a primary organization and two additional organizations in the same sector. Distinguish interest from demo review, validation or adoption.
 
 ## Measurement procedure for business value
 
@@ -53,17 +63,14 @@ If manual setup cannot safely be repeated within time/budget, use the measured 2
 - Security: dedicated VPC, restricted instructor SSH, IMDSv2, encrypted root storage and fake data. No public privileged grader or student access to instructor credentials.
 - Reliability: reusable template, automated lint/tests, reset helper, explicit rubric and report, rollback behavior and manual full-stack cleanup.
 - Scalability: the same template can be reused for separate supervised sessions; no concurrent load test or production per-student isolation has been performed.
-- Trade-off: manual CloudFormation and instructor-led grading fit the limited classroom environment and avoid additional services, but require operator time. Automated launch, secure score binding and complete teardown remain future work.
+- Trade-off: instructor-led provisioning and supervised assessment fit the limited classroom environment and avoid additional services, but require operator time. Automated launch, secure score binding and complete teardown remain future work.
 
-## Final presentation outline
+## Five-slide presentation
 
-1. Business need and stakeholders; distinguish feedback from assumptions.
-2. Requirements, proposed business value and measurable outcome.
-3. Current architecture and why this design fits the customer.
-4. Working demo: deployment, challenge, remediation, grading and cleanup.
-5. Security, reliability, scalability and limitations.
-6. Cost estimate, actual observations if available and budget preservation.
-7. Mentor impact and actual team contributions.
-8. One-page adoption plan, customer review, next step.
+1. **Problem and value** · Name the affected instructor and student, their need and one measured outcome. Label unconfirmed assumptions.
+2. **Executive recommendation** · Request a supervised pilot. Defend the separate portal, temporary AWS lab and cost trade-off.
+3. **Architecture and validation** · Show the actual diagram, access boundary, encryption, limitations, cost model and what was tested.
+4. **Working demo and adoption** · Show one complete workflow or focused test evidence. Include a proposed owner, adoption step and outcome.
+5. **Mentorship and learning** · Explain how feedback changed grading and guidance. Each presenter explains one actual contribution and one defensible decision.
 
 Supporting documents: [customer adoption plan](customer-adoption-plan.md), [mentor impact recap](meeting-notes.md), [cost analysis](cost-analysis.md). Future product work: [integration backlog](integration-backlog.md).

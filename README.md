@@ -14,16 +14,26 @@
 
 No service needs to run on your personal PC. The portal is hosted on Proxmox; lab infrastructure runs in AWS. The current pilot is instructor-operated, not a self-service multi-tenant range.
 
-## Current features
+## Start a practice session
 
-| Challenge | Assessment | Status |
-| --- | --- | --- |
-| Linux Security — Exposed Backup | Automated Linux state checks and reflection length | Live AWS tested |
-| AWS Lab Security Review | Instructor-reviewed configuration audit | Guided exercise |
-| AWS Least Privilege and Backup Protection | Read-only AWS API grader | AWS configuration assessment |
-| Pacu EC2 Reconnaissance | Instructor-supervised read-only EC2 inventory | Installed by CloudFormation on the temporary EC2 host |
+**25 guided challenges · 4 learning paths · 1 instructor-operated lab**
 
-The hosted CTFd platform has 20 challenges; the repository now defines 25 across Beginner, Intermediate and Hard, with progressive hints, guided solutions, self-service practice completion and illustrated onboarding. The five additional entries require website synchronization. The deployment operator confirmed the expanded catalog persisted after restart. [Explore the full catalog](ric-disposable-cyberlab/frontend/ctfd/EXPANDED-CATALOG.md). The CloudFormation template prepares the Linux workspaces and supports the AWS configuration exercises via `EnableAwsSecurityChallenge=true`. Automated website-to-AWS launch, grading, secure score submission and full stack cleanup remain development goals.
+| Path | Suggested order |
+| --- | --- |
+| Linux fundamentals | 04 → 01 → 08 → 21 → 22 → 05 → 06 |
+| Cloud operations | 02 → 09 → 10 → 11 → 13 → 12 |
+| Cloud security review | 17 → 14 → 15 → 03 → 16 → 19 |
+| Incident response | 07 → 23 → 24 → 25 → 18 → 20 |
+
+Open **04 · Private Workspace** in the [portal](https://ctf.hmax.space/challenges). Use `cloudx-start 04` in your assigned learner shell, try a fix, and run `cloudx-try 04`. Ask `cloudx-why 04` for the reasoning. Check `cloudx-progress 04` after the next scheduled assessment and submit the earned flag on CTFd. Use `cloudx-start auto` to unpin the challenge.
+
+- **11 Linux checks** inspect real files or access. The independent AWS configuration grader handles 03. **13 knowledge checks** verify responses to questions. The portal is the scoreboard.
+- **Cloudx Coach** responds to recognized paths and selected command outcomes. Choose beginner, intermediate, advanced or adaptive guidance. `cloudx-case` runs an unscored fictional incident handoff.
+- **Review** · `cloudx-review` summarizes local checks and observed changes. A portable practice bookmark helps plan the next session. It cannot restore grades. No AI service or additional AWS resource is required for Coach.
+
+[Student command guide](ric-disposable-cyberlab/learner-lab-demo/COACH-GUIDE.md) · [Instructor readiness and evidence checklist](ric-disposable-cyberlab/learner-lab-demo/VALIDATION.md) · [Live lab commands](https://ctf.hmax.space/lab-commands)
+
+All 25 exercises were visible on the hosted site on December 12, 2026. The portal uses a fictional debrief for 19. The repository contains separate instructor materials. The expanded release still needs an end-to-end AWS run.
 
 ## Demonstration
 

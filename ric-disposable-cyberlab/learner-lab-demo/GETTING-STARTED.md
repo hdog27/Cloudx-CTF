@@ -1,26 +1,39 @@
-# Getting Started — Cloudx-CTF
+# Getting Started
 
-[Cloudx-CTF website](https://ctf.hmax.space) · [Challenges](https://ctf.hmax.space/challenges) · [Online Getting Started](https://ctf.hmax.space/getting-started) · [Project README](../../README.md)
-
-## Choose your path
-
-| I am a… | Start here |
-| --- | --- |
-| Student with an assigned lab | [Student quick start](#student-quick-start). Skip AWS provisioning entirely. |
-| Instructor or authorized independent lab operator | [Step 0 — Obtain AWS access](#0-obtain-aws-access), then follow the illustrated deployment guide. |
+**Students** · Start below with your assigned learner shell. **Instructors** · [Jump to the illustrated AWS guide](#instructor-deployment-guide) or [check the lab commands](https://ctf.hmax.space/lab-commands#instructor-commands).
 
 ## Student quick start
 
-1. Open [Cloudx-CTF](https://ctf.hmax.space) and sign in or register if registration is enabled.
-2. Open [Challenges](https://ctf.hmax.space/challenges), choose your assigned challenge, and read its mission, objectives and hints.
-3. Obtain your assigned lab's access instructions from the instructor. For the current supervised Linux pilot, the instructor controls the SSH connection and provides access to the learner shell. Do not request or share the instructor's privileged EC2 key, AWS console credentials or CTFd token.
-4. Complete the exercise only in the assigned environment. If you are stuck, use the challenge hints.
-5. Ask the instructor to run the appropriate grader or review your findings. After approval, enter the instructor-issued completion code on the challenge page.
-6. Tell the instructor when you have finished so the assigned lab can be reset or removed.
+1. Sign in to [Challenges](https://ctf.hmax.space/challenges) and follow your assignment. If you can choose, start with **04 · Private Workspace**. Ask your instructor to open the learner shell. Students skip AWS provisioning.
+2. Run `whoami` in the lab. **Pause here.** Does it print `learner`? If it shows anything else, ask your instructor before proceeding. Never use an instructor key or AWS credentials.
+3. Run `cloudx-start 04`. Coach will suggest a first step. Make a practice directory and a notes file with fake text. Run `cloudx-try 04` to preview the next objective. Why do the directory and file need different permissions?
+4. Correct your work and run `cloudx-progress 04` after the next check, normally around 20 seconds. **Pause here.** A preview can pass before the grader refreshes. Look for an earned flag.
+5. Paste that flag into challenge 04 and submit. Confirm the result on the [scoreboard](https://ctf.hmax.space/scoreboard). Run `cloudx-review` before the session ends and copy the practice bookmark if you want to resume later. Tell your instructor when done.
 
-New to SSH or Linux? Read the [Linux terminal quick reference](#linux-terminal-quick-reference-student) immediately below.
+**Prefer to explore?** Run `cloudx-start auto` to resume automatic challenge detection. Coach responds to common commands, recognized practice paths and your working directory. `cloudx-coach` repeats the current guidance. `cloudx-help` lists the commands.
 
-**Already assigned a lab?** Use the terminal reference below; skip the instructor deployment guide. The current pilot does not automatically provision labs or award website points from grader results. Shared completion codes are intended only for supervised use. Students without a lab should contact their instructor.
+## Choose a learning path
+
+| Practice | Suggested order | In the learner shell |
+| --- | --- | --- |
+| Linux fundamentals | 04 → 01 → 08 → 21 → 22 → 05 → 06 | `cloudx-path linux` |
+| Cloud operations | 02 → 09 → 10 → 11 → 13 → 12 | `cloudx-path operations` |
+| Cloud security review | 17 → 14 → 15 → 03 → 16 → 19 | `cloudx-path security` |
+| Incident response | 07 → 23 → 24 → 25 → 18 → 20 | `cloudx-path incident` |
+
+Try `cloudx-case` for a quick incident handoff. You’ll decide what a fictional report proves, what remains unknown and what to do next. This practice drill costs no points.
+
+## How to finish
+
+| Challenge | Where to find your flag |
+| --- | --- |
+| 01, 04–08, 21–25 | Run `cloudx-progress` in the learner shell. For 01, the sample marker inside the backup is a clue. Use the flag from your assessment. |
+| 02 and 09–20 | After the exercise, run `cloudx-check NN` in the learner shell, replacing NN with the challenge number. This checks knowledge. Keep your working evidence for review. |
+| 03 | Ask your instructor to run the read-only AWS grader in the authorized browser terminal. Use its flag when all checks pass. |
+
+**Scoring** · Only a successful submission on CTFd updates website points. Coach is free. The first website hint costs 5 points, the second costs 10 more and the full solution costs another 20. Unlocking all three uses 35 points.
+
+**Need a command?** Open the [Lab Commands reference](https://ctf.hmax.space/lab-commands) or read the [Coach guide](COACH-GUIDE.md). Use the latest lab template for these commands. The instructor launches and removes the lab.
 
 ## Linux terminal quick reference (student)
 
@@ -37,32 +50,13 @@ For the current supervised Linux lab, ask the instructor to open the learner she
 | `cat FILENAME` | Read a training file, replacing FILENAME with its actual name. |
 | `ls -l FILENAME` | Inspect a training file's permissions before and after a change. |
 
-### Submit your explanation
+### Challenge 01 only · Your reflection
 
-From the learner shell, create the reflection file with your own explanation (replace the quoted example text):
-
-```bash
-printf '%s\n' 'Describe the weakness, what you changed, and how you would verify legitimate access.' > ~/reflection.txt
-cat ~/reflection.txt
-wc -m ~/reflection.txt
-```
-
-Use at least 40 characters of meaningful explanation after trimming whitespace. The automated grader checks the length, not the accuracy; the instructor reviews the content. The example is a prompt, not an acceptable completed reflection.
-
-### Instructor: assess and approve
-
-After the learner finishes, return to the instructor shell with `exit` (from the learner shell only). Run:
-
-```bash
-sudo cloudx-grade
-sudo cat /var/lib/cloudx-ctf/reports/latest-report.json
-```
-
-Review the score and failed criteria. Return to the learner shell if changes are required. Issue the CTFd completion code only after the learner meets the requirements and you review their explanation. The simulated flag inside the backup is not that code.
-
-For a fresh supervised attempt, use `sudo cloudx-reset` in the instructor shell. This resets permissions and removes the previous reflection; the EC2 expiry timer continues running. Do not give learners your privileged SSH key or administrator credentials.
+Write your own explanation in `~/reflection.txt`. Describe the exposure, the fix and how you would verify that the correct person still has access. Use at least 40 characters after trimming whitespace. The grader counts characters. Your instructor reviews the reasoning.
 
 ## Instructor deployment guide
+
+Take a starting budget screenshot and note the time before launching. Keep a record of deployment, readiness, the student outcome, expiration, complete deletion and ending usage. [Open the run checklist](VALIDATION.md).
 
 These 11 annotated screenshots walk through deployment in AWS Academy Learner Lab (not Cloud Foundations Sandbox).
 
@@ -181,23 +175,16 @@ sudo cloud-init status --wait
 sudo test -f /var/lib/cloudx-ctf/ready && echo READY
 ```
 
-When READY appears, verify the Pacu installation:
+When READY appears, check the timers and report freshness, then capture the initial challenge 01 score. If the report is still pending, wait one grading cycle and check again.
 
 ```bash
-sudo cloudx-pacu-status
-cat /opt/cloudx-pacu/README.txt
-```
-
-Pacu is installed on this temporary EC2 instance, not on your personal computer. It is instructor-operated and requires temporary AWS Academy credentials entered interactively. Follow the [Pacu guide](PACU-GUIDE.md); do not run other Pacu modules beyond the documented read-only EC2 inventory exercise.
-
-When READY appears, run `sudo cloudx-grade` for the initial challenge 01 score. Then enter the learner shell:
-
-```bash
+sudo cloudx-status
+sudo cloudx-grade
 sudo su - learner
-cat ~/README-LAB.txt
+cloudx-help
 ```
 
-Follow the lab instructions to correct the permissions, provide a learner reflection, and return to the instructor shell with `exit` before re-running the grader. See the [full demo walkthrough](README.md) for the example commands and report location.
+For 01, inspect `~/README-LAB.txt`, complete the reflection and use `cloudx-progress 01`. Only the instructor should control the privileged session. See the [full demo walkthrough](README.md) for the example commands and report location.
 
 [Watch the 43-second demonstration](../docs/media/cloudx-permissions-demo.mp4): the grader intentionally withholds reflection points to demonstrate partial-credit assessment. A separate test achieved 100/100.
 
@@ -210,4 +197,4 @@ The template schedules **EC2 instance termination**, not whole-stack deletion. S
 - The screenshots were captured in an actual Learner Lab console session, then annotated to show the intended clicks. The first image's status indicator was changed to red to illustrate the pre-launch state; this is not a separate screenshot of the stopped session.
 - Usernames, account identifiers, and unrelated resources have been obscured for safer public sharing.
 - Menu text and layout can change as AWS updates its console.
-- The live CTFd portal provides guided challenges and hints. Lab deployment, assessment and completion approval remain instructor-operated; automated website-to-AWS integration is not yet implemented.
+- Learners submit flags to CTFd. Instructors control provisioning, supervised access and cleanup.

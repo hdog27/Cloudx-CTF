@@ -4,6 +4,9 @@
 
 ## Use and understand the lab
 
+- [Current live test checklist](../learner-lab-demo/VALIDATION.md) — readiness, scoring, cost and cleanup evidence
+- [Cloudx Coach](../learner-lab-demo/COACH-GUIDE.md) — paths, commands and practice history
+
 - [Architecture](architecture.md) — current and target design, security boundaries
 - [Instructor demo](../learner-lab-demo/README.md) — grading, reset and cleanup
 - [AWS-native exercise](../learner-lab-demo/AWS-SECURITY-MODULE.md) — optional module

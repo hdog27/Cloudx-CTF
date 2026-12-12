@@ -7,7 +7,7 @@
 
 A designated cybersecurity instructor or cyber-range administrator would own the challenge content, approve participant access and operate lab sessions. The institution's AWS administrator would own cloud account permissions and spending limits. The actual owner must be confirmed by the customer.
 
-Start with one supervised instructor-operated Linux permissions exercise. The instructor deploys an approved CloudFormation stack, guides the learner through CTFd, reviews the rubric and reflection, issues the completion code, and deletes the stack. Expand to the AWS-native exercise only after live validation. Do not give students the instructor's privileged credentials.
+Start with one supervised instructor-operated Linux permissions exercise. The instructor deploys an approved CloudFormation stack, guides the learner through CTFd, reviews the rubric and reflection, confirms the learner submitted the earned flag on CTFd, and deletes the stack. Expand to the AWS-native exercise only after live validation. Do not give students the instructor's privileged credentials.
 
 ## Cost and budget
 
