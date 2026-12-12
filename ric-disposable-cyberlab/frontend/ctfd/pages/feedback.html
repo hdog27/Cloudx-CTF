@@ -1,0 +1,131 @@
+<style>
+body:has(.cx-feedback){background:#07111f}
+main>.container:has(.cx-feedback){width:100%;max-width:none;padding-inline:0}
+.cx-feedback{font-family:Inter,system-ui,sans-serif;color:#c2d4e8;background:radial-gradient(ellipse at 76% 0%,#0d2e4c,transparent 58%),#07111f;margin-top:-3rem;padding:clamp(5.5rem,8vw,9rem) 0 5rem;min-height:calc(100vh - 60px);line-height:1.6}
+.cx-feedback .cx-inner{width:min(92%,1370px);margin:auto}
+.cx-feedback .cx-eyebrow{font-size:.8rem;font-weight:800;color:#62e4c3;letter-spacing:.13em;text-transform:uppercase}
+.cx-feedback h1,.cx-feedback h2{font-weight:750;color:#f5faff;letter-spacing:-.03em}
+.cx-feedback h1{font-size:clamp(2.4rem,5vw,4.6rem);margin:.7rem 0 1rem}
+.cx-feedback h2{font-size:clamp(1.4rem,2.3vw,1.8rem);margin:.7rem 0}
+.cx-feedback p{margin:0 0 1.25rem}
+.cx-feedback .cx-intro{font-size:1.13rem;max-width:68ch}
+.cx-feedback .cx-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin:2rem auto 1.4rem}
+.cx-feedback .cx-panel{display:flex;align-items:flex-start;flex-direction:column;min-width:0;border:1px solid #24425f;border-radius:1rem;padding:clamp(1.15rem,2vw,2rem);background:linear-gradient(135deg,#10263c,#0b1a2c)}
+.cx-feedback .cx-panel .cx-option{width:100%;margin-top:auto}
+.cx-feedback a{color:#7dd3fc;font-weight:650}
+.cx-feedback .cx-tip{color:#b7cde1;font-size:.95rem}
+.cx-feedback .cx-tip strong{color:#ffdb88}
+.cx-feedback .cx-action{border:1px solid #4083a3;background:#142f48;font:inherit;font-weight:700;min-height:46px;color:#c7eeff!important;text-decoration:none!important;border-radius:.6rem;display:inline-flex;justify-content:center;align-items:center;padding:.68rem 1.05rem;max-width:100%;cursor:pointer}
+.cx-feedback .cx-main{color:#062033!important;border-color:#38bdf8;background:#38bdf8}
+.cx-feedback .cx-action:hover{background:#1a4760}
+.cx-feedback .cx-main:hover{background:#81daff}
+.cx-feedback :focus-visible{outline:3px solid #fcd34d;outline-offset:4px}
+.cx-feedback label{display:block;font-weight:650;color:#f5faff;margin:0 0 .35rem}
+.cx-feedback select,.cx-feedback textarea{color-scheme:dark;display:block;background:#071525;color:#e4f4ff;border:1px solid #456989;border-radius:.55rem;width:100%;max-width:100%;min-height:46px;padding:.6rem;margin:0 0 1rem;font:inherit}
+.cx-feedback textarea{resize:vertical}
+.cx-feedback textarea::placeholder{color:#9db7ce}
+.cx-feedback .cx-reply{border:1px solid #225959;border-radius:1rem;padding:clamp(1.15rem,2vw,2rem);background:#0c2530}
+.cx-feedback .cx-reply summary{color:#dbfff6;font-size:1.16rem;font-weight:700;cursor:pointer}
+.cx-feedback .cx-reply p{margin:1rem 0}
+.cx-feedback .cx-btm{margin-top:1.7rem;display:flex;gap:1rem 1.5rem;flex-wrap:wrap}
+.cx-feedback #cx-copy-status{display:block;color:#8ff0d1;margin-top:.65rem}
+.cx-feedback [hidden]{display:none!important}
+@media(max-width:800px){.cx-feedback .cx-panels{grid-template-columns:1fr}.cx-feedback .cx-inner{width:90%}.cx-feedback .cx-action{width:100%}}
+</style>
+<div class="cx-feedback">
+  <div class="cx-inner">
+    <div class="cx-eyebrow">Cloudx-CTF &nbsp; / &nbsp; Feedback</div>
+    <h1>How did your lab go?</h1>
+    <p class="cx-intro">One specific example helps. Tell us which step made sense, where you got stuck or what you’d change for the next student.</p>
+    <p class="cx-tip"><strong>Keep answers private.</strong> Leave out flags, solutions, screenshots, logs, names, IP addresses, account IDs and credentials.</p>
+    <div class="cx-panels">
+      <section class="cx-panel">
+        <div class="cx-eyebrow">After a solve &nbsp; / &nbsp; CTFd</div>
+        <h2>Rate a challenge</h2>
+        <p>Sign in, reopen your solved challenge and select thumbs up or down. Add a short review if you like. Rating totals are visible to players. Admins can see your review and account.</p>
+        <div class="cx-option">
+          <div id="cx-picker" hidden>
+            <label for="cx-challenge">Which challenge?</label>
+            <select id="cx-challenge">
+              <option value="/challenges">Choose a challenge</option>
+          <option value="/challenges#01%20-%20Exposed%20Backup-1">01 - Exposed Backup</option>
+          <option value="/challenges#02%20-%20AWS%20Lab%20Security%20Review-2">02 - AWS Lab Security Review</option>
+          <option value="/challenges#03%20-%20AWS%20Least%20Privilege%20and%20Backup%20Protection-3">03 - AWS Least Privilege and Backup Protection</option>
+          <option value="/challenges#04%20-%20Private%20Workspace-4">04 - Private Workspace</option>
+          <option value="/challenges#05%20-%20Integrity%20Baseline-5">05 - Integrity Baseline</option>
+          <option value="/challenges#06%20-%20Protected%20Backup%20Restore-6">06 - Protected Backup Restore</option>
+          <option value="/challenges#07%20-%20Linux%20Log%20Triage-7">07 - Linux Log Triage</option>
+          <option value="/challenges#08%20-%20Least%20Privilege%20File%20Review-8">08 - Least Privilege File Review</option>
+          <option value="/challenges#09%20-%20Metadata%20Security%20Review-9">09 - Metadata Security Review</option>
+          <option value="/challenges#10%20-%20Encrypted%20Storage%20Review-10">10 - Encrypted Storage Review</option>
+          <option value="/challenges#11%20-%20Network%20Boundary%20Mapping-11">11 - Network Boundary Mapping</option>
+          <option value="/challenges#12%20-%20Expiration%20and%20Cleanup%20Audit-12">12 - Expiration and Cleanup Audit</option>
+          <option value="/challenges#13%20-%20Session%20Cost%20Investigation-13">13 - Session Cost Investigation</option>
+          <option value="/challenges#14%20-%20S3%20Public%20Access%20Review-14">14 - S3 Public Access Review</option>
+          <option value="/challenges#15%20-%20Backup%20Recovery%20Design-15">15 - Backup Recovery Design</option>
+          <option value="/challenges#16%20-%20Configuration%20Drift%20Review-16">16 - Configuration Drift Review</option>
+          <option value="/challenges#17%20-%20IAM%20Policy%20Review-17">17 - IAM Policy Review</option>
+          <option value="/challenges#18%20-%20AWS%20Security%20Findings%20Triage-18">18 - AWS Security Findings Triage</option>
+          <option value="/challenges#19%20-%20Pacu%20Assessment%20Debrief-19">19 - Pacu Assessment Debrief</option>
+          <option value="/challenges#20%20-%20Cloud%20Incident%20Evidence%20and%20Handover-20">20 - Cloud Incident Evidence and Handover</option>
+          <option value="/challenges#21%20-%20Secure%20SSH%20Configuration%20Review-21">21 - Secure SSH Configuration Review</option>
+          <option value="/challenges#22%20-%20Sensitive%20File%20Inventory-22">22 - Sensitive File Inventory</option>
+          <option value="/challenges#23%20-%20Log%20Evidence%20Extraction-23">23 - Log Evidence Extraction</option>
+          <option value="/challenges#24%20-%20File%20Integrity%20Verification-24">24 - File Integrity Verification</option>
+          <option value="/challenges#25%20-%20Secure%20Evidence%20Archive-25">25 - Secure Evidence Archive</option>
+            </select>
+          </div>
+          <a class="cx-action cx-main" id="cx-open" href="/challenges">Browse challenges</a>
+        </div>
+      </section>
+      <section class="cx-panel">
+        <div class="cx-eyebrow">Any time &nbsp; / &nbsp; GitHub</div>
+        <h2>Suggest a change</h2>
+        <p>You can report a confusing instruction, explain a problem with Coach or propose a new scenario, even if you haven’t finished a challenge.</p>
+        <div class="cx-option">
+          <p class="cx-tip"><strong>Public feedback.</strong> Sign in to GitHub, fill out the short form and review it before posting. Your username and issue will be public.</p>
+          <a class="cx-action" href="https://github.com/hdog27/Cloudx-CTF/issues/new?template=cloudx-feedback.yml" rel="noopener noreferrer" target="_blank">Open GitHub feedback form ↗</a>
+        </div>
+      </section>
+    </div>
+    <details class="cx-reply">
+      <summary>Watching a demo or prefer a private reply?</summary>
+      <p>What would make this useful in your class or on your team? Which step would you change, and what result would you want to measure?</p>
+      <label for="cx-private">Draft a note for the person who shared the demo</label>
+      <textarea id="cx-private" maxlength="1200" rows="4" autocomplete="off" placeholder="I’d try this with my class if we could measure how often students finish without instructor help."></textarea>
+      <p class="cx-tip">This box is a scratchpad. It doesn’t submit your text. Copy the note into a reply to your instructor or <a href="https://hmax.space/contact" rel="noopener noreferrer" target="_blank">contact Harrison</a>.</p>
+      <button type="button" class="cx-action" id="cx-copy" hidden>Copy my note</button>
+      <span id="cx-copy-status" role="status" aria-live="polite"></span>
+    </details>
+    <div class="cx-btm"><a href="/">Back to Cloudx-CTF</a><a href="/getting-started">Getting Started</a><a href="/lab-commands">Lab Commands</a></div>
+  </div>
+</div>
+<script>
+(function(){
+  const field = document.getElementById("cx-challenge");
+  const link = document.getElementById("cx-open");
+  function update(){
+    link.href = field.value;
+    link.textContent = field.selectedIndex ? "Open challenge " + field.options[field.selectedIndex].text.slice(0,2) : "Browse challenges";
+  }
+  field.addEventListener("change", update);
+  window.addEventListener("pageshow", update);
+  document.getElementById("cx-picker").hidden = false;
+  update();
+  const note = document.getElementById("cx-private");
+  const status = document.getElementById("cx-copy-status");
+  const copy = document.getElementById("cx-copy");
+  copy.hidden = false;
+  note.addEventListener("input",function(){status.textContent = "";});
+  copy.addEventListener("click",async function(){
+    if(!note.value.trim()){status.textContent = "Write a note first."; note.focus(); return;}
+    try {
+      await navigator.clipboard.writeText(note.value.trim());
+      status.textContent = "Copied. Paste your note into a private message to send it.";
+    } catch(e) {
+      note.focus(); note.select();
+      status.textContent = "Select Copy on your device, then paste into a private message.";
+    }
+  });
+})();
+</script>

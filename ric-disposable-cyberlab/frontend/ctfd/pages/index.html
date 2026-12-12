@@ -50,6 +50,43 @@
 .cloudx-home section:last-child{padding-bottom:5rem}
 @media(max-width:900px){.cloudx-hero .cloudx-wrap{grid-template-columns:1fr}.cloudx-hero{padding:5rem 1.25rem 3rem}.cloudx-home .cloudx-title{font-size:clamp(2.6rem,10vw,4.8rem)}.cloudx-home .cloudx-shell{font-size:.86rem}}
 @media(max-width:670px){.cloudx-home .cloudx-paths{grid-template-columns:1fr}.cloudx-home .cloudx-bar{font-size:.73rem}.cloudx-home .cloudx-section{padding:2.15rem 1.25rem}.cloudx-home .cloudx-btn{flex:1 1 auto;justify-content:center}}
+/* Full-width backdrop and a readable column for each learning path. */
+body:has(.cloudx-home){background-color:#07111f}
+main>.container:has(.cloudx-home){width:100%;max-width:none;padding-inline:0}
+.cloudx-home .cloudx-hero{padding-inline:0}
+.cloudx-home .cloudx-wrap,.cloudx-home .cloudx-section{width:min(92%,1840px);padding-inline:0;max-width:none}
+.cloudx-home .cloudx-note,.cloudx-home figure{margin-inline:0}
+.cloudx-home .cloudx-note{max-width:96ch}
+.cloudx-home .cloudx-card{overflow-wrap:anywhere}
+.cloudx-home .cloudx-btn{min-height:44px}
+.cloudx-home .cloudx-window{width:100%}
+.cloudx-home .cloudx-grid{pointer-events:none}
+.cloudx-home .cloudx-feedback{margin-top:1.8rem;display:flex;gap:1rem 2rem;flex-wrap:wrap;justify-content:space-between;align-items:center;border:1px solid #26575d;border-radius:14px;background:#0a2531;padding:1.3rem 1.5rem}
+.cloudx-home .cloudx-feedback p{color:#c6d7e6;margin:.4rem 0 0}
+.cloudx-home .cloudx-feedback h3{color:#edfffb;font-size:1.24rem;font-weight:700;margin:0}
+.cloudx-home .cloudx-feedback .cloudx-btn{background:#68e5c6;color:#032225!important}
+.cloudx-home .cloudx-feedback .cloudx-btn:hover{background:#92f5dc}
+@media(min-width:1500px){
+  .cloudx-home .cloudx-paths{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cloudx-home .cloudx-title{font-size:clamp(5.8rem,5.9vw,7.4rem)}
+  .cloudx-home .cloudx-copy{font-size:1.18rem;max-width:58ch}
+  .cloudx-home .cloudx-shell{font-size:clamp(1rem,.9vw,1.15rem);padding:1.75rem}
+  .cloudx-home .cloudx-bar{font-size:.96rem}
+  .cloudx-home .cloudx-card h3{font-size:1.18rem}
+  .cloudx-home .cloudx-card p{font-size:1rem}
+  .cloudx-home .cloudx-hero{padding-block:8.25rem 5.5rem}
+  .cloudx-home .cloudx-cards{gap:1.3rem}
+}
+@media(max-width:900px){
+  .cloudx-home .cloudx-wrap,.cloudx-home .cloudx-section{width:90%}
+  .cloudx-home .cloudx-wrap>*{min-width:0}
+  .cloudx-home .cloudx-kicker{font-size:clamp(.62rem,2.65vw,.8rem)}
+}
+@media(max-width:400px){
+  .cloudx-home .cloudx-bar{padding-inline:.7rem;gap:.45rem}
+  .cloudx-home .cloudx-actions .cloudx-btn{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){.cloudx-home .cloudx-btn{transition:none;transform:none}}
 </style>
 <div class="cloudx-home">
   <section class="cloudx-hero">
@@ -97,5 +134,9 @@
       <article class="cloudx-card"><h3>3 · Submit your flag</h3><p>Use the <a href="/getting-started">completion method</a> for your exercise. Submit the earned flag on its challenge page. Check your points on the <a href="/scoreboard">scoreboard</a>.</p></article>
     </div>
     <p class="cloudx-note">Before the lab expires, run <code>cloudx-review</code> and copy your practice bookmark. Your submissions stay on CTFd. <a href="/lab-commands">See all lab commands →</a></p>
+    <aside class="cloudx-feedback">
+      <div><h3>Where did you get stuck?</h3><p>Rate an exercise or tell us which step could use a clearer explanation.</p></div>
+      <a class="cloudx-btn" href="/feedback">Give feedback <span aria-hidden="true">→</span></a>
+    </aside>
   </section>
-<section class="cloudx-section"><div class="cloudx-eyebrow">Architecture</div><h2 class="cloudx-heading">A persistent portal. Temporary AWS labs.</h2><figure><a href="https://github.com/hdog27/Cloudx-CTF/blob/main/ric-disposable-cyberlab/docs/cloudx-architecture.svg"><img src="https://raw.githubusercontent.com/hdog27/Cloudx-CTF/7ad051a53c50dc9c860d7ebb70cb658b379ca81b/ric-disposable-cyberlab/docs/cloudx-architecture.svg" alt="Cloudx-CTF architecture showing the Proxmox CTFd portal, instructor-operated AWS lab deployment, rule-based assessment and temporary EC2 lifecycle" style="width:100%;height:auto;border-radius:12px;background:#f8fafc"></a><figcaption style="color:#94a3b8;margin-top:1rem">The portal hosts challenge content and scores. AWS hosts the assigned training workload; instructors control deployment, assessment and cleanup.</figcaption></figure><div class="cloudx-cards"><article class="cloudx-card"><h3>AWS infrastructure</h3><p>The tested CloudFormation path creates an Amazon Linux EC2 instance, encrypted EBS storage and VPC networking. SSH is restricted to the operator's source IP.</p></article><article class="cloudx-card"><h3>Rule-based feedback</h3><p>The Linux grader checks real permissions and access, then writes a JSON report. Reflection length is checked automatically; explanation quality requires instructor review.</p></article><article class="cloudx-card"><h3>Temporary lifecycle</h3><p>A runtime timer terminates EC2. The instructor must separately delete the entire CloudFormation stack and verify remaining resources are removed.</p></article></div><div class="cloudx-actions"><a class="cloudx-btn cloudx-btn-primary" href="/challenges">Explore Challenges</a><a class="cloudx-btn cloudx-btn-secondary" href="/getting-started">Getting Started</a><a class="cloudx-btn cloudx-btn-secondary" href="https://github.com/hdog27/Cloudx-CTF">GitHub source &amp; documentation</a></div></section></div>
+<section class="cloudx-section"><div class="cloudx-eyebrow">Architecture</div><h2 class="cloudx-heading">A persistent portal. Temporary AWS labs.</h2><figure><a href="https://github.com/hdog27/Cloudx-CTF/blob/main/ric-disposable-cyberlab/docs/cloudx-architecture.svg"><img src="https://raw.githubusercontent.com/hdog27/Cloudx-CTF/7ad051a53c50dc9c860d7ebb70cb658b379ca81b/ric-disposable-cyberlab/docs/cloudx-architecture.svg" alt="Cloudx-CTF architecture showing the Proxmox CTFd portal, instructor-operated AWS lab deployment, rule-based assessment and temporary EC2 lifecycle" style="width:100%;height:auto;border-radius:12px;background:#f8fafc"></a><figcaption style="color:#94a3b8;margin-top:1rem">The portal hosts challenge content and scores. AWS hosts the assigned training workload. Instructors control deployment, assessment and cleanup.</figcaption></figure><div class="cloudx-cards"><article class="cloudx-card"><h3>AWS infrastructure</h3><p>The tested CloudFormation path creates an Amazon Linux EC2 instance, encrypted EBS storage and VPC networking. SSH is restricted to the operator's source IP.</p></article><article class="cloudx-card"><h3>Rule-based feedback</h3><p>The Linux grader checks real permissions and access, then writes a JSON report. Reflection length is checked automatically. An instructor reviews the explanation.</p></article><article class="cloudx-card"><h3>Temporary lifecycle</h3><p>A runtime timer terminates EC2. The instructor must separately delete the entire CloudFormation stack and verify remaining resources are removed.</p></article></div><div class="cloudx-actions"><a class="cloudx-btn cloudx-btn-primary" href="/challenges">Explore Challenges</a><a class="cloudx-btn cloudx-btn-secondary" href="/getting-started">Getting Started</a><a class="cloudx-btn cloudx-btn-secondary" href="https://github.com/hdog27/Cloudx-CTF">GitHub source &amp; documentation</a></div></section></div>
