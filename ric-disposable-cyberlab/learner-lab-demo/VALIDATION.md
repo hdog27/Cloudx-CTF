@@ -25,6 +25,22 @@ Use the [illustrated setup](GETTING-STARTED.md) and the [single YAML](cloudx-dem
 - [ ] Before expiration, save only approved evidence. Record timer status near the deadline and the actual EC2 state transition. If you clean up early, record expiry as untested. The timer targets EC2 only.
 - [ ] **Delete your complete Cloudx stack**. Check DELETE_COMPLETE. Verify the instance, volume, address, empty training bucket, security groups, subnet, routes, gateway and VPC are gone. Never remove Academy-managed infrastructure. Record the ending balance and observation time. Billing can lag. An unchanged display cannot establish zero spend.
 
+## How to fill the run sheet
+
+Pick one time zone. The terminal may display UTC, so convert timestamps or record all of them in UTC. Use the following as an example only. Replace every value with your actual observations.
+
+| Section | Where to look | What to write |
+| --- | --- | --- |
+| 1. Before launch | Learner Lab toolbar or AWS Details, then CloudFormation Parameters | Date, time zone, balance **and unit** with timestamp, instance type and selected runtime. If the account shows usage instead of remaining credit, keep that label. |
+| 2. Ready | CloudFormation Events, EC2, then instructor terminal | Record when you clicked Create, when the stack reached CREATE_COMPLETE and when the preflight passed. From `sudo cloudx-status`, copy bootstrap seconds and the next **cloudx-expire.timer** trigger. Count active setup with a stopwatch paused while waiting. Elapsed setup includes the wait. Write a short inventory and save the full resource list privately. |
+| 3. Student | Challenge 04 in CTFd, learner terminal and scoreboard | Capture the initial score for a participant or team that has never solved 04. Record the two file states, scheduled results, score after submitting, total hint points and any human interventions. Coach prompts are free. Keep the actual flag out of this log. |
+| 4. Cleanup | EC2 state, CloudFormation Events and resource consoles | Record the observed termination time and cause if known. Record stack deletion separately and verify that its resources are gone. If you delete early, mark the timer untested. |
+| 5. Cost | EC2 launch and termination timestamps, then the same budget display | Use observed EC2 duration for the [cost model](../docs/cost-analysis.md). Record the ending reading, recheck time, evidence location and one open question. Keep missing or delayed billing marked pending. |
+
+**Fictional example.** You click Create at 10:00, see CREATE_COMPLETE at 10:03 and the first passing preflight at 10:07. Elapsed setup is seven minutes. If you spent four of those minutes waiting, active setup was three. An EC2 instance running from 10:02 to 11:33 has an observed duration of 91 minutes even if the selected timer was 90 minutes. At the project’s reference rates that models about $0.02469 before extras. An unchanged lab balance does not establish a zero charge.
+
+For a private rehearsal on a **fresh** learner workspace, make the practice directory owner-only (700) and use fake notes. Record a check with the file at 644 and another at 600. A preview is immediate. Allow a new scheduled check after **each** state before reading `cloudx-progress 04`. The scoreboard changes only after the participant submits a valid flag. The [feedback page](https://ctf.hmax.space/feedback) accepts suggestions and links to post-solve ratings. For a customer review, ask which outcome would justify a pilot and who would own it.
+
 ## Evidence to retain privately
 
 | Item | Record |
