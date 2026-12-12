@@ -24,3 +24,84 @@ nav.navbar.fixed-top > .container{width:min(92%,1840px);max-width:none;padding-i
   nav.navbar #base-navbars{max-height:calc(100dvh - 4rem);overflow-y:auto;overscroll-behavior:contain}
 }
 </style>
+<style id="cloudx-public-surfaces">
+/* Cloudx CTFd core theme. Let the selected light or dark theme set contrast. */
+:root {
+ --cx-base:#f3f8fc;--cx-surface:#ffffffed;--cx-line:#cbddea;--cx-ink:#0c2943;--cx-text:#294864;--cx-accent:#03649c;--cx-label:#006957;--cx-tint:#e5f2fb;--cx-grid:#41678b09;--cx-edge:#259ed81c;--cx-mint:#14b8a614;--cx-shadow:0 12px 34px #18375609;
+}
+:root[data-bs-theme=dark] {
+ --cx-base:#07111f;--cx-surface:#0e1e32f2;--cx-line:#253e58;--cx-ink:#f2f8ff;--cx-text:#c4d5e8;--cx-accent:#79d3ff;--cx-label:#70ebcb;--cx-tint:#122c46;--cx-grid:#7dd3fc08;--cx-edge:#1277c237;--cx-mint:#14b8a616;--cx-shadow:0 16px 32px #030e1d26;
+}
+body {
+ background-color:var(--cx-base);
+ background-image:radial-gradient(ellipse at 84% 0%,var(--cx-edge),transparent 55%),radial-gradient(ellipse at 0% 40%,var(--cx-mint),transparent 53%),linear-gradient(var(--cx-grid) 1px,transparent 1px),linear-gradient(90deg,var(--cx-grid) 1px,transparent 1px);
+ background-size:auto,auto,48px 48px,48px 48px;background-attachment:fixed;
+}
+nav.navbar.fixed-top.bg-dark{background:#081422f7!important;border-bottom:1px solid #8abce329;box-shadow:0 4px 24px #030b151e}
+nav.navbar .navbar-brand{font-weight:760;letter-spacing:-.035em}
+nav.navbar .navbar-nav>.nav-item>.nav-link{color:#c6d6e7}
+nav.navbar .navbar-nav>.nav-item>.nav-link:is(:hover,:focus-visible){color:#73dbff}
+main>.container:not(:has(.cloudx-home,.cx-feedback)),main>.jumbotron>.container{width:min(92%,1840px);max-width:none;padding-inline:0}
+main>.jumbotron{background:linear-gradient(110deg,#07192f,#0e3656 75%,#0d4653);color:#f2f8ff;padding:clamp(2.2rem,4vw,4.5rem) 0;margin-bottom:2rem;border-bottom:1px solid #609ac837}
+main>.jumbotron h1,main>.container>h1:first-child{font:800 clamp(2.1rem,3.6vw,3.8rem)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.045em;margin:0}
+main>.jumbotron h1{color:#f2f8ff}
+main :is(h2,h3,[id]){scroll-margin-top:5rem}
+main>.container:has(>h1:first-child){color:var(--cx-text);line-height:1.72;padding-block:clamp(2.4rem,4vw,4.4rem) 3rem;font-family:Inter,system-ui,sans-serif;font-size:clamp(1rem,.94vw,1.13rem)}
+main>.container>h1:first-child{color:var(--cx-ink);margin-bottom:1.1rem}
+main>.container>h1:first-child+p{font-size:1.05em;padding-bottom:1.5rem;border-bottom:1px solid var(--cx-line)}
+main>.container:has(>h1:first-child)>:is(p,ol,ul):not(:has(img)){max-width:108ch}
+main>.container>h2,main>.container>h3,main .category-header h3{color:var(--cx-ink);font-family:Inter,system-ui,sans-serif;font-weight:730;letter-spacing:-.025em}
+main>.container>h2,main .category-header h3{font-size:clamp(1.4rem,1.85vw,2rem);margin:2rem 0 1.15rem;line-height:1.28;padding-left:.72em;border-left:4px solid #27b9de}
+main>.container>h3{font-size:1.24rem;margin:1.7rem 0 .95rem}
+main>.container:has(>h1:first-child) li{padding-left:.35rem;margin-bottom:.52rem}
+main>.container:has(>h1:first-child) li::marker{color:var(--cx-label);font-weight:750}
+main>.container:has(>h1:first-child) :is(strong,b){color:var(--cx-ink)}
+main>.container:has(>h1:first-child) a:not(.btn),main .challenge-desc a{color:var(--cx-accent);text-underline-offset:3px}
+main>.container:has(>h1:first-child) code:not(pre code),main .challenge-desc code{color:var(--cx-label);background:var(--cx-tint);border-radius:.3rem;padding:.08em .28em;overflow-wrap:anywhere}
+main>.container>pre{padding:1.15rem 1.35rem;background:#071422;border:1px solid #254259;color:#acebdc;border-radius:12px;max-width:100%;overflow-x:auto}
+main>.container:has(>h1:first-child) img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--cx-line);box-shadow:var(--cx-shadow)}
+main>.container>table,main table.table{
+ --bs-table-bg:var(--cx-surface);--bs-table-color:var(--cx-text);--bs-table-border-color:var(--cx-line);
+ width:100%;border-spacing:0;border-collapse:separate;background:var(--cx-surface);color:var(--cx-text);border:1px solid var(--cx-line);border-radius:14px;overflow:hidden;box-shadow:var(--cx-shadow);margin:1rem 0 1.55rem;
+}
+main>.container>table :is(th,td),main table.table :is(th,td){padding:.88rem 1.18rem;vertical-align:middle;line-height:1.55;border-bottom:1px solid var(--cx-line)}
+main>.container>table thead th,main table.table thead th{background:var(--cx-tint);color:var(--cx-accent);font-weight:730;font-size:.94em}
+main>.container>table tbody tr:last-child td,main table.table tbody tr:last-child td{border-bottom:0}
+main>.container>table tbody td:first-child{color:var(--cx-ink);font-weight:630;width:21%}
+main>.container>table td:nth-child(2):not(:last-child){width:35%}
+main>.container>table tbody tr:hover{background:var(--cx-tint)}
+main .category-header h3{margin-top:0;margin-bottom:0}
+main .category-challenges .challenge-button.btn{border:1px solid var(--cx-line);border-radius:15px;box-shadow:var(--cx-shadow);min-height:132px;text-align:left;padding:1.2rem 1.4rem;transition:border-color .18s ease,background-color .18s ease}
+main .category-challenges .challenge-button:not(.challenge-solved){background:linear-gradient(140deg,var(--cx-tint),var(--cx-surface));color:var(--cx-ink)}
+main .category-challenges .challenge-button.btn:hover{border-color:var(--cx-accent)}
+main .category-challenges .challenge-button .challenge-inner{margin:0!important;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+main .challenge-button .challenge-inner p{font:680 1.08rem/1.42 Inter,system-ui,sans-serif;white-space:normal;margin:0}
+main .challenge-button:not(.challenge-solved) .challenge-inner>span{font-weight:710;color:var(--cx-label);font-size:.91rem}
+main .modal-content,main .card{border-color:var(--cx-line);border-radius:14px;box-shadow:var(--cx-shadow)}
+main .modal-content{background-color:var(--cx-surface);background-image:linear-gradient(var(--cx-base),var(--cx-base))}
+main .modal-dialog:has(.challenge-desc){max-width:min(92vw,820px);margin-inline:auto}
+main .challenge-desc{line-height:1.68;overflow-wrap:anywhere}
+main :focus-visible{outline:3px solid #14aadd;outline-offset:3px}
+body>footer.footer{background:var(--cx-base);border-top:1px solid var(--cx-line)}
+@media(min-width:1800px){main .category-challenges .challenges-row>div{width:20%}}
+@media(max-width:800px){
+ main>.container>table,main table.table{display:block;overflow-x:auto}
+ main>.container>table :is(td,th){padding:.78rem;min-width:9rem;font-size:.94rem}
+ main>.container>table td:last-child{min-width:14rem}
+ main>.container>table td:nth-child(2):not(:last-child){min-width:13rem}
+ main>.container:has(>h1:first-child){overflow-wrap:anywhere}
+ main>.container:has(>h1:first-child) ol{padding-left:1.35rem}
+ main .category-challenges .challenge-button.btn{min-height:105px}
+ main .category-challenges .challenge-button .challenge-inner{min-height:65px}
+}
+main #score-graph{background:#edf5fc;border-radius:14px;box-shadow:0 0 0 1px var(--cx-line),var(--cx-shadow);overflow:hidden}
+main .challenge-button .challenge-inner>span:not(:empty)::after{content:" pts";font-size:.9em}
+main .pt-5:has(>.category-header){padding-top:1.2rem!important}
+@media(max-width:600px){main>.container>table{display:table;table-layout:fixed}
+main>.container>table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+main>.container>table tbody,main>.container>table tr{display:block}
+main>.container>table tbody tr>td:nth-child(n){display:block;width:100%;min-width:0;border:none;padding:.28rem .96rem;overflow-wrap:anywhere}
+main>.container>table tbody tr>td:first-child{background:var(--cx-tint);padding:.62rem .96rem;margin-bottom:.26rem}
+main>.container>table tbody tr>td:last-child{padding-bottom:1rem}
+}
+</style>
