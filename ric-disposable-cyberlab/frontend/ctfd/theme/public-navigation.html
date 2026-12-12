@@ -1,0 +1,26 @@
+<style id="cloudx-public-navigation">
+/* CTFd core theme. Keep the site menu aligned with the landing page. */
+nav.navbar.fixed-top > .container{width:min(92%,1840px);max-width:none;padding-inline:0}
+@media(min-width:1040px){
+  nav.navbar #base-navbars .nav-link{white-space:nowrap}
+  nav.navbar #base-navbars .navbar-nav>.nav-item>.nav-link{padding-inline:clamp(.38rem,.52vw,.72rem)}
+}
+@media(min-width:1040px) and (max-width:1599px){
+  nav.navbar #base-navbars .ms-md-auto .nav-link span[aria-label] i.d-lg-none{display:inline!important}
+  nav.navbar #base-navbars .ms-md-auto .nav-link span.d-lg-inline{display:none!important}
+}
+@media(min-width:768px) and (max-width:1039px){
+  nav.navbar.navbar-expand-md>.container{flex-wrap:wrap}
+  nav.navbar.navbar-expand-md .navbar-toggler{display:block}
+  nav.navbar #base-navbars{flex-basis:100%}
+  nav.navbar #base-navbars.collapse:not(.show){display:none!important}
+  nav.navbar #base-navbars.show,nav.navbar #base-navbars.collapsing{display:block!important}
+  nav.navbar #base-navbars .navbar-nav{flex-direction:column}
+  nav.navbar #base-navbars .navbar-nav .dropdown-menu{position:static}
+  nav.navbar #base-navbars .ms-md-auto .nav-link span.d-md-none{display:inline!important}
+  nav.navbar #base-navbars .ms-md-auto .nav-link span[aria-label] i.d-md-inline{display:none!important}
+}
+@media(max-width:1039px){
+  nav.navbar #base-navbars{max-height:calc(100dvh - 4rem);overflow-y:auto;overscroll-behavior:contain}
+}
+</style>

@@ -1,4 +1,6 @@
+import re
 import unittest
+from urllib.parse import unquote
 import json
 from pathlib import Path
 from unittest.mock import patch
@@ -7,6 +9,21 @@ import seed_challenges
 
 
 class PracticeImportTests(unittest.TestCase):
+    def test_feedback_routes_cover_the_hosted_numbers(self):
+        root = Path(__file__).resolve().parent
+        home = (root / "pages/index.html").read_text(encoding="utf-8")
+        page = (root / "pages/feedback.html").read_text(encoding="utf-8")
+        self.assertIn('href="/feedback"', home)
+        choices = re.findall(r'<option value="/challenges#([^"]+)-(\d+)">([^<]+)</option>', page)
+        self.assertEqual([int(key) for _, key, _ in choices], list(range(1, 26)))
+        for fragment, key, title in choices:
+            self.assertTrue(title.startswith(f"{int(key):02} - "))
+            self.assertEqual(unquote(fragment), title)
+        template = root.parents[2] / ".github/ISSUE_TEMPLATE/cloudx-feedback.yml"
+        self.assertTrue(template.is_file())
+        self.assertIn(f"issues/new?template={template.name}", page)
+        self.assertNotIn("<form", page.lower())
+
     def test_all_catalog_numbers_map_to_unique_flags(self):
         entries = []
         for filename in ("challenges.json", "expanded-challenges.json"):

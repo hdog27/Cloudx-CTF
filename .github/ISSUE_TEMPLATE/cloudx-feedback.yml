@@ -1,0 +1,60 @@
+name: Cloudx-CTF feedback
+description: Share what helped you learn, where you got stuck, or what would make a pilot useful.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Leave out flags, solutions, screenshots, logs, personal details, addresses, keys and account IDs. Send sensitive concerns privately to your instructor.
+  - type: dropdown
+    id: context
+    attributes:
+      label: How did you try Cloudx?
+      options:
+        - I tried a challenge
+        - I watched a demo
+        - I ran or reviewed the lab as an instructor
+        - I explored the site
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Which part?
+      options:
+        - Getting started or access
+        - Cloudx Coach
+        - Challenge instructions or grading
+        - Submitting a flag or checking points
+        - Learning paths or session review
+        - Instructor setup or cleanup
+        - Pilot or new scenario
+        - Accessibility or layout
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: exercise
+    attributes:
+      label: Challenge number, if relevant
+      placeholder: "04"
+  - type: textarea
+    id: experience
+    attributes:
+      label: What worked or got in the way?
+      description: Describe one step in your own words. Please omit answers.
+      placeholder: I could preview my work, but I didn't know when the next grade would appear.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: What would you change first?
+      description: If you saw a demo, what result would make this worth trying with a class or team?
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Public review
+      options:
+        - label: I checked that this public issue contains no solutions, sensitive details or private data.
+          required: true
