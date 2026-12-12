@@ -21,20 +21,29 @@ def can_read_as(username, path):
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             timeout=5, check=False,
         )
+        if result.returncode not in (0, 1):
+            raise RuntimeError("Independent access check unavailable")
         return result.returncode == 0
-    except (OSError, subprocess.TimeoutExpired):
-        return False
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise RuntimeError("Independent access check failed") from exc
 
 def assess(backup=BACKUP, reflection=REFLECTION, owner="learner", outsider="observer"):
-    if not backup.is_file():
+    if backup.is_symlink() or not backup.is_file():
         raise RuntimeError("Challenge backup is missing; reinitialize the exercise")
     mode = stat.S_IMODE(backup.stat().st_mode)
     secure_mode = (mode & 0o077) == 0
     outsider_blocked = not can_read_as(outsider, backup)
     owner_can_read = can_read_as(owner, backup)
-    reflection_ok = reflection.is_file() and len(
-        reflection.read_text(encoding="utf-8", errors="replace").strip()
-    ) >= 40
+    reflection_ok = False
+    try:
+        result = subprocess.run(
+            ["runuser", "-u", owner, "--", "head", "-c", "4096", str(reflection)],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            timeout=3, check=False,
+        )
+        reflection_ok = result.returncode == 0 and len(result.stdout.decode("utf-8", errors="replace").strip()) >= 40
+    except (OSError, subprocess.TimeoutExpired):
+        pass
     checks = [
         ("Restrict the backup to its owner", 35, secure_mode),
         ("Verify a different unprivileged user is denied", 30, outsider_blocked),
@@ -79,8 +88,10 @@ def main():
         report = assess()
         args.output_dir.mkdir(parents=True, exist_ok=True)
         path = args.output_dir / "latest-report.json"
-        path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        os.chmod(path, 0o600)
+        tmp = path.with_suffix("." + report["attempt_id"] + ".tmp")
+        tmp.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, path)
         print(json.dumps(report, indent=2))
         print("\nSaved report:", path)
         return 0

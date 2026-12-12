@@ -13,7 +13,7 @@ Parameters:
   AllowedSshCidr:
     Type: String
     Default: 0.0.0.0/32
-    AllowedPattern: '^(\d{1,3}\.){3}\d{1,3}/(\d|[12]\d|3[012])$'
+    AllowedPattern: '^(\d{1,3}\.){3}\d{1,3}/32$'
     Description: Your public client IPv4 address ending in /32. Safe default allows no usable client.
   InstanceSize:
     Type: String
@@ -136,7 +136,7 @@ Resources:
         - {Key: Purpose, Value: empty-training-bucket}
   LabInstance:
     Type: AWS::EC2::Instance
-    DependsOn: DefaultRoute
+    DependsOn: [DefaultRoute, RouteAssociation]
     Properties:
       ImageId: !Ref AmazonLinuxAmi
       InstanceType: !Ref InstanceSize
@@ -165,8 +165,9 @@ Resources:
           #!/bin/bash
           set -euo pipefail
           exec > >(tee -a /var/log/cloudx-bootstrap.log) 2>&1
+          bootstrap_time=$(date +%s)
           echo 'Bootstrapping Cloudx-CTF permissions exercise'
-          systemd-run --unit=cloudx-expire --on-active=${RuntimeMinutes}m /usr/sbin/shutdown -h now
+          systemd-run --timer-property=AccuracySec=1s --unit=cloudx-expire --on-active=${RuntimeMinutes}m /usr/sbin/shutdown -h now
           id learner >/dev/null 2>&1 || useradd -m -s /bin/bash learner
           id observer >/dev/null 2>&1 || useradd -m -s /bin/bash observer
           chmod 0755 /home/learner
@@ -185,15 +186,16 @@ Resources:
           Scenario: A backup file may expose a pretend application secret.
           Goal: investigate and remediate the file-permissions weakness.
           
-          1. Enter the learner shell: sudo su - learner
+          1. Run whoami in the assigned shell. Expect learner. For help, run cloudx-help.
           2. Read README-LAB.txt and inspect legacy-backups/app.conf.bak.
           3. Use chmod to restrict the file so only its owner can read it.
           4. Write at least 40 characters in ~/reflection.txt describing:
              what was wrong, what you changed, and how to verify legitimate access.
-          5. Run cloudx-progress to view the automatic assessment (every minute).
+          5. Run cloudx-progress to view the automatic assessment (about every 20 seconds).
           6. Submit the completion flag shown by cloudx-progress.
           Cloudx Coach gives guidance automatically; type cloudx-coach to repeat it.
           
+          Explore: cloudx-path | Practice: cloudx-try | Reflect: cloudx-review
           Teacher reset (challenge 01 only): sudo cloudx-reset
           Reports: sudo cat /var/lib/cloudx-ctf/reports/latest-report.json
           IMPORTANT: This environment is instructor-operated; not safe for
@@ -237,12 +239,14 @@ Resources:
                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                       timeout=5, check=False,
                   )
+                  if result.returncode not in (0, 1):
+                      raise RuntimeError("Independent access check unavailable")
                   return result.returncode == 0
-              except (OSError, subprocess.TimeoutExpired):
-                  return False
+              except (OSError, subprocess.TimeoutExpired) as exc:
+                  raise RuntimeError("Independent access check failed") from exc
           
           def assess(backup=BACKUP, reflection=REFLECTION, owner="learner", outsider="observer"):
-              if not backup.is_file():
+              if backup.is_symlink() or not backup.is_file():
                   raise RuntimeError("Challenge backup is missing; reinitialize the exercise")
               mode = stat.S_IMODE(backup.stat().st_mode)
               secure_mode = (mode & 0o077) == 0
@@ -302,8 +306,10 @@ Resources:
                   report = assess()
                   args.output_dir.mkdir(parents=True, exist_ok=True)
                   path = args.output_dir / "latest-report.json"
-                  path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-                  os.chmod(path, 0o600)
+                  tmp = path.with_suffix("." + report["attempt_id"] + ".tmp")
+                  tmp.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+                  os.chmod(tmp, 0o600)
+                  os.replace(tmp, path)
                   print(json.dumps(report, indent=2))
                   print("\nSaved report:", path)
                   return 0
@@ -319,16 +325,19 @@ Resources:
           #!/bin/bash
           set -euo pipefail
           test "$(id -u)" -eq 0 || { echo 'Run sudo cloudx-reset' >&2; exit 1; }
-          chmod 0644 /home/learner/legacy-backups/app.conf.bak
-          rm -f /home/learner/reflection.txt
+          runuser -u learner -- chmod 0644 /home/learner/legacy-backups/app.conf.bak
+          runuser -u learner -- rm -f /home/learner/reflection.txt
           rm -f /var/lib/cloudx-progress/latest.txt
+          systemctl start cloudx-auto-grade.service
           echo 'Challenge reset to world-readable demo backup; run as learner to fix it.'
           RESET_SHELL
           chmod 0755 /usr/local/bin/cloudx-reset
           mkdir -p /var/lib/cloudx-ctf/reports
           chmod 0700 /var/lib/cloudx-ctf /var/lib/cloudx-ctf/reports
+          echo "$bootstrap_time" > /var/lib/cloudx-ctf/bootstrap-time
           # Fetch the versioned coach runtime over HTTPS; no mutable main-branch execution.
-          curl --fail --silent --show-error --location --retry 3 --max-time 90 -o /root/cloudx-install-coach.sh https://raw.githubusercontent.com/hdog27/Cloudx-CTF/135ecfc3cb0103e16d6e68e056037569c313a93f/ric-disposable-cyberlab/learner-lab-demo/install-coach.sh
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 -o /root/cloudx-install-coach.sh https://raw.githubusercontent.com/hdog27/Cloudx-CTF/49efc0ae146e8795a4617443349846ab2c5ce93b/ric-disposable-cyberlab/learner-lab-demo/install-coach.sh
+          echo 'ceac93a14143aa7954195612316c4d05ac755a07b71d42884f5eb7ddc4d0d4e5  /root/cloudx-install-coach.sh' | sha256sum --check -
           bash /root/cloudx-install-coach.sh
           # Install Pacu in an isolated Python virtual environment. Keep it
           # separate from the Amazon Linux system Python and AWS CLI packages.
@@ -362,7 +371,7 @@ Resources:
           fi
           PACU_STATUS
           chmod 0755 /usr/local/bin/cloudx-pacu-status
-          # Stop AND terminate the EC2 instance after the chosen time limit.
+          # The expiration timer started at bootstrap.
           # This does not delete the CloudFormation stack or its networking resources.
           touch /var/lib/cloudx-ctf/ready
           echo 'Cloudx-CTF initialized; instructor: sudo cloudx-grade'
@@ -378,7 +387,7 @@ Outputs:
     Value: "cat README-LAB.txt"
   Cleanup:
     Description: Delete the CloudFormation stack after testing, even if EC2 auto-terminates.
-    Value: "aws cloudformation delete-stack --stack-name cloudx-ctf-demo --region us-east-1"
+    Value: !Sub "aws cloudformation delete-stack --stack-name ${AWS::StackName} --region ${AWS::Region}"
   PacuStatus:
     Description: Run this command over SSH to verify Pacu installation.
     Value: "sudo cloudx-pacu-status"

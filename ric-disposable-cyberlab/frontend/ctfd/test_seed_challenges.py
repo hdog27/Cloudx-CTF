@@ -1,7 +1,35 @@
 import unittest
+import json
+from pathlib import Path
 from unittest.mock import patch
 
 import seed_challenges
+
+
+class PracticeImportTests(unittest.TestCase):
+    def test_all_catalog_numbers_map_to_unique_flags(self):
+        entries = []
+        for filename in ("challenges.json", "expanded-challenges.json"):
+            entries += json.loads(Path(__file__).with_name(filename).read_text())
+        flags = seed_challenges.practice_flags(entries)
+        self.assertEqual(len(set(flags.values())), 25)
+        with self.assertRaises(ValueError):
+            seed_challenges.practice_flags(entries + entries[:1])
+        with self.assertRaises(ValueError):
+            seed_challenges.practice_flags([{"name": "26 - Unknown"}])
+
+    @patch("sys.argv", ["seed_challenges.py", "--url", "https://ctf.example"])
+    @patch("getpass.getpass", return_value="dummy")
+    @patch.object(seed_challenges, "api")
+    def test_existing_numbers_skipped_and_new_flag_matches(self, api, _):
+        api.side_effect = [[{"id": 1, "name": "01 - Older title"}, {"id": 2, "name": "02 - Old"}],
+                           {"id": 3}, {}, {"id": 1}, {"id": 2}, {}]
+        seed_challenges.main()
+        writes = [c.args for c in api.call_args_list if c.args[2] == "POST"]
+        self.assertEqual(len(writes), 5)
+        self.assertEqual(writes[0][4]["state"], "hidden")
+        self.assertEqual(writes[1][4]["content"], seed_challenges.practice_flags(
+            [{"name": "03 - AWS"}])["03"])
 
 
 class OrderedHintTests(unittest.TestCase):
