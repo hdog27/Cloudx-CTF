@@ -27,15 +27,15 @@ nav.navbar.fixed-top > .container{width:min(92%,1840px);max-width:none;padding-i
 <style id="cloudx-public-surfaces">
 /* Cloudx CTFd core theme. Let the selected light or dark theme set contrast. */
 :root {
- --cx-base:#f3f8fc;--cx-surface:#ffffffed;--cx-line:#cbddea;--cx-ink:#0c2943;--cx-text:#294864;--cx-accent:#03649c;--cx-label:#006957;--cx-tint:#e5f2fb;--cx-grid:#41678b09;--cx-edge:#259ed81c;--cx-mint:#14b8a614;--cx-shadow:0 12px 34px #18375609;
+ --cx-base:#f3f8fc;--cx-surface:#ffffffed;--cx-line:#cbddea;--cx-ink:#0c2943;--cx-text:#294864;--cx-accent:#03649c;--cx-label:#006957;--cx-tint:#e5f2fb;--cx-edge:#259ed81c;--cx-mint:#14b8a614;--cx-shadow:0 12px 34px #18375609;
 }
 :root[data-bs-theme=dark] {
- --cx-base:#07111f;--cx-surface:#0e1e32f2;--cx-line:#253e58;--cx-ink:#f2f8ff;--cx-text:#c4d5e8;--cx-accent:#79d3ff;--cx-label:#70ebcb;--cx-tint:#122c46;--cx-grid:#7dd3fc08;--cx-edge:#1277c237;--cx-mint:#14b8a616;--cx-shadow:0 16px 32px #030e1d26;
+ --cx-base:#07111f;--cx-surface:#0e1e32f2;--cx-line:#253e58;--cx-ink:#f2f8ff;--cx-text:#c4d5e8;--cx-accent:#79d3ff;--cx-label:#70ebcb;--cx-tint:#122c46;--cx-edge:#1277c237;--cx-mint:#14b8a616;--cx-shadow:0 16px 32px #030e1d26;
 }
 body {
  background-color:var(--cx-base);
- background-image:radial-gradient(ellipse at 84% 0%,var(--cx-edge),transparent 55%),radial-gradient(ellipse at 0% 40%,var(--cx-mint),transparent 53%),linear-gradient(var(--cx-grid) 1px,transparent 1px),linear-gradient(90deg,var(--cx-grid) 1px,transparent 1px);
- background-size:auto,auto,48px 48px,48px 48px;background-attachment:fixed;
+ background-image:radial-gradient(ellipse at 84% 0%,var(--cx-edge),transparent 55%),radial-gradient(ellipse at 0% 40%,var(--cx-mint),transparent 53%);
+ background-size:auto,auto;background-attachment:fixed;
 }
 nav.navbar.fixed-top.bg-dark{background:#081422f7!important;border-bottom:1px solid #8abce329;box-shadow:0 4px 24px #030b151e}
 nav.navbar .navbar-brand{font-weight:760;letter-spacing:-.035em}
@@ -104,4 +104,67 @@ main>.container>table tbody tr>td:nth-child(n){display:block;width:100%;min-widt
 main>.container>table tbody tr>td:first-child{background:var(--cx-tint);padding:.62rem .96rem;margin-bottom:.26rem}
 main>.container>table tbody tr>td:last-child{padding-bottom:1rem}
 }
+/* The tiles rise by exactly one repeat. All foreground content stays above them. */
+body{isolation:isolate}
+body:has(.cloudx-home,.cx-feedback){background-color:#07111f;--cx-edge:#1277c237;--cx-mint:#14b8a616}
+main .cloudx-home,main .cx-feedback{background:transparent}
+main .cloudx-home .cloudx-grid{display:none}
+main .cloudx-home .cloudx-hero{background:radial-gradient(ellipse at 80% 12%,#2ea8ff1f,transparent 54%),radial-gradient(ellipse at 14% 90%,#34d39912,transparent 46%)}
+main>.jumbotron{background:linear-gradient(110deg,#07192fd4,#0e3656b3 75%,#0d4653a6)}
+body::before,body::after{
+ content:"";position:fixed;inset:0 0 calc(-1 * var(--rise));z-index:-1;
+ pointer-events:none;user-select:none;background-repeat:repeat;
+ background-size:var(--width) var(--rise);animation:cloudx-rise var(--period) linear infinite;
+}
+body::before{--width:613px;--rise:479px;--period:105s;background-image:
+ radial-gradient(circle at 9px 127px,#ffffff54 0.52px,transparent 1.31px),
+ radial-gradient(circle at 445px 119px,#ffffff5f 0.47px,transparent 1.26px),
+ radial-gradient(circle at 379px 331px,#ffffff5b 0.67px,transparent 1.46px),
+ radial-gradient(circle at 98px 244px,#ffffff74 0.67px,transparent 1.46px),
+ radial-gradient(circle at 513px 219px,#ffffff66 0.67px,transparent 1.46px),
+ radial-gradient(circle at 605px 436px,#ffffff7e 0.52px,transparent 1.31px),
+ radial-gradient(circle at 566px 282px,#ffffff7a 0.32px,transparent 1.11px),
+ radial-gradient(circle at 573px 73px,#ffffff66 0.47px,transparent 1.26px),
+ radial-gradient(circle at 53px 310px,#ffffff81 0.67px,transparent 1.46px),
+ radial-gradient(circle at 330px 143px,#ffffff47 0.52px,transparent 1.31px),
+ radial-gradient(circle at 96px 299px,#ffffff50 0.47px,transparent 1.26px),
+ radial-gradient(circle at 504px 126px,#ffffff68 0.47px,transparent 1.26px),
+ radial-gradient(circle at 273px 338px,#ffffff91 0.52px,transparent 1.31px),
+ radial-gradient(circle at 438px 31px,#ffffff6a 0.67px,transparent 1.46px),
+ radial-gradient(circle at 383px 445px,#ffffff80 0.47px,transparent 1.26px),
+ radial-gradient(circle at 424px 159px,#ffffff5d 0.67px,transparent 1.46px),
+ radial-gradient(circle at 6px 172px,#ffffff90 0.47px,transparent 1.26px),
+ radial-gradient(circle at 560px 418px,#ffffff4f 0.47px,transparent 1.26px),
+ radial-gradient(circle at 596px 154px,#ffffff99 0.52px,transparent 1.31px),
+ radial-gradient(circle at 207px 91px,#ffffff92 0.67px,transparent 1.46px),
+ radial-gradient(circle at 65px 380px,#ffffff7a 0.32px,transparent 1.11px),
+ radial-gradient(circle at 576px 357px,#ffffff69 0.52px,transparent 1.31px),
+ radial-gradient(circle at 561px 203px,#ffffff72 0.47px,transparent 1.26px),
+ radial-gradient(circle at 16px 8px,#ffffff8c 0.47px,transparent 1.26px),
+ radial-gradient(circle at 444px 226px,#ffffff7e 0.52px,transparent 1.31px),
+ radial-gradient(circle at 159px 69px,#ffffff5f 0.67px,transparent 1.46px);
+}
+body::after{--width:857px;--rise:617px;--period:71s;background-image:
+ radial-gradient(circle at 502px 51px,#ffffffbe 1.17px,transparent 1.96px),
+ radial-gradient(circle at 273px 369px,#ffffff9e 0.92px,transparent 1.71px),
+ radial-gradient(circle at 333px 238px,#ffffff76 0.92px,transparent 1.71px),
+ radial-gradient(circle at 144px 499px,#ffffff9e 1.17px,transparent 1.96px),
+ radial-gradient(circle at 646px 221px,#ffffff96 1.47px,transparent 2.26px),
+ radial-gradient(circle at 300px 97px,#ffffffb1 1.47px,transparent 2.26px),
+ radial-gradient(circle at 614px 484px,#ffffff7c 0.77px,transparent 1.56px),
+ radial-gradient(circle at 105px 179px,#ffffffad 0.92px,transparent 1.71px),
+ radial-gradient(circle at 655px 557px,#ffffffc1 0.77px,transparent 1.56px),
+ radial-gradient(circle at 302px 610px,#ffffff75 0.92px,transparent 1.71px),
+ radial-gradient(circle at 358px 485px,#ffffffb7 0.92px,transparent 1.71px),
+ radial-gradient(circle at 692px 417px,#ffffffa2 1.17px,transparent 1.96px),
+ radial-gradient(circle at 20px 375px,#ffffff97 1.47px,transparent 2.26px),
+ radial-gradient(circle at 292px 217px,#ffffffb0 0.77px,transparent 1.56px),
+ radial-gradient(circle at 579px 399px,#ffffffb0 1.47px,transparent 2.26px),
+ radial-gradient(circle at 444px 376px,#ffffffaf 0.92px,transparent 1.71px);
+}
+body:has(main>.container>h1:first-child)::before,body:has(main>.container>h1:first-child)::after{opacity:.38}
+@media(max-width:680px){body:has(.cloudx-home,.cx-feedback)::after{opacity:.72}}
+@keyframes cloudx-rise{to{transform:translateY(calc(-1 * var(--rise)))}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+@media print,(forced-colors:active){body::before,body::after{display:none}}
 </style>
