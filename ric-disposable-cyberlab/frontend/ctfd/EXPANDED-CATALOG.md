@@ -1,12 +1,14 @@
 # Cloudx-CTF expanded challenge catalog
 
-22 additional challenges supplement the original three. Completion routes and student commands are in the [Coach guide](../learner-lab-demo/COACH-GUIDE.md). Hint costs are 5, 10 and 20 points with sequential unlocks. Instructor reference only; practice flags are not included here.
+22 additional challenges supplement the original three. Completion routes and student commands are in the [Coach guide](../../learner-lab-demo/COACH-GUIDE.md). Hint costs are 5, 10 and 20 points with sequential unlocks. Instructor reference only; practice flags are not included here.
+
+For the December 12 site, 19 is a fictional, defensive assessment debrief. The hosted task requires no tool execution. The archived catalog entry below is separate instructor material.
 
 ## 04 - Private Workspace
 
 **Beginner | Guided exercise**
 
-On the existing EC2 lab, create a separate directory ~/cloudx-practice-04 and a file notes.txt containing only fake training text. Restrict the directory to owner access and the file to owner read/write. Do not modify the original backup.
+On the existing EC2 lab, create a separate directory ~/cloudx-practice-04 and a file notes.txt containing nonempty fake training text. Use mode 700 on the directory and 600 on the file. Restrict the directory to owner access and the file to owner read/write. Do not modify the original backup.
 
 **Completion:** Run `cloudx-progress` after completing the task and submit the earned flag on CTFd. Use only the assigned lab and fake data.
 
@@ -60,7 +62,7 @@ Read the supplied ~/cloudx-practice-07/auth.log. Write the number of failed logi
 
 **Intermediate | Guided exercise**
 
-Create ~/cloudx-practice-08 containing public.txt (fake public notice) and private.txt (fake private note). Make the directory traversable but not writable by other users, public.txt readable by others and private.txt owner-only. The automatic grader checks observer access.
+Create ~/cloudx-practice-08 containing public.txt (fake public notice) and private.txt (fake private note). Make the directory traversable but not writable by other users, public.txt readable by others and private.txt owner-only. The automatic grader checks observer access. Use nonempty fake text and modes 755 for the directory, 644 for public.txt and 600 for private.txt.
 
 **Completion:** Run `cloudx-progress` after completing the task and submit the earned flag on CTFd. Use only the assigned lab and fake data.
 

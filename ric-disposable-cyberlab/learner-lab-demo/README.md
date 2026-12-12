@@ -2,7 +2,7 @@
 
 📸 **[Step-by-step AWS Academy Learner Lab setup (screenshots)](GETTING-STARTED.md)** · **[Pacu guide](PACU-GUIDE.md)**
 
-Deploy one temporary Amazon Linux 2023 EC2 lab for the Cloudx-CTF catalog. The template installs Pacu in an isolated Python virtual environment; use the original machine-state grader for challenge 01, the AWS configuration grader for challenge 03, and instructor review for the remaining exercises.
+Deploy one temporary Amazon Linux 2023 lab from [one template](cloudx-demo.yaml). Review [the live run checklist](VALIDATION.md) before starting. It covers deployment timing, budget evidence, a deliberate failed check, scoreboard submission and complete resource cleanup.
 
 **This is an instructor-operated single-host lab, not an isolated multi-student environment.** It uses Amazon Linux 2023 and an existing AWS key pair; it intentionally does **not** create IAM roles (which are restricted in some AWS Academy sandboxes).
 
@@ -21,13 +21,21 @@ Deploy one temporary Amazon Linux 2023 EC2 lab for the Cloudx-CTF catalog. The t
 3. Choose **Upload a template file** and upload [cloudx-demo.yaml](cloudx-demo.yaml).
 4. Stack name: `cloudx-ctf-demo`. Set **AllowedSshCidr** to your public IP plus `/32`; select an existing **key pair**; choose runtime within the budget; keep `EnableAwsSecurityChallenge=true` (the default) for the full exercise set.
 5. Review the resources and create the stack. Do not grant IAM permissions unless you understand why AWS asks.
-6. Wait for `CREATE_COMPLETE`, then open stack **Outputs** for the instance public IP. The shell bootstrap can take another minute.
+6. Wait for `CREATE_COMPLETE`, then open stack **Outputs** for the instance public IP. Wait for cloud-init and the status check before assuming the lab is ready.
 
 If stack creation fails with an authorization error, **stop and record the error**; AWS Academy may restrict a service or resource. Do not bypass school policy.
 
 ## Exercise map
 
-Run `sudo cloud-init status --wait` and `sudo test -f /var/lib/cloudx-ctf/ready && echo READY` as instructor after SSH. The template supplies the synthetic log for challenge 07 at `~/cloudx-practice-07/auth.log`; challenges 04–06 and 08 ask learners to create their own files as part of the exercise. AWS exercises use the assigned stack resources; 17–20 use the offline evidence in the website challenge descriptions. The existing reset command resets challenge 01 only. Use the [challenge catalog](../frontend/ctfd/EXPANDED-CATALOG.md) for the remaining tasks and acceptance criteria.
+After connecting, run `sudo cloud-init status --wait` and `sudo cloudx-status`. Check both timers and the first report. Then use `sudo su - learner` under instructor control. Use `cloudx-help` for the [Coach commands](COACH-GUIDE.md).
+
+| Assessment | Challenges | Finish |
+| --- | --- | --- |
+| Local file and access checks | 01, 04–08, 21–25 | `cloudx-try NN` previews work. `cloudx-progress NN` shows the scheduled result. |
+| External AWS verification | 03 | Use the [AWS module](AWS-SECURITY-MODULE.md) with an instructor. |
+| Knowledge checks | 02, 09–20 | `cloudx-check NN` checks one answer. Review practical evidence separately. |
+
+07 has a supplied log. 22–25 have fixtures under `/opt/cloudx/fixtures`. Work in your practice directory. Only 01 has a reset helper. Use one fresh environment per learner. The portal uses a fictional debrief for 19.
 
 ## Pacu installation and safe use
 
@@ -59,10 +67,12 @@ cat /home/learner/README-LAB.txt
 sudo cloudx-grade                # baseline: intentionally insecure backup
 sudo su - learner
 ls -l legacy-backups/app.conf.bak
-cat legacy-backups/app.conf.bak
+cloudx-progress 01
 chmod 600 legacy-backups/app.conf.bak
 printf '%s\n' 'The backup was readable by other users. I restricted it to the owner and would verify the authorized owner can still read it.' > reflection.txt
-exit
+cloudx-progress 01           # wait for the next assessment before submitting
+cloudx-review
+exit                         # instructor resumes control
 sudo cloudx-grade                # expected score 100/100
 sudo cat /var/lib/cloudx-ctf/reports/latest-report.json
 ```

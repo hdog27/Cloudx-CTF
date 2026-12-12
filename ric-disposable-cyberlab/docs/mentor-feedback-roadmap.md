@@ -4,7 +4,22 @@
 **Status:** Planning notes and proposed features; not an implementation claim  
 **Project:** Cloudx-CTF / RIC disposable cyberlab
 
-## North star
+## Current priorities · December 12
+
+Use the [capstone checklist](capstone-final-checklist.md) for current tasks. The original planning notes below preserve early design alternatives. The supported deployment uses CloudFormation. The hosted portal has 25 challenges.
+
+| Stage | Concrete next step | Decision or dependency |
+| --- | --- | --- |
+| In the release | Test paths, Coach modes, learner review, portable bookmarks and a synthetic incident handoff. | Existing lab and portal. No new service in the cost model. |
+| Before presentation | Record one student workflow, a correction and an observed score change. Obtain named customer review. | Fresh Learner Lab deployment and approved test participant. |
+| First pilot | Ask an instructor to write one redacted scenario, expected evidence, an alternative valid answer and one misconception. Have another instructor review it. | Start with synthetic data. Track interventions, time and correct outcomes. |
+| If instructors need history | Decide identity, consent, access, export and deletion rules before linking attempts to CTFd. Compare an existing database with a dedicated store. | Bookmark IDs are self-reported. No command or screen recording. Cost depends on workload and retention. |
+| If a pilot supports expansion | Evaluate group assignments, authenticated APIs, instructor dashboards, portability and reviewed content from tickets or advisories. | Confirm an owner and isolation model before automating provisioning or integrating production systems. |
+| Optional AI | Compare a bounded explanation assistant with current coaching on instructor-reviewed examples. | No paid API by default. Keep grading deterministic and exclude sensitive data. |
+
+## Archived planning notes
+
+### North star
 
 Build a low-cost, isolated, temporary cybersecurity learning environment where an instructor can assign a scenario and a learner can practice, submit evidence, receive actionable feedback, and retry. The long-term learning loop Wayne proposed:
 

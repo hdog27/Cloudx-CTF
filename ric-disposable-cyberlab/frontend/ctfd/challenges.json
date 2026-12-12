@@ -9,7 +9,7 @@
       "Use ls -l to compare owner, group, and other access. A backup should remain readable by its legitimate owner only.",
       "After repair, use the instructor's grading workflow to test access as learner and observer; write a reflection explaining the change."
     ],
-    "solution": "Inspect the backup as learner, run chmod 600 ~/legacy-backups/app.conf.bak, and write your own reflection of at least 40 characters in ~/reflection.txt. Return to the instructor shell and run sudo cloudx-grade; review the rubric and explanation before approval."
+    "solution": "Inspect the backup as learner, run chmod 600 ~/legacy-backups/app.conf.bak, and write your own reflection of at least 40 characters in ~/reflection.txt. Run cloudx-progress 01 after the next grading cycle. Submit the earned flag and review your explanation with the instructor."
   },
   {
     "name": "02 - AWS Lab Security Review",
