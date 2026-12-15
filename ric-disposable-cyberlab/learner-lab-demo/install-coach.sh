@@ -279,7 +279,7 @@ def read(p):
     if not stat.S_ISREG(p.lstat().st_mode) or p.stat().st_size > LIMIT:
         raise ValueError
     with open(p, "rb", opener=lambda path, flags: os.open(path, flags | os.O_NOFOLLOW | os.O_NONBLOCK)) as f:
-        data = f.read(LIMIT + 1)
+        data = f.read(min(os.fstat(f.fileno()).st_size, LIMIT) + 1)
     if len(data) > LIMIT:
         raise ValueError
     return data
@@ -414,8 +414,16 @@ def check(n, home):
 
 if __name__ == "__main__":
     import resource
-    resource.setrlimit(resource.RLIMIT_AS, (128 * LIMIT, 128 * LIMIT))
-    msg = diagnostic(sys.argv[1], Path.home())
+    # Count growth above Python's existing mappings (including shared libraries).
+    mapped = int(Path("/proc/self/statm").read_text().split()[0]) * os.sysconf("SC_PAGE_SIZE")
+    cap = mapped + 128 * LIMIT
+    soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+    cap = min(v for v in (cap, soft, hard) if v != resource.RLIM_INFINITY)
+    resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
+    try:
+        msg = diagnostic(sys.argv[1], Path.home())
+    except MemoryError:
+        sys.exit(2)
     if "--explain" in sys.argv:
         print(msg or "Preview passed. Wait for the independent check in cloudx-progress " + sys.argv[1] + ".")
     sys.exit(1 if msg else 0)
